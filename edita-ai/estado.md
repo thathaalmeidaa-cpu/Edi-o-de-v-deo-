@@ -19,3 +19,7 @@
 - Pausas >0,25 s cortadas (fala 13,2 s). Vídeo final 15,2 s: trechos 2,0-7,73 · 19,8-23,1 (zoom) · 8,3-10,33 · 13,5-17,64 (zoom).
 - Gancho: "Cílios que *duram* mais de 40 dias". Animações: +40 contando · LED impacto · carimbo DISPONÍVEL · calendário AGENDA ONLINE · cartão chamada final.
 - Áudio -14 LUFS. final.mp4 entregue; aguardando ajustes.
+- APROVADO v1 ("excelente"). Preferências para os próximos:
+  - Retoque leve de pele (suavizar marcas de espinha só na pele, sem mudar cor/traços) — mostrar antes/depois num quadro para aprovar.
+  - Sombra/degradê escuro na parte de baixo (como "mascarar" do CapCut), além da de cima quando houver texto.
+  - Chamada para clientes: "Agende pelo link da bio".
