@@ -26,7 +26,6 @@ def wrap(d, txt, font, maxw):
 def topo(d, i, escuro=False):
     cor = BRANCO if escuro else PRETO
     spaced(d, (70, 70), "CIDADE FORTE", IN("Bold", 24), cor, 6, anchor_center=False)
-    d.text((W - 70, 70), f"{i}/{N}", font=IN("SemiBold", 26), fill=cor if escuro else CINZA, anchor="ra")
 
 def arraste(d, escuro=False):
     cor = BRANCO if escuro else AZUL
