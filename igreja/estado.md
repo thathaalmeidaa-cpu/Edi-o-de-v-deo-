@@ -20,3 +20,6 @@
 - Ajuste 1 (ela amou a amostra 1): telas brancas mais tempo para dar para ler (pode ficar mais longo) + legenda um pouco menor.
   - v1_base.py → base2.mov: +1 s de pausa (som ambiente do original 9,6 s) depois de cada uma das 3 frases. Tela branca entra em "Bíblia" e fica até o fim da pausa (~2,7-3,4 s cada).
   - Legenda 66 → 54 px. Vídeo 19,8 s. amostra_igreja_v2.mp4 enviada.
+- Ela preferiu a amostra 1. Escolheu opção C + legenda menor: base.mov sem pausas extras; tela branca de "Bíblia" até o fim da frase (~2,0-2,4 s); legenda 54 px. 16 s. igreja_eu_sou_final.mp4 entregue.
+- PADRÃO IGREJA: ritmo firme sem pausas artificiais · telas brancas com ilustração (traço preto + azul) + versículo · palavra-chave grande com faixa azul · legenda 54 px palavra por palavra · final branco com "SIGA @cidadefortechurch_".
+- Lembrar: voltar o vídeo do Drive para Restrito.

@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-DUR = 19.8
-BASE_DUR = 16.47
+DUR = 16.0
+BASE_DUR = 13.43
 INTER = "/usr/share/fonts/opentype/inter/"
 IN = lambda w, s: ImageFont.truetype(INTER + f"Inter-{w}.otf", s)
 
@@ -20,20 +20,20 @@ def back(p, s=1.6):
     p = max(0.0, min(1.0, p)); p -= 1; return 1 + (s + 1) * p ** 3 + s * p ** 2
 
 # ---------------- tempos (segundos no vídeo cortado) ----------------
-# base2.mov (v1_base.py): trechos do original 11.02-15.62 | 15.85-19.30 | 20.30-23.55 | 24.50-26.60,
-# com 1 s de pausa (som ambiente) depois das 3 primeiras frases, para a tela branca ficar mais tempo.
+# base.mov: trechos do original 11.02-15.62 | 15.85-19.30 | 20.30-23.55 | 24.50-26.60 (sem pausas extras).
+# Tela branca entra em "Bíblia" e fica até o fim da frase (~2,4 s).
 SECOES = [  # (palavra grande, início, fim da palavra grande, ilustração in, out, fim da seção)
-    ("EU SOU",   0.00, 1.00, 2.20, 5.60, 5.60),
-    ("EU POSSO", 5.60, 6.45, 7.05, 10.05, 10.05),
-    ("EU TENHO", 10.05, 10.90, 11.55, 14.30, 14.30),
+    ("EU SOU",   0.00, 1.00, 2.20, 4.60, 4.60),
+    ("EU POSSO", 4.60, 5.45, 6.05, 8.05, 8.05),
+    ("EU TENHO", 8.05, 8.90, 9.55, 11.30, 11.30),
 ]
-FIEL_A = 14.30
-FIM_A = 16.30
+FIEL_A = 11.30
+FIM_A = 13.30
 
 WORDS = [  # legenda palavra por palavra (o resto da frase fica por baixo da tela branca)
     ("o", 1.02), ("que", 1.75), ("a", 2.0), ("Bíblia", 2.12),
-    ("o", 6.55), ("que", 6.75), ("a", 6.9), ("Bíblia", 7.0),
-    ("o", 10.95), ("que", 11.25), ("a", 11.4), ("Bíblia", 11.5),
+    ("o", 5.55), ("que", 5.72), ("a", 5.88), ("Bíblia", 5.97),
+    ("o", 8.95), ("que", 9.25), ("a", 9.4), ("Bíblia", 9.48),
 ]
 GRUPOS = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]]
 GRUPO_FIM = [s[3] for s in SECOES]

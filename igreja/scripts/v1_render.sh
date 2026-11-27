@@ -1,7 +1,7 @@
 #!/bin/bash
 # uso: v1_render.sh BASE.mov SAIDA.mp4  (BASE = trechos cortados, 1080x1920, com áudio)
 set -e
-B=$1; OUT=$2; D=19.8; SC=$(dirname "$0"); SND=$(mktemp -d)
+B=$1; OUT=$2; D=16.0; SC=$(dirname "$0"); SND=$(mktemp -d)
 python3 $SC/sfx.py $SND
 VOL=( [0]=0 ); declare -A V=( [boom]=0.35 [whoosh]=0.22 [ding]=0.18 )
 ins=""; fc=""; n=0; labels=""
