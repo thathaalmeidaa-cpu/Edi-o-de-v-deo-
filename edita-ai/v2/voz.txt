@@ -1,0 +1,8 @@
+[0:a]atrim=1.17:5.48,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=4.300:d=0.01[a0];
+[0:a]atrim=5.86:8.74,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=2.870:d=0.01[a1];
+[0:a]atrim=9.14:12.02,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=2.870:d=0.01[a2];
+[0:a]atrim=15.1:18.34,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=3.230:d=0.01[a3];
+[0:a]atrim=18.62:20.1,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=1.470:d=0.01[a4];
+[0:a]atrim=20.5:25.46,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=4.950:d=0.01[a5];
+[0:a]atrim=25.62:28.32,asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st=2.690:d=0.01[a6];
+[a0][a1][a2][a3][a4][a5][a6]concat=n=7:v=0:a=1[a]

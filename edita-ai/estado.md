@@ -23,3 +23,8 @@
   - Retoque leve de pele (suavizar marcas de espinha só na pele, sem mudar cor/traços) — mostrar antes/depois num quadro para aprovar.
   - Sombra/degradê escuro na parte de baixo (como "mascarar" do CapCut), além da de cima quando houver texto.
   - Chamada para clientes: "Agende pelo link da bio".
+## v2 · mesmo vídeo + áudio "Cílios led 2" (Drive)
+- Frase repetida ("sem você precisar ficar fazendo manutenção") → ficou a 2ª tomada. Pausas cortadas; fala 22,45 s; vídeo 24,45 s.
+- Retoque de pele mais forte (forca 0,92, sigma 44) — ela pediu "um pouquinho mais". Sombra embaixo aprovada.
+- Gancho: "Não quer ser refém da *manutenção*?". Animações: notificação · LED · 30 a 40 + check "Sem manutenção" · carimbo DISPONÍVEL · calendário · cartão final (botão clica em "marca").
+- final.mp4 entregue.
