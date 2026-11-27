@@ -17,3 +17,6 @@
   - Legenda palavra por palavra (Inter ExtraBold, palavra atual em pílula azul), sombra embaixo.
   - "DEUS É FIEL" na faixa azul; final branco com cruz + sol, checklist (Eu sou/posso/tenho) e botão "SIGA @cidadefortechurch_".
   - Scripts: igreja/scripts/v1_edicao.py, sfx.py, v1_render.sh. Sem trilha (aguardando se ela quiser uma).
+- Ajuste 1 (ela amou a amostra 1): telas brancas mais tempo para dar para ler (pode ficar mais longo) + legenda um pouco menor.
+  - v1_base.py → base2.mov: +1 s de pausa (som ambiente do original 9,6 s) depois de cada uma das 3 frases. Tela branca entra em "Bíblia" e fica até o fim da pausa (~2,7-3,4 s cada).
+  - Legenda 66 → 54 px. Vídeo 19,8 s. amostra_igreja_v2.mp4 enviada.

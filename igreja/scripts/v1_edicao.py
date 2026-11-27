@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-DUR = 16.0
-BASE_DUR = 13.43
+DUR = 19.8
+BASE_DUR = 16.47
 INTER = "/usr/share/fonts/opentype/inter/"
 IN = lambda w, s: ImageFont.truetype(INTER + f"Inter-{w}.otf", s)
 
@@ -20,25 +20,23 @@ def back(p, s=1.6):
     p = max(0.0, min(1.0, p)); p -= 1; return 1 + (s + 1) * p ** 3 + s * p ** 2
 
 # ---------------- tempos (segundos no vídeo cortado) ----------------
-# trechos do original: 11.02-15.62 | 15.85-19.30 | 20.30-23.55 | 24.50-26.60
+# base2.mov (v1_base.py): trechos do original 11.02-15.62 | 15.85-19.30 | 20.30-23.55 | 24.50-26.60,
+# com 1 s de pausa (som ambiente) depois das 3 primeiras frases, para a tela branca ficar mais tempo.
 SECOES = [  # (palavra grande, início, fim da palavra grande, ilustração in, out, fim da seção)
-    ("EU SOU",   0.00, 1.00, 2.25, 3.55, 4.60),
-    ("EU POSSO", 4.60, 5.45, 6.30, 7.55, 8.05),
-    ("EU TENHO", 8.05, 8.90, 9.70, 10.95, 11.30),
+    ("EU SOU",   0.00, 1.00, 2.20, 5.60, 5.60),
+    ("EU POSSO", 5.60, 6.45, 7.05, 10.05, 10.05),
+    ("EU TENHO", 10.05, 10.90, 11.55, 14.30, 14.30),
 ]
-FIEL_A, FIEL_B = 11.30, 13.40
-FIM_A = 13.30
+FIEL_A = 14.30
+FIM_A = 16.30
 
-WORDS = [  # legenda palavra por palavra (fora da palavra grande / ilustração)
-    ("o", 1.02), ("que", 1.75), ("a", 2.0), ("Bíblia", 2.2),
-    ("diz", 3.55), ("que", 3.75), ("eu", 3.95), ("sou", 4.2),
-    ("o", 5.55), ("que", 5.75), ("a", 5.95), ("Bíblia", 6.1),
-    ("diz", 7.55), ("que", 7.66), ("eu", 7.76), ("posso", 7.85),
-    ("o", 8.95), ("que", 9.25), ("a", 9.45), ("Bíblia", 9.6),
-    ("diz", 10.95), ("que", 11.0), ("eu", 11.08), ("tenho", 11.15),
+WORDS = [  # legenda palavra por palavra (o resto da frase fica por baixo da tela branca)
+    ("o", 1.02), ("que", 1.75), ("a", 2.0), ("Bíblia", 2.12),
+    ("o", 6.55), ("que", 6.75), ("a", 6.9), ("Bíblia", 7.0),
+    ("o", 10.95), ("que", 11.25), ("a", 11.4), ("Bíblia", 11.5),
 ]
-GRUPOS = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15], [16, 17, 18, 19], [20, 21, 22, 23]]
-GRUPO_FIM = [2.25, 4.60, 6.30, 8.05, 9.70, 11.30]
+GRUPOS = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]]
+GRUPO_FIM = [s[3] for s in SECOES]
 
 # ---------------- utilidades ----------------
 def soft_shadow(img, r=18, op=0.45, dy=6):
@@ -85,16 +83,16 @@ cap_cache = {}
 def caption(gi, wi):
     key = (gi, wi)
     if key in cap_cache: return cap_cache[key]
-    f = IN("ExtraBold", 66)
+    f = IN("ExtraBold", 54)
     ws = [WORDS[i][0].upper() for i in GRUPOS[gi]]
     d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    sp = 22; px, py = 18, 10
+    sp = 18; px, py = 15, 8
     widths = [d0.textlength(w, font=f) for w in ws]
     tot = sum(widths) + sp * (len(ws) - 1) + 2 * px + 20
     im = Image.new("RGBA", (int(tot), 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 10 + px
     for i, (w, ww) in enumerate(zip(ws, widths)):
         if i == wi:
-            d.rounded_rectangle((x - px, 60 - 42 - py + 6, x + ww + px, 60 + 42 + py - 2), 16, fill=AZUL)
+            d.rounded_rectangle((x - px, 60 - 34 - py + 6, x + ww + px, 60 + 34 + py - 2), 14, fill=AZUL)
         if i <= wi:
             d.text((x, 62), w, font=f, fill=BRANCO, anchor="lm")
         x += ww + sp
