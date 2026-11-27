@@ -4,3 +4,4 @@
 - Cores: fundo #141414 · texto #FFFFFF · destaque #C9A24B · faixa #5C3B28. Fontes: Playfair Display / Inter.
 - Atenção: evitar promessa de ganho ("independência financeira garantida", valores) nos textos de anúncio.
 - Aguardando aprovação do estilo.
+- Ajuste 1: ela não gostou do dourado; quer marrom mais escuro. Fundo/faixa marrom #3B2418. Opções de destaque: A nude #E6CFBF (recomendada) ou B só branco em itálico.

@@ -1,12 +1,13 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 F="/home/user/Edi-o-de-v-deo-/edita-ai/fontes/"
 W,H=1080,1920
-GOLD=(201,162,75); WHITE=(255,255,255); BROWN=(92,59,40)
+import sys
+GOLD=tuple(int(sys.argv[1][i:i+2],16) for i in (0,2,4)); OUT=sys.argv[2]; WHITE=(255,255,255); BROWN=(92,59,40)
 # fundo neutro quente
 bg=Image.new("RGB",(W,H))
 d=ImageDraw.Draw(bg)
 for y in range(H):
-    t=y/H; c=tuple(int(a*(1-t)+b*t) for a,b in zip((120,108,98),(60,52,46)))
+    t=y/H; c=tuple(int(a*(1-t)+b*t) for a,b in zip((74,46,30),(30,18,12)))
     d.line([(0,y),(W,y)],fill=c)
 img=bg.convert("RGBA")
 txt=Image.new("RGBA",(W,H),(0,0,0,0)); td=ImageDraw.Draw(txt)
@@ -30,9 +31,9 @@ sh=sh.filter(ImageFilter.GaussianBlur(6))
 img=Image.alpha_composite(img,sh); img=Image.alpha_composite(img,txt)
 # chamada final em mini cartão
 cd=ImageDraw.Draw(img)
-cd.rounded_rectangle((190,1500,890,1640),radius=28,fill=(20,20,20,235),outline=GOLD,width=2)
+cd.rounded_rectangle((190,1500,890,1640),radius=28,fill=(20,20,20,235),outline=(255,255,255,200),width=2)
 f2=ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf",40)
 f3=ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Medium.otf",28)
 t1="Garanta sua vaga no link da bio"; cd.text(((W-cd.textlength(t1,font=f2))/2,1530),t1,font=f2,fill=WHITE)
 t2="@thaisalmeidaabeauty"; cd.text(((W-cd.textlength(t2,font=f3))/2,1588),t2,font=f3,fill=GOLD)
-img.convert("RGB").save("/home/user/Edi-o-de-v-deo-/edita-ai/exemplo-estilo.png")
+img.convert("RGB").save(OUT)
