@@ -1,0 +1,6 @@
+[0:v]split=4[s0][s1][s2][s3];
+[s0]trim=start=0:end=6.2,setpts=PTS-STARTPTS[v0];
+[s1]trim=start=6.2:end=15.0,setpts=PTS-STARTPTS,scale=1145:2035:flags=lanczos,crop=1080:1920:39:75[v1];
+[s2]trim=start=15.0:end=19.7,setpts=PTS-STARTPTS[v2];
+[s3]trim=start=19.7,setpts=PTS-STARTPTS,scale=1145:2035:flags=lanczos,crop=1080:1920:39:75[v3];
+[v0][v1][v2][v3]concat=n=4:v=1:a=0,setsar=1[v]

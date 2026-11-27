@@ -11,3 +11,7 @@
 - 25,5 s, vertical 1080x1920, 30 qps, SDR (bt709), SEM ÁUDIO. Bastidor: aplicação de extensão de cílios com lâmpada LED, cliente deitada.
 - Cópia temporária do Drive enviada à lixeira. Original foi aberto por link pela aluna: lembrar de voltar para Restrito.
 - Sem fala: legenda palavra por palavra não se aplica; usar gancho + textos na tela + trilha (se ela mandar).
+- Roteiro aprovado (narração dela será gravada depois do vídeo pronto). Gancho: "Cílios que *duram* até 40 dias?" + etiqueta NOVIDADE. Chamada: "Agende pelo link da bio".
+- Layout: rosto ocupa y~690-1650 → cartões no topo (y 250), legenda em faixa marrom em y 700. Zoom 1,06 em 6,2-15,0 e 19,7-fim.
+- Animações: lista com check (6,2-10), número 30 a 40 (12,1-14,8), calendário "AGENDA ABERTA" (15-19,5), cartão chamada final (19,7-fim).
+- Amostra 10,5 s enviada; aguardando aprovação.
