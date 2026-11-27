@@ -28,3 +28,5 @@
 - Retoque de pele mais forte (forca 0,92, sigma 44) — ela pediu "um pouquinho mais". Sombra embaixo aprovada.
 - Gancho: "Não quer ser refém da *manutenção*?". Animações: notificação · LED · 30 a 40 + check "Sem manutenção" · carimbo DISPONÍVEL · calendário · cartão final (botão clica em "marca").
 - final.mp4 entregue.
+- Ajuste final v2 (final_v3.mp4): palavra LED em roxo (#C48CFF) com brilho roxo (#8C3CFF), na legenda e no destaque grande. Sombra de cima bem leve (alpha 70); sombra de baixo mais forte (de y 980, alpha até 235).
+- PADRÃO PARA OS PRÓXIMOS: retoque leve-médio de pele · sombra escura embaixo · legenda Elegante na faixa marrom palavra por palavra · cartões pretos com ícones · palavras-tema podem ganhar cor própria (ex.: LED roxo com brilho).

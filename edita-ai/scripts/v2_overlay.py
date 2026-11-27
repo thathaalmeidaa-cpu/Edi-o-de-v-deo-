@@ -38,8 +38,48 @@ def caption(gi, wi):
     if (gi, wi) not in cap_cache:
         g = groups[gi]
         parts = [(w + (" " if i < len(g) - 1 else ""), i == wi) for i, (w, _, _) in enumerate(g)]
-        cap_cache[(gi, wi)] = faixa(text_runs(parts, 58))
+        cap_cache[(gi, wi)] = faixa(runs_led(parts, 58), px=40, py=18)
     return cap_cache[(gi, wi)]
+
+ROXO, ROXO_LUZ = (196, 140, 255), (140, 60, 255)
+def runs_led(parts, size):
+    """como text_runs, mas a palavra LED fica roxa com luz saindo dela"""
+    f, fi = PF(size), PFI(size)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    fonts = [fi if hl else f for _, hl in parts]
+    wsum = sum(tmp.textlength(t, font=ft) for (t, _), ft in zip(parts, fonts))
+    asc, desc = f.getmetrics(); P = 24
+    img = Image.new("RGBA", (int(wsum) + 2 * P, asc + desc + 2 * P), (0, 0, 0, 0))
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d, gd = ImageDraw.Draw(img), ImageDraw.Draw(glow); x = P
+    for (t, hl), ft in zip(parts, fonts):
+        if t.strip().rstrip(".,").upper() == "LED":
+            gd.text((x, P), t, font=ft, fill=ROXO_LUZ + (255,), stroke_width=3, stroke_fill=ROXO_LUZ + (255,))
+            d.text((x, P), t, font=ft, fill=ROXO + (255,))
+        else:
+            d.text((x, P), t, font=ft, fill=(NUDE if hl else BRANCO) + (255,))
+        x += d.textlength(t, font=ft)
+    g1 = glow.filter(ImageFilter.GaussianBlur(14)); g2 = glow.filter(ImageFilter.GaussianBlur(5))
+    out = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 120), (0, 3), img.split()[3])
+    out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    for g in (g1, g1, g2): out.alpha_composite(g)
+    out.alpha_composite(img)
+    return out
+
+def led_roxo():
+    im = Image.new("RGBA", (760, 380), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    l = IN("Bold", 34); txt = "CÍLIOS DE"; tw = d.textlength(txt, font=l) + 8 * len(txt); x = (760 - tw) / 2
+    for ch in txt: d.text((x, 20), ch, font=l, fill=BRANCO); x += d.textlength(ch, font=l) + 8
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
+    gd.text((380, 210), "LED", font=PFI(190), fill=ROXO_LUZ + (255,), anchor="mm", stroke_width=6, stroke_fill=ROXO_LUZ + (255,))
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    for r in (40, 22, 10): out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(r)))
+    out.alpha_composite(im); d = ImageDraw.Draw(out)
+    d.text((380, 210), "LED", font=PFI(190), fill=ROXO, anchor="mm")
+    d.text((380, 210), "LED", font=PFI(190), fill=None, anchor="mm", stroke_width=1, stroke_fill=(235, 220, 255))
+    return out
+LED_IMG = led_roxo()
 def cur_caption(t):
     for gi, g in enumerate(groups):
         a = g[0][1]; nxt = groups[gi + 1][0][1] if gi + 1 < len(groups) else g[-1][2] + 0.4
@@ -49,9 +89,13 @@ def cur_caption(t):
     return None
 
 # sombra embaixo (como o "mascarar" do CapCut)
-for y in range(1150, H):
-    p = (y - 1150) / (H - 1150)
-    sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(190 * p ** 1.3)))
+# (a sombra de cima fica bem leve; o escuro vai para baixo)
+scrim = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(scrim)
+for y in range(0, 560):
+    sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(70 * (1 - y / 560) ** 1.5)))
+for y in range(980, H):
+    p = (y - 980) / (H - 980)
+    sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(235 * p ** 1.15)))
 
 hook = stack([etiqueta("•  NOVIDADE"), text_runs(parse("Não quer ser refém"), 100), text_runs(parse("da *manutenção*?"), 100)])
 
