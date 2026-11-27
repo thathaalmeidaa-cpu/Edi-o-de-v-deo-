@@ -23,3 +23,6 @@
 - Ela preferiu a amostra 1. Escolheu opção C + legenda menor: base.mov sem pausas extras; tela branca de "Bíblia" até o fim da frase (~2,0-2,4 s); legenda 54 px. 16 s. igreja_eu_sou_final.mp4 entregue.
 - PADRÃO IGREJA: ritmo firme sem pausas artificiais · telas brancas com ilustração (traço preto + azul) + versículo · palavra-chave grande com faixa azul · legenda 54 px palavra por palavra · final branco com "SIGA @cidadefortechurch_".
 - Lembrar: voltar o vídeo do Drive para Restrito.
+## Carrossel do v1 (7 lâminas 1080x1350, scripts/v1_carrossel.py; quadros 4K f_12.6 e f_20.6 do original)
+- 1 capa (foto com Bíblia no alto + "Eu sou o que a BÍBLIA diz que eu sou" + etiqueta DECLARE EM VOZ ALTA) · 2 EU SOU (2Co 5:17, Jo 1:12, Rm 8:37) · 3 EU POSSO (Fp 4:13, Hb 4:16, 1Pe 5:7) · 4 EU TENHO (Sl 23:1, Rm 5:1, 1Jo 5:13) · 5 DEUS É FIEL (Lm 3:22-23) · 6 "Declare comigo" (foto escurecida) · 7 Salve/Envie/Siga + @cidadefortechurch_.
+- Enviado; aguardando aprovação.
