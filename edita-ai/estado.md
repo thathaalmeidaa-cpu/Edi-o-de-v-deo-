@@ -15,3 +15,7 @@
 - Layout: rosto ocupa y~690-1650 → cartões no topo (y 250), legenda em faixa marrom em y 700. Zoom 1,06 em 6,2-15,0 e 19,7-fim.
 - Animações: lista com check (6,2-10), número 30 a 40 (12,1-14,8), calendário "AGENDA ABERTA" (15-19,5), cartão chamada final (19,7-fim).
 - Amostra 10,5 s enviada; aguardando aprovação.
+- Narração real (Drive "Áudio led") diferente do roteiro: "Não quer ser refém de manutenção? Cílios que durem até mais de 40 dias. Isso mesmo que você ouviu: mais de 40 dias, é o cílios de LED, já está disponível no nosso espaço. O link está na bio, agende seu horário pela agenda online."
+- Pausas >0,25 s cortadas (fala 13,2 s). Vídeo final 15,2 s: trechos 2,0-7,73 · 19,8-23,1 (zoom) · 8,3-10,33 · 13,5-17,64 (zoom).
+- Gancho: "Cílios que *duram* mais de 40 dias". Animações: +40 contando · LED impacto · carimbo DISPONÍVEL · calendário AGENDA ONLINE · cartão chamada final.
+- Áudio -14 LUFS. final.mp4 entregue; aguardando ajustes.
