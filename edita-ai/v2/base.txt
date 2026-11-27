@@ -1,9 +1,9 @@
 [0:v]split=7[s0][s1][s2][s3][s4][s5][s6];
-[s0]trim=start=0.9:end=5.21,setpts=PTS-STARTPTS[v0];
-[s1]trim=start=5.21:end=8.09,setpts=PTS-STARTPTS,scale=1166:2074:flags=lanczos,crop=1080:1920:43:80[v1];
-[s2]trim=start=8.09:end=10.97,setpts=PTS-STARTPTS[v2];
-[s3]trim=start=10.97:end=14.21,setpts=PTS-STARTPTS,scale=1166:2074:flags=lanczos,crop=1080:1920:43:80[v3];
-[s4]trim=start=14.21:end=15.69,setpts=PTS-STARTPTS[v4];
-[s5]trim=start=15.69:end=20.65,setpts=PTS-STARTPTS,scale=1166:2074:flags=lanczos,crop=1080:1920:43:80[v5];
-[s6]trim=start=20.65:end=25.349999999999998,setpts=PTS-STARTPTS[v6];
+[s0]trim=start=0.9:end=5.15,setpts=PTS-STARTPTS[v0];
+[s1]trim=start=5.15:end=7.78,setpts=PTS-STARTPTS,scale=1166:2074:flags=lanczos,crop=1080:1920:43:80[v1];
+[s2]trim=start=7.78:end=10.52,setpts=PTS-STARTPTS[v2];
+[s3]trim=start=10.52:end=13.700000000000001,setpts=PTS-STARTPTS,scale=1166:2074:flags=lanczos,crop=1080:1920:43:80[v3];
+[s4]trim=start=13.700000000000001:end=15.120000000000001,setpts=PTS-STARTPTS[v4];
+[s5]trim=start=15.120000000000001:end=19.83,setpts=PTS-STARTPTS,scale=1166:2074:flags=lanczos,crop=1080:1920:43:80[v5];
+[s6]trim=start=19.83:end=24.18,setpts=PTS-STARTPTS[v6];
 [v0][v1][v2][v3][v4][v5][v6]concat=n=7:v=1:a=0,setsar=1,scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24[v]

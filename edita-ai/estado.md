@@ -30,3 +30,5 @@
 - final.mp4 entregue.
 - Ajuste final v2 (final_v3.mp4): palavra LED em roxo (#C48CFF) com brilho roxo (#8C3CFF), na legenda e no destaque grande. Sombra de cima bem leve (alpha 70); sombra de baixo mais forte (de y 980, alpha até 235).
 - PADRÃO PARA OS PRÓXIMOS: retoque leve-médio de pele · sombra escura embaixo · legenda Elegante na faixa marrom palavra por palavra · cartões pretos com ícones · palavras-tema podem ganhar cor própria (ex.: LED roxo com brilho).
+- Ela achou pausas longas → final_v4.mp4 "mais seco": cortadas 6 pausas/respiros internos (>0,15 s, limiar fala-10 dB) e emendas apertadas (bordas 0,02/0,04). Fala 21,3 s; vídeo 23,3 s. Pausas restantes ≤0,15 s.
+- PADRÃO: deixar sempre seco assim (pausas ≤0,12-0,15 s, sem respiros).

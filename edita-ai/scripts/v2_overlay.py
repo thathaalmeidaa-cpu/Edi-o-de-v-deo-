@@ -6,13 +6,18 @@ from v1b_overlay import LED_IMG, STAMP, STAMP_PAD, cal2
 sys.argv = _a
 
 DUR = float(sys.argv[1]) if len(sys.argv) > 1 else 24.45
-SEG = [(1.17, 5.48), (5.86, 8.74), (9.14, 12.02), (15.10, 18.34), (18.62, 20.10), (20.50, 25.46), (25.62, 28.32)]
+import json, os
+_cj = os.path.join(os.getcwd(), "cortes.json")
+SEG = json.load(open(_cj))["KEEP"] if os.path.exists(_cj) else \
+    [(1.17, 5.48), (5.86, 8.74), (9.14, 12.02), (15.10, 18.34), (18.62, 20.10), (20.50, 25.46), (25.62, 28.32)]
 OFF = []; acc = 0
 for a, b in SEG: OFF.append((a, b, a - acc)); acc += b - a
+FALA = acc
 def m(t):
+    """tempo do áudio original -> tempo no vídeo (dentro de um corte, vai para o próximo trecho)"""
     for a, b, off in OFF:
-        if a - 0.2 <= t <= b + 0.001: return t - off
-    raise ValueError(t)
+        if t <= b + 0.001: return max(a, t) - off
+    return OFF[-1][1] - OFF[-1][2]
 
 W_ORIG = [("Gosta", 1.23, 1.48), ("de", 1.48, 1.66), ("ficar", 1.66, 1.94), ("com", 1.94, 2.12), ("cílios", 2.12, 2.52), ("impecáveis,", 2.52, 3.22),
     ("mas", 3.3, 3.46), ("não", 3.46, 3.68), ("quer", 3.68, 3.9), ("ficar", 3.9, 4.14), ("refém", 4.14, 4.58), ("de", 4.58, 4.72), ("manutenção?", 4.72, 5.38),
