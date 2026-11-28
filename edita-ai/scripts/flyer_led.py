@@ -51,18 +51,25 @@ s, pad = shadow(selo, r=18, op=0.45)
 img.alpha_composite(s, (W - selo.width - 40 - pad, 760 - pad))
 
 # cartão do preço
-cw, ch = 860, 400
+cw, ch = 860, 430
 c = card(cw, ch, 235); cd = ImageDraw.Draw(c)
-spaced(cd, cw / 2, 40, "POR APENAS", IN("SemiBold", 32), NUDE, 6)
-rs, val = "R$ ", "119,90"
-f_rs, f_val = PF(70), PF(170)
-w = cd.textlength(rs, font=f_rs) + cd.textlength(val, font=f_val); x = (cw - w) / 2
-cd.text((x, 150), rs, font=f_rs, fill=NUDE); x += cd.textlength(rs, font=f_rs)
-cd.text((x, 82), val, font=f_val, fill=BRANCO)
-cd.line([(110, 300), (cw - 110, 300)], fill=NUDE + (90,), width=2)
-cd.text((cw / 2, 345), "Segunda-feira, 30/11  ·  dura de 30 a 40 dias", font=IN("Medium", 32), fill=(235, 228, 222), anchor="mm")
+# "De R$ 199,90" riscado
+fd = IN("Medium", 40); de_lbl, de_val = "De ", "R$ 199,90"
+w = cd.textlength(de_lbl, font=fd) + cd.textlength(de_val, font=fd); x = (cw - w) / 2
+cd.text((x, 34), de_lbl, font=fd, fill=(190, 180, 172)); x += cd.textlength(de_lbl, font=fd)
+cd.text((x, 34), de_val, font=fd, fill=(190, 180, 172))
+cd.line([(x - 4, 60), (x + cd.textlength(de_val, font=fd) + 4, 60)], fill=NUDE, width=4)
+# "por R$ 119,90"
+fp, f_rs, f_val = PFI(64), PF(70), PF(170)
+por, rs, val = "por ", "R$ ", "119,90"
+w = cd.textlength(por, font=fp) + cd.textlength(rs, font=f_rs) + cd.textlength(val, font=f_val); x = (cw - w) / 2
+cd.text((x, 176), por, font=fp, fill=NUDE); x += cd.textlength(por, font=fp)
+cd.text((x, 172), rs, font=f_rs, fill=NUDE); x += cd.textlength(rs, font=f_rs)
+cd.text((x, 104), val, font=f_val, fill=BRANCO)
+cd.line([(110, 326), (cw - 110, 326)], fill=NUDE + (90,), width=2)
+cd.text((cw / 2, 374), "Segunda-feira, 30/11  ·  dura de 30 a 40 dias", font=IN("Medium", 32), fill=(235, 228, 222), anchor="mm")
 s, pad = shadow(c, r=20, op=0.5)
-img.alpha_composite(s, ((W - cw) // 2 - pad, 1180 - pad))
+img.alpha_composite(s, ((W - cw) // 2 - pad, 1160 - pad))
 
 # chamada
 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)

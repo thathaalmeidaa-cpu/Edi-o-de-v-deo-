@@ -34,4 +34,4 @@
 - PADRÃO: deixar sempre seco assim (pausas ≤0,12-0,15 s, sem respiros).
 ## Flyer stories · Cílios de LED · seg 30/11 (flyers/flyer-led-30-11.png)
 - R$ 119,90 · 40% OFF · "Só nesta segunda" · foto do vídeo com retoque · LED roxo com brilho · botão "Agende pelo link da bio".
-- Suposição: R$ 119,90 já é o preço com desconto (não coloquei "de R$ ..." porque ela não informou o preço cheio).
+- Preço: de R$ 199,90 (riscado) por R$ 119,90 — confirmado por ela.
