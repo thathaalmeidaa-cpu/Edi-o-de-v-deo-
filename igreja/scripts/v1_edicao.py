@@ -218,7 +218,8 @@ def insert_card(t0, t, il, titulo, verso, ref):
     for k, ln in enumerate(lines):
         timg = Image.new("RGBA", (W, 130), (0, 0, 0, 0)); td = ImageDraw.Draw(timg)
         parts = ln.split("*")
-        f = IN("Black", 92)
+        f = IN("Black", 92); _sz = 92
+        while sum(td.textlength(x, font=f) for x in parts) > 980: _sz -= 4; f = IN("Black", _sz)
         tw = sum(td.textlength(x, font=f) for x in parts)
         x = (W - tw) / 2
         for i, x_txt in enumerate(parts):

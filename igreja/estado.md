@@ -36,3 +36,9 @@
   - Lista "Você já não tem tempo para" ORAR / LER A PALAVRA / CONGREGAR riscados; FRIO FRIO FRIO.
   - Final: cruz + "Desligue as distrações. Ligue-se a Deus." + SIGA.
   - Scripts: v2_cortes.py, v2_base.py, v2_edicao.py, v2_render.sh. Enviado; aguardando ajustes.
+- Logo da igreja: Drive "CIDADE_FORTE-01.png" (preta, fundo transparente) → igreja/marca/logo_preta.png. PADRÃO: cartão final com a logo no topo (scripts/marca.py). A (distrações) refeito com logo: igreja_distracoes_logo.mp4.
+## v3 · Opção B "A porta estreita" (mesmo vídeo do Pastor Pedro)
+- igreja_porta_estreita.mp4, 47,2 s (fala 43,6 s). Ordem: gancho "No inferno você pode dar a mão a 30 pessoas... a porta da salvação é estreita, só passa uma pessoa" (180-190) → "Aqui Jesus está dizendo..." (93-107) → "Mas Deus viu graça em você... dom gratuito" (133-144) → "salvação se recebe de graça, mas é responsabilidade sua manter ela" (145-149.5) → "salvação é individual, fala para o seu vizinho" (190-197.6). Parte "mais gente no inferno" deixada de fora (tom duro).
+- Palavras grandes: DAR A MÃO A/30 PESSOAS · FOQUE NA/PORTA ESTREITA · RESPONSABILIDADE/SUA · SALVAÇÃO É/INDIVIDUAL (2x).
+- Telas: porta estreita com pessoa (PRESTE ATENÇÃO) · Larga × Estreita (Mt 7:13-14) · presente (Ef 2:8). Final: logo + "A porta está aberta: JESUS É A PORTA" (Jo 10:9).
+- Scripts: v3_cortes.py, v3_edicao.py, v3_render.sh (reusa v2_base.py). Enviado; aguardando ajustes.

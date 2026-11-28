@@ -200,27 +200,9 @@ def frio_img(t):
     return im
 
 # ---------------- final ----------------
-CRUZ = None
+import marca
 def fim_card(t):
-    global CRUZ
-    p = t - FIM_A
-    fr = Image.new("RGBA", (W, H), BRANCO + (255,)); d = ImageDraw.Draw(fr)
-    if CRUZ is None: CRUZ = il_cruz()
-    place(fr, CRUZ, W / 2, 500, ease(p / 0.35), scale=0.9 + 0.1 * back(p / 0.45))
-    a = ease((p - 0.15) / 0.3)
-    timg = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); td = ImageDraw.Draw(timg)
-    td.text((W / 2, 70), "DESLIGUE AS DISTRAÇÕES.", font=IN("Black", 66), fill=PRETO, anchor="mm")
-    td.text((W / 2, 175), "LIGUE-SE A DEUS.", font=IN("Black", 96), fill=AZUL, anchor="mm")
-    place(fr, timg, W / 2, 960, a, dy=30 * (1 - a))
-    q = ease((p - 0.8) / 0.3)
-    if q > 0:
-        pulse = 1 + 0.035 * math.sin(max(0, p - 1.1) * 6) if p > 1.1 else 1
-        b = Image.new("RGBA", (820, 300), (0, 0, 0, 0)); bd = ImageDraw.Draw(b)
-        bd.rounded_rectangle((40, 40, 780, 160), 60, fill=PRETO)
-        bd.text((410, 100), "SIGA @cidadefortechurch_", font=IN("ExtraBold", 44), fill=BRANCO, anchor="mm")
-        bd.text((410, 215), "Envie para alguém que precisa ouvir isso", font=IN("Medium", 34), fill=CINZA, anchor="mm")
-        place(fr, b, W / 2, 1300, q, scale=pulse * (0.92 + 0.08 * back(q)))
-    return fr
+    return marca.fim_card(t, FIM_A, "DESLIGUE AS DISTRAÇÕES.", "LIGUE-SE A DEUS.")
 
 # ---------------- zoom ----------------
 def zoom_at(t):
