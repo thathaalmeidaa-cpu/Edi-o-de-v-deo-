@@ -26,3 +26,7 @@
 ## Carrossel do v1 (7 lâminas 1080x1350, scripts/v1_carrossel.py; quadros 4K f_12.6 e f_20.6 do original)
 - 1 capa (foto com Bíblia no alto + "Eu sou o que a BÍBLIA diz que eu sou" + etiqueta DECLARE EM VOZ ALTA) · 2 EU SOU (2Co 5:17, Jo 1:12, Rm 8:37) · 3 EU POSSO (Fp 4:13, Hb 4:16, 1Pe 5:7) · 4 EU TENHO (Sl 23:1, Rm 5:1, 1Jo 5:13) · 5 DEUS É FIEL (Lm 3:22-23) · 6 "Declare comigo" (foto escurecida) · 7 Salve/Envie/Siga + @cidadefortechurch_.
 - Aprovado. Pedido: SEM numeração (1/7...) no topo, para poder reaproveitar as lâminas. Removida. PADRÃO: carrossel sem número de página e sem "ARRASTE" (lâminas reaproveitáveis soltas).
+## v2 · "Vídeo Pedro" (Drive, .mov 639 MB, link liberado) · Reels
+- Pastor Pedro pregando no púlpito (camisa cinza, calça preta), flores e uvas na frente, luz azul. 3:18, 4K vertical (rotação -90), 30 qps, com áudio.
+- Transcrição em igreja/v2/trans.txt. Temas: distrações como estratégia do diabo p/ esfriar o crente (0-62 s); porta estreita Mt 7:13-14 (70-110); salvação pela graça / responsabilidade (125-160); mais gente no inferno / salvação é individual (160-197).
+- Proposta: opção A distrações (recomendada, ~45 s) ou B porta estreita/salvação individual. Aguardando escolha.
