@@ -20,3 +20,6 @@ save("whoosh", y * env)
 t = np.arange(int(R * 1.2)) / R
 ding = (np.sin(2 * np.pi * 1318 * t) + 0.5 * np.sin(2 * np.pi * 1976 * t) + 0.25 * np.sin(2 * np.pi * 2637 * t)) * np.exp(-t * 4)
 save("ding", ding * np.minimum(1, t / 0.005))
+t = np.arange(int(R * 0.15)) / R
+pop = np.sin(2 * np.pi * (900 - 2500 * t) * t) * np.exp(-t * 40)
+save("pop", pop)

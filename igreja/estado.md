@@ -29,4 +29,10 @@
 ## v2 · "Vídeo Pedro" (Drive, .mov 639 MB, link liberado) · Reels
 - Pastor Pedro pregando no púlpito (camisa cinza, calça preta), flores e uvas na frente, luz azul. 3:18, 4K vertical (rotação -90), 30 qps, com áudio.
 - Transcrição em igreja/v2/trans.txt. Temas: distrações como estratégia do diabo p/ esfriar o crente (0-62 s); porta estreita Mt 7:13-14 (70-110); salvação pela graça / responsabilidade (125-160); mais gente no inferno / salvação é individual (160-197).
-- Proposta: opção A distrações (recomendada, ~45 s) ou B porta estreita/salvação individual. Aguardando escolha.
+- Ela escolheu A (distrações).
+- Edição A (igreja_distracoes.mp4, 50 s; fala 46,2 s): ordem reorganizada → abre com "precisamos nos atentar não apenas com o pecado, mas também com as distrações" (49,6 s do original), depois 11-48 s, fecha com "as distrações é uma estratégia do diabo para esfriar o crente" (55-59,7 s). 5 pausas >0,22 s cortadas. Recorte 4K zoom 1,15 no topo.
+  - Palavras grandes: NÃO SÓ/O PECADO · MAS TAMBÉM/DISTRAÇÕES · VAI TE/ESFRIAR · ESTRATÉGIA/DO DIABO.
+  - Telas brancas ("PRESTE ATENÇÃO"): celular com notificações · termômetro baixando "O diabo vai te esfriando" · muro com rachadura "Ele acha uma brecha"; tela "SEGUNDO A BÍBLIA" Hebreus 12:1.
+  - Lista "Você já não tem tempo para" ORAR / LER A PALAVRA / CONGREGAR riscados; FRIO FRIO FRIO.
+  - Final: cruz + "Desligue as distrações. Ligue-se a Deus." + SIGA.
+  - Scripts: v2_cortes.py, v2_base.py, v2_edicao.py, v2_render.sh. Enviado; aguardando ajustes.
