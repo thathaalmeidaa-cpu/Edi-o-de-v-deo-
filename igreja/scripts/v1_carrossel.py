@@ -70,7 +70,6 @@ def capa():
     d.rounded_rectangle(((W - bw) / 2, 1012, (W + bw) / 2, 1148), 24, fill=AZUL)
     d.text((W / 2, 1082), "BÍBLIA", font=fb, fill=BRANCO, anchor="mm")
     d.text((W / 2, 1210), "DIZ QUE EU SOU", font=IN("Black", 78), fill=BRANCO, anchor="mm")
-    arraste(d, escuro=True)
     return fr
 
 # ---------- 2-5. verdades ----------
@@ -92,7 +91,6 @@ def verdade(i, il, tit, itens):
             d.text((150, y + 26 + 46 * k), ln, font=fb, fill=PRETO)
         d.text((150, y + 30 + 46 * len(linhas)), ref, font=fr_, fill=AZUL)
         y += hbox + 22
-    arraste(d)
     return fr
 
 SLIDES_VERDADE = [
@@ -114,7 +112,6 @@ def fiel(i):
     for k, ln in enumerate(wrap(d, "“As misericórdias do Senhor se renovam a cada manhã. Grande é a tua fidelidade.”", fq, 820)):
         d.text((W / 2, 1040 + 52 * k), ln, font=fq, fill=CINZA, anchor="mm")
     d.text((W / 2, 1040 + 52 * 2 + 30), "LAMENTAÇÕES 3:22-23", font=IN("Bold", 28), fill=AZUL, anchor="mm")
-    arraste(d)
     return fr
 
 # ---------- 6. declaração completa ----------
@@ -136,7 +133,6 @@ def declaracao(i):
     d.rounded_rectangle(((W - bw) / 2, 1000, (W + bw) / 2, 1120), 24, fill=AZUL)
     d.text((W / 2, 1061), txt, font=fb, fill=BRANCO, anchor="mm")
     d.text((W / 2, 1205), "Salve este post para declarar todos os dias.", font=IN("Medium", 34), fill=BRANCO, anchor="mm")
-    arraste(d, escuro=True)
     return fr
 
 # ---------- 7. chamada ----------
