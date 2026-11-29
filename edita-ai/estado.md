@@ -40,3 +40,4 @@
 - Gancho: "Você que é de *Belo Horizonte* e deseja iniciar na área da beleza..." · chamada provável "Me chame no Direct".
 - Perguntas abertas: itens da lista (kit? 8 horas?), chamada Direct, desfocar nome da aluna no certificado (IMG_6037).
 - Pasta do Drive foi aberta por link: lembrar de voltar para Restrito.
+- Respostas: sem kit completo (usar "materiais de apoio inclusos"); NÃO citar 8 horas; vídeo curto (vai ser patrocinado, ~30 s); chamada "Me chame no Direct"; desfocar nome da aluna no certificado. Ela vai gravar a narração (texto curto enviado) e mandar o áudio.
