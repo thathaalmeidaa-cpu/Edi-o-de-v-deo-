@@ -139,6 +139,44 @@ def cta(t, t0):
     return c
 
 HOOK_B = 3.0
+import os
+VAR = os.environ.get("VAR", "a")
+
+# ---- opção 2: gancho em tarjas + Direct sendo digitado ----
+def tarja(txt, font, bg, col, padx=34, pady=16, rot=-2):
+    tw = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(txt, font=font)
+    asc, desc = font.getmetrics()
+    im = Image.new("RGBA", (int(tw) + 2 * padx, asc + desc + 2 * pady), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, im.width, im.height), fill=bg)
+    d.text((padx, pady), txt, font=font, fill=col)
+    return shadow(im.rotate(rot, resample=Image.BICUBIC, expand=True), r=14, op=0.4)
+TJ1 = tarja("VOCÊ QUE É DE", IN("ExtraBold", 66), NUDE + (255,), FUNDO)
+TJ2 = tarja("Belo Horizonte", PFI(104), MARROM + (255,), BRANCO, rot=-2)
+TJ3 = tarja("e quer começar na beleza?", IN("Bold", 50), BRANCO + (255,), FUNDO, rot=-1)
+def hook_b(fr, t):
+    for i, ((im, pad), t0, y) in enumerate(((TJ1, 0.05, 930), (TJ2, 0.35, 1040), (TJ3, 0.75, 1210))):
+        if t < t0: continue
+        p = ease((t - t0) / 0.25); a = min(p, 1 - max(0, (t - (HOOK_B - 0.2)) / 0.2))
+        place(fr, im, W / 2, y - pad, a, dx=-120 * (1 - p))
+
+MSG = "Oi, Thaís! Quero saber do curso"
+def dm(t, t0):
+    w, h = 840, 330
+    c = card(w, h, 242); d = ImageDraw.Draw(c)
+    d.ellipse((36, 30, 100, 94), fill=MARROM); d.text((68, 62), "TA", font=PF(30), fill=NUDE, anchor="mm")
+    d.text((118, 34), "thaisalmeidaabeauty", font=IN("Bold", 30), fill=BRANCO)
+    d.text((118, 70), "Me chame no Direct", font=IN("Medium", 26), fill=NUDE)
+    d.line([(36, 116), (w - 36, 116)], fill=NUDE + (70,), width=2)
+    n = int(max(0, (t - t0 - 0.35)) / 0.05); txt = MSG[:n]
+    d.rounded_rectangle((36, 150, w - 150, 230), radius=40, fill=(40, 34, 30), outline=NUDE + (90,), width=2)
+    d.text((70, 172), txt if txt else "Mensagem...", font=IN("Medium", 32), fill=BRANCO if txt else (150, 140, 132))
+    if txt and int(t * 3) % 2 == 0 and n < len(MSG): d.line([(72 + d.textlength(txt, font=IN("Medium", 32)), 172), (72 + d.textlength(txt, font=IN("Medium", 32)), 208)], fill=NUDE, width=3)
+    done = n >= len(MSG); pul = 1.0 + (0.08 * math.sin((t - t0) * 9) if done else 0)
+    r = 40 * pul; cx_, cy_ = w - 88, 190
+    d.ellipse((cx_ - r, cy_ - r, cx_ + r, cy_ + r), fill=NUDE if done else (110, 95, 85))
+    d.polygon([(cx_ - 18, cy_ + 2), (cx_ + 20, cy_ - 16), (cx_ + 6, cy_ + 20), (cx_, cy_ + 6)], fill=FUNDO)
+    spaced(d, w / 2, 262, "ME CHAME NO DIRECT", IN("Bold", 30), NUDE, 5)
+    return c
 GROW_A, GROW_B = at("que", 1) - 0.05, at("te") - 0.15
 CUR_A, CUR_B = at("te") - 0.05, at("Prazer") - 0.1
 NOM_A, NOM_B = at("Thaís") - 0.1, at("se") - 0.25
@@ -150,7 +188,8 @@ CAP_HIDE = [(CUR_A, CUR_B), (CTA_A, 99)]
 
 def frame_at(t):
     fr = scrim.copy()
-    if t < HOOK_B:
+    if t < HOOK_B and VAR == "b": hook_b(fr, t)
+    elif t < HOOK_B:
         a = min(ease(t / 0.15), 1 - max(0, (t - (HOOK_B - 0.2)) / 0.2))
         place(fr, HOOK, W / 2, CARD_Y - 40, a, scale=0.9 + 0.1 * ease(t / 0.12))
     if t >= at("e") - 0.05 and not any(a <= t <= b for a, b in CAP_HIDE):
@@ -169,7 +208,7 @@ def frame_at(t):
             place(fr, im, W / 2, CARD_Y + 60 - pad, al, scale=s)
     if t >= CTA_A:
         p = ease((t - CTA_A) / 0.3)
-        sc, pad = shadow(cta(t, CTA_A)); place(fr, sc, W / 2, 1180 - pad, p, dy=40 * (1 - p))
+        sc, pad = shadow(dm(t, CTA_A) if VAR == "b" else cta(t, CTA_A)); place(fr, sc, W / 2, 1180 - pad, p, dy=40 * (1 - p))
     return fr
 
 SFX = [("whoosh", 0.0, .3), ("pop", GROW_A + 0.3, .3), ("pop", CUR_A + 0.4, .28), ("pop", CUR_A + 1.2, .28),

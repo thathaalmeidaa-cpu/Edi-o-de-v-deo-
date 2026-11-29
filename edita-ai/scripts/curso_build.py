@@ -5,18 +5,21 @@ R = B + "brutos/"
 Z = "scale=1166:2074:flags=lanczos,crop=1080:1920:43:80"
 FIT = "scale=1080:1920:flags=lanczos,setsar=1"
 # (novo_ini, novo_fim, fonte, ini_original, zoom)
-SEG = [
-    (0.00, 2.60, "IMG_6002.mov", 0.40, False),   # turma na sala
-    (2.60, 4.60, "IMG_6016.mov", 4.00, False),   # alunas abrindo o material
-    (4.60, 6.35, "IMG_6019.mov", 3.00, True),    # mapeamento na apostila
-    (6.35, 10.90, "IMG_6029.mov", 0.60, False),  # prática no manequim -> ela se apresenta
-    (10.90, 13.60, "IMG_6022.mov", 0.60, True),  # ela orientando a aluna
-    (13.60, 15.85, "IMG_6031.mov", 0.70, False), # ela falando
-    (15.85, 18.50, "IMG_6037.mov", 3.00, True),  # certificado (nome desfocado)
-    (18.50, 21.40, "IMG_6051.jpg", 0, False),    # formandas
-    (21.40, 22.85, "IMG_6031.mov", 8.50, True),  # "me chame no Direct"
-    (22.85, 24.60, "IMG_6075.jpg", 0, False),    # prática em modelo
-]
+VAR = os.environ.get("VAR", "a")
+SEG_A = [
+    (0.00, 2.60, "IMG_6002.mov", 0.40, False), (2.60, 4.60, "IMG_6016.mov", 4.00, False),
+    (4.60, 6.35, "IMG_6019.mov", 3.00, True), (6.35, 10.90, "IMG_6029.mov", 0.60, False),
+    (10.90, 13.60, "IMG_6022.mov", 0.60, True), (13.60, 15.85, "IMG_6031.mov", 0.70, False),
+    (15.85, 18.50, "IMG_6037.mov", 3.00, True), (18.50, 21.40, "IMG_6051.jpg", 0, False),
+    (21.40, 22.85, "IMG_6031.mov", 8.50, True), (22.85, 24.60, "IMG_6075.jpg", 0, False)]
+SEG_B = [  # opção 2: começa pelo resultado (formandas), outra ordem de imagens
+    (0.00, 2.60, "IMG_6051.jpg", 0, False), (2.60, 4.60, "IMG_6002.mov", 3.80, True),
+    (4.60, 6.35, "IMG_6016.mov", 4.00, False), (6.35, 10.90, "IMG_6029.mov", 0.60, False),
+    (10.90, 13.60, "IMG_6020.mov", 0.50, True), (13.60, 15.85, "IMG_6031.mov", 0.70, False),
+    (15.85, 18.50, "IMG_6037.mov", 3.00, True), (18.50, 21.40, "IMG_6022.mov", 4.00, True),
+    (21.40, 22.85, "IMG_6031.mov", 8.50, True), (22.85, 24.60, "IMG_6075.jpg", 0, False)]
+SEG = SEG_B if VAR == "b" else SEG_A
+SUF = "_b" if VAR == "b" else ""
 DUR = SEG[-1][1]
 ins, fc, labels = [], [], []
 for i, (a, b, src, o, z) in enumerate(SEG):
@@ -33,9 +36,9 @@ for i, (a, b, src, o, z) in enumerate(SEG):
     f += f",setsar=1,trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]"
     fc.append(f); labels.append(f"[v{i}]")
 fc.append("".join(labels) + f"concat=n={len(SEG)}:v=1:a=0,format=yuv420p,scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24[v]")
-open(B + "base.txt", "w").write(";\n".join(fc))
-cmd = f"ffmpeg -v error -y {' '.join(ins)} -filter_complex_script {B}base.txt -map '[v]' -r 30 -f rawvideo -pix_fmt bgr24 - | python3 /home/user/Edi-o-de-v-deo-/edita-ai/scripts/v2_retoque_pipe.py | ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 30 -i - -vf 'scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p' -c:v libx264 -crf 15 -preset fast -color_primaries bt709 -color_trc bt709 -colorspace bt709 {B}base_ret.mp4"
-open(B + "base_cmd.sh", "w").write(cmd + "\n")
+open(B + f"base{SUF}.txt", "w").write(";\n".join(fc))
+cmd = f"ffmpeg -v error -y {' '.join(ins)} -filter_complex_script {B}base{SUF}.txt -map '[v]' -r 30 -f rawvideo -pix_fmt bgr24 - | python3 /home/user/Edi-o-de-v-deo-/edita-ai/scripts/v2_retoque_pipe.py | ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 30 -i - -vf 'scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p' -c:v libx264 -crf 15 -preset fast -color_primaries bt709 -color_trc bt709 -colorspace bt709 {B}base_ret{SUF}.mp4"
+open(B + f"base_cmd{SUF}.sh", "w").write(cmd + "\n")
 
 # ---------- áudio: narração + falas dos vídeos ----------
 AUD = [  # (arquivo, ini_orig, fim_orig, novo_ini)
