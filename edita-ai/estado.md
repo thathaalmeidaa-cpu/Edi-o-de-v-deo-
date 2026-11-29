@@ -35,3 +35,8 @@
 ## Flyer stories · Cílios de LED · seg 30/11 (flyers/flyer-led-30-11.png)
 - R$ 119,90 · 40% OFF · "Só nesta segunda" · foto do vídeo com retoque · LED roxo com brilho · botão "Agende pelo link da bio".
 - Preço: de R$ 199,90 (riscado) por R$ 119,90 — confirmado por ela.
+## Anúncio do curso (Drive "Vídeo curso anúncio") — aguardando aprovação do roteiro
+- Falas úteis: IMG_6029 2,3-7,8 (apresentação) · IMG_6031 0-9,6 (condição especial, "me chame no Direct"). Resto = b-roll sem som (narração dela depois).
+- Gancho: "Você que é de *Belo Horizonte* e deseja iniciar na área da beleza..." · chamada provável "Me chame no Direct".
+- Perguntas abertas: itens da lista (kit? 8 horas?), chamada Direct, desfocar nome da aluna no certificado (IMG_6037).
+- Pasta do Drive foi aberta por link: lembrar de voltar para Restrito.
