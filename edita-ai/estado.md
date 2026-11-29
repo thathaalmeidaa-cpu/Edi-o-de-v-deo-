@@ -41,3 +41,5 @@
 - Perguntas abertas: itens da lista (kit? 8 horas?), chamada Direct, desfocar nome da aluna no certificado (IMG_6037).
 - Pasta do Drive foi aberta por link: lembrar de voltar para Restrito.
 - Respostas: sem kit completo (usar "materiais de apoio inclusos"); NÃO citar 8 horas; vídeo curto (vai ser patrocinado, ~30 s); chamada "Me chame no Direct"; desfocar nome da aluna no certificado. Ela vai gravar a narração (texto curto enviado) e mandar o áudio.
+- Áudio "Áudio anúncio curso": ela gravou só a abertura ("...área da beleza que mais cresce no mercado atualmente, te apresento o meu curso de extensão de cílios"). Sem trechos mudos: b-roll por baixo das falas.
+- anuncio_curso.mp4 (24,6 s, -14 LUFS): gancho BH · gráfico "a área que mais cresce" · cartão do curso (Do zero / Teoria + prática em modelo / Materiais de apoio inclusos) · nome "Thaís Almeida · lash e educadora" · certificado (nome da aluna desfocado) + carimbo · selo "Condição especial" · cartão "Me chame no Direct". Texto na metade de baixo (rostos em cima). Entregue; aguardando ajustes.

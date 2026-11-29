@@ -10,3 +10,5 @@ edita-ai/flyers/f*.png
 !edita-ai/flyers/flyer-*.png
 edita-ai/leao/
 edita-ai/curso/brutos/
+edita-ai/curso/*.png
+edita-ai/curso/base_cmd.sh
