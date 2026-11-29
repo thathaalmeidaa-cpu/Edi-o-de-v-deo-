@@ -8,8 +8,8 @@ from PIL import Image, ImageDraw
 W, H = 1080, 1920
 fr = Image.new("RGBA", (W, H), BRANCO + (255,)); d = ImageDraw.Draw(fr)
 lg = marca.logo(230); fr.alpha_composite(lg, ((W - lg.width) // 2, 300))
-il = il_celular(p=1.0); il = il.resize((int(il.width * 1.25), int(il.height * 1.25)), Image.LANCZOS)
-fr.alpha_composite(il, ((W - il.width) // 2, 560))
+il = il_celular(p=1.0); il = il.resize((int(il.width * 0.9), int(il.height * 0.9)), Image.LANCZOS)
+fr.alpha_composite(il, ((W - il.width) // 2, 660))
 def fit(txt, size, maxw):
     while d.textlength(txt, font=IN("Black", size)) > maxw: size -= 4
     return IN("Black", size)
