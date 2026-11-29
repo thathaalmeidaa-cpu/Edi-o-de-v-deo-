@@ -43,7 +43,7 @@
 - Telas: porta estreita com pessoa (PRESTE ATENÇÃO) · Larga × Estreita (Mt 7:13-14) · presente (Ef 2:8). Final: logo + "A porta está aberta: JESUS É A PORTA" (Jo 10:9).
 - Scripts: v3_cortes.py, v3_edicao.py, v3_render.sh (reusa v2_base.py). APROVADOS os dois (A com logo e B).
 - Capa extra da porta estreita SEM foto (pedido dela): fundo branco, logo, ilustração da porta estreita + pessoa, "A PORTA DA SALVAÇÃO / É ESTREITA / só passa uma pessoa" (scripts/v3_capa_sem_foto.py).
-- Capa SEM foto das distrações: logo + celular 99+ notificações + "NÃO É SÓ O PECADO. / DISTRAÇÕES / também te esfriam" (scripts/v2_capa_sem_foto.py). PREFERÊNCIA: capas sem foto, fundo branco + ilustração PEQUENA (escala 0,9, não 1,25).
+- Capa SEM foto das distrações: logo + celular 99+ notificações + "CUIDADO COM AS / DISTRAÇÕES" (sem subtítulo, pedido dela) (scripts/v2_capa_sem_foto.py). PREFERÊNCIA: capas sem foto, fundo branco + ilustração PEQUENA (escala 0,9, não 1,25).
 - Capas (scripts/v2_capas.py, 1080x1920, textos dentro da área 3:4 do perfil, logo branca no topo): distrações = foto 52 s "NÃO É SÓ O PECADO. / DISTRAÇÕES / TAMBÉM TE ESFRIAM"; porta = foto 182 s (braço aberto) "A PORTA DA SALVAÇÃO / É ESTREITA / SÓ PASSA UMA PESSOA". Legendas dos 2 posts enviadas.
 ## Perfil (print 28/11): 580 seguidores, 173 posts, 46,6 mil visualizações/30 dias → conteúdo alcança, perfil não converte.
 - Sugestões dadas: bio nova (3 opções), nome "Cidade Forte Church | Igreja em BH", Pix só no destaque Contribuição, fixar melhor Reels + vídeo de boas-vindas (ela vai montar o material), Collab com perfil do pastor, 3 Reels/semana.
