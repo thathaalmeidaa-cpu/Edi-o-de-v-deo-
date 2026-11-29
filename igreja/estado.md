@@ -48,3 +48,7 @@
 ## Perfil (print 28/11): 580 seguidores, 173 posts, 46,6 mil visualizações/30 dias → conteúdo alcança, perfil não converte.
 - Sugestões dadas: bio nova (3 opções), nome "Cidade Forte Church | Igreja em BH", Pix só no destaque Contribuição, fixar melhor Reels + vídeo de boas-vindas (ela vai montar o material), Collab com perfil do pastor, 3 Reels/semana.
 - Capas de destaque (scripts/destaques.py, 1080x1920, fundo preto, ícone branco com detalhe azul): Quem somos (símbolo CF), Pregações, Contribuição, Eventos, Células, Localização.
+## Vídeo "Quem somos" (para fixar no perfil)
+- Material: Drive pasta "Igreja cidade forte" (link liberado): 4 vídeos curtos (5316 fachada com letreiro · 5330 recepção na porta · 5339 igreja em adoração · 5321 casal acenando em frente ao painel "2026 o ano da busca") + 11 fotos (oração, mãos levantadas, abraços, crianças com Bíblia).
+- Música e narração: ela vai fazer DEPOIS; 1ª versão sem áudio (faixa muda).
+- v1 (scripts/quem_somos.py, 30,7 s): fachada "BEM-VINDO À CIDADE FORTE" → porta "AQUI VOCÊ É BEM-RECEBIDO" → adoração → 4 fotos "UM LUGAR DE ORAÇÃO" → 3 fotos "UM LUGAR DE FAMÍLIA" → 3 fotos crianças "PARA TODAS AS IDADES" → casal "TE ESPERAMOS DE BRAÇOS ABERTOS" → final branco com logo, cultos Qui 20h / Dom 19h, endereço, SIGA. Fotos com zoom lento; flash branco leve nas trocas. Enviado; aguardando opinião.
