@@ -17,5 +17,5 @@ d.text((W / 2, 1300), "CUIDADO COM AS", font=fit("CUIDADO COM AS", 80, 940), fil
 f = fit("DISTRAÇÕES", 130, 860); bw = d.textlength("DISTRAÇÕES", font=f) + 70; hh = int(f.size * 1.3)
 d.rounded_rectangle(((W - bw) / 2, 1365, (W + bw) / 2, 1365 + hh), 26, fill=AZUL)
 d.text((W / 2, 1365 + hh / 2 + 4), "DISTRAÇÕES", font=f, fill=BRANCO, anchor="mm")
-# (sem subtítulo)
+spaced(d, (W / 2, 1365 + hh + 40), "ELAS ESFRIAM A SUA FÉ", IN("Bold", 34), CINZA, 8)
 fr.convert("RGB").save(out, quality=95); print("ok")
