@@ -60,3 +60,4 @@
 - LED nas CAPAS agora também caramelo #A8743F (sem roxo). Vídeos já entregues ainda têm LED roxo — oferecido trocar.
 - Vídeo LED re-renderizado com LED caramelo: v2/cilios_led_final.mp4 (substitui final_v4). Teste de força simples não tem LED; anúncio do curso não tem LED.
 - DECISÃO: LED volta a ser ROXO #C48CFF com brilho (exceção da paleta). Demais destaques caramelo. Nova capa lançamento LED (capa_led_v2.py): zoom no olho + luz, sem boca/rosto, fundo escurecido, NOVIDADE nude · 'Cílios de' branco · LED roxo · 'DURABILIDADE DE 30 A 40 DIAS' caramelo. Vídeo do LED já postado.
+- capas/capa_treino_lash_iniciante.jpg (creme, só texto, texto no meio para não ficar sob o contador de views). Post de feedback com print não pode ser editado (post de foto) — modelo novo só para os próximos. Pendentes oferecidos: subir texto da capa de sobrancelha; refazer Start Lash (precisa da foto).
