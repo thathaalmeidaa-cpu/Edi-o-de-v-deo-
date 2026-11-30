@@ -24,7 +24,7 @@ lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
 # etiqueta BH
 f = IN("ExtraBold", 38); txt = "BELO HORIZONTE  •  MG"
 tw = sum(d.textlength(c, font=f) for c in txt) + 4 * (len(txt) - 1)
-pw, ph = int(tw + 120), 84; px = (W - pw) // 2; py = 1010
+pw, ph = int(tw + 120), 84; px = (W - pw) // 2; py = 1060
 d.rounded_rectangle((px, py, px + pw, py + ph), radius=ph // 2, fill=NUDE + (255,))
 # pin
 cx0, cy0 = px + 52, py + 34
@@ -33,12 +33,11 @@ d.ellipse((cx0 - 6, cy0 - 6, cx0 + 6, cy0 + 6), fill=NUDE)
 spaced(d, W / 2 + 26, py + 18, txt, f, FUNDO + (255,), 4)
 img.alpha_composite(lay)
 
-t1 = text_runs(parse("Curso de"), 96); img.alpha_composite(t1, ((W - t1.width) // 2, 1120))
-t2 = text_runs(parse("*Extensão de Cílios*"), 112); img.alpha_composite(t2, ((W - t2.width) // 2, 1225))
+t1 = text_runs(parse("Curso de"), 96); img.alpha_composite(t1, ((W - t1.width) // 2, 1170))
+t2 = text_runs(parse("*Extensão de Cílios*"), 112); img.alpha_composite(t2, ((W - t2.width) // 2, 1275))
 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-spaced(d, W / 2, 1390, "PARA INICIANTES", IN("Bold", 44), BRANCO + (255,), 10)
-d.line([(300, 1470), (W - 300, 1470)], fill=NUDE + (150,), width=2)
-d.text((W / 2, 1520), "Do zero · Teoria + prática · Certificado", font=IN("Medium", 38), fill=(238, 230, 224, 255), anchor="mm")
+d.line([(300, 1445), (W - 300, 1445)], fill=NUDE + (150,), width=2)
+d.text((W / 2, 1500), "Teoria + prática em modelo · Certificado", font=IN("Medium", 38), fill=(238, 230, 224, 255), anchor="mm")
 img.alpha_composite(lay)
 
 img.convert("RGB").save(D + "capa_anuncio_curso.jpg", quality=95)
