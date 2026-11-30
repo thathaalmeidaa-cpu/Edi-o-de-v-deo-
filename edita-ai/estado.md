@@ -58,3 +58,4 @@
 - Destaques (destaques/): fundo marrom + ícone nude em traço: curso, alunas, feedbacks, cílios de LED (brilho roxo), agenda, localização, semi joias, loja (para Mercado Livre, sem logo de marca).
 - PALETA FINAL (pedido dela: letra de destaque igual em fundo claro e escuro): destaque CARAMELO #A8743F (contraste ~3,9 no creme e ~4,5 no escuro). Texto principal: branco no escuro / marrom #3B2418 no creme. Fundos: creme #FEFDF9, marrom #3B2418, sombra #1E140E. Etiquetas nude #E6CFBF com letra marrom. Exceção: LED roxo #C48CFF com brilho.
 - LED nas CAPAS agora também caramelo #A8743F (sem roxo). Vídeos já entregues ainda têm LED roxo — oferecido trocar.
+- Vídeo LED re-renderizado com LED caramelo: v2/cilios_led_final.mp4 (substitui final_v4). Teste de força simples não tem LED; anúncio do curso não tem LED.
