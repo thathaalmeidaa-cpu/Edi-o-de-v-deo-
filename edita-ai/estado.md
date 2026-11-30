@@ -63,3 +63,4 @@
 - capas/capa_treino_lash_iniciante.jpg (creme, só texto, texto no meio para não ficar sob o contador de views). Post de feedback com print não pode ser editado (post de foto) — modelo novo só para os próximos. Pendentes oferecidos: subir texto da capa de sobrancelha; refazer Start Lash (precisa da foto).
 - Sobrancelha: texto subido (pílula y960) para não ficar sob o contador de views. PADRÃO: bloco de texto das capas termina até ~y1400 (contador de views fica no canto inferior esquerdo do feed). Aguardando foto original do Start Lash.
 - posts/post_localizacao.jpg (1080x1350, creme): título 'Onde estamos localizados' (sem 'Venha nos visitar', a pedido) · mapa ilustrado + pin · Rua Maria Francisca, 701 · Bairro Boa Vista · BH/MG · botão 'Agende pelo link da bio'.
+- capas/capa_start_lash.jpg: FORMANDAS · Curso Start Lash (caramelo) · 'Extensão de cílios · Certificado'; nomes das alunas desfocados nos certificados.
