@@ -64,3 +64,4 @@
 - Sobrancelha: texto subido (pílula y960) para não ficar sob o contador de views. PADRÃO: bloco de texto das capas termina até ~y1400 (contador de views fica no canto inferior esquerdo do feed). Aguardando foto original do Start Lash.
 - posts/post_localizacao.jpg (1080x1350, creme): título 'Onde estamos localizados' (sem 'Venha nos visitar', a pedido) · mapa ilustrado + pin · Rua Maria Francisca, 701 · Bairro Boa Vista · BH/MG · botão 'Agende pelo link da bio'.
 - capas/capa_start_lash.jpg: FORMANDAS · Curso Start Lash (caramelo) · 'Extensão de cílios · Certificado'; nomes das alunas desfocados nos certificados.
+- Durabilidade (ela editou no CapCut): capas/capa_durabilidade.jpg simples no estilo do modelo (foto escurecida da pinça + 'Agora eu quero ver falarem que o cílio' branco + 'caiu sozinho!' roxo com brilho). Legenda no estilo do modelo enviada.
