@@ -4,6 +4,8 @@ sys.argv = [sys.argv[0]]
 sys.path.insert(0, "/home/user/Edi-o-de-v-deo-/edita-ai/scripts")
 from v1_overlay import *
 from retoque import retoque
+CARAMELO = (168, 116, 63)  # #A8743F: cor de destaque única (fundo claro e escuro)
+text_runs_c = lambda p, sz: text_runs(p, sz, accent=CARAMELO)
 
 D = "/home/user/Edi-o-de-v-deo-/edita-ai/curso/"
 im = cv2.imread(D + "brutos/IMG_6051.jpg")
@@ -33,8 +35,8 @@ d.ellipse((cx0 - 6, cy0 - 6, cx0 + 6, cy0 + 6), fill=NUDE)
 spaced(d, W / 2 + 26, py + 18, txt, f, FUNDO + (255,), 4)
 img.alpha_composite(lay)
 
-t1 = text_runs(parse("Curso de"), 96); img.alpha_composite(t1, ((W - t1.width) // 2, 1170))
-t2 = text_runs(parse("*Extensão de Cílios*"), 112); img.alpha_composite(t2, ((W - t2.width) // 2, 1275))
+t1 = text_runs_c(parse("Curso de"), 96); img.alpha_composite(t1, ((W - t1.width) // 2, 1170))
+t2 = text_runs_c(parse("*Extensão de Cílios*"), 112); img.alpha_composite(t2, ((W - t2.width) // 2, 1275))
 lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
 d.line([(300, 1445), (W - 300, 1445)], fill=NUDE + (150,), width=2)
 d.text((W / 2, 1500), "Teoria + prática em modelo · Certificado", font=IN("Medium", 38), fill=(238, 230, 224, 255), anchor="mm")

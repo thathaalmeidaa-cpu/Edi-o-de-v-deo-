@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 F = "/home/user/Edi-o-de-v-deo-/edita-ai/fontes/"; I = "/usr/share/fonts/opentype/inter/"
 PF = lambda s: ImageFont.truetype(F + "pf3.ttf", s); PFI = lambda s: ImageFont.truetype(F + "pf2.ttf", s)
 IN = lambda w, s: ImageFont.truetype(I + f"Inter-{w}.otf", s)
-CREME, MARROM, CARAMELO, NUDE, TEXTO = (254, 253, 249), (59, 36, 24), (148, 96, 47), (230, 207, 191), (60, 50, 44)
+CREME, MARROM, CARAMELO, NUDE, TEXTO = (254, 253, 249), (59, 36, 24), (168, 116, 63), (230, 207, 191), (60, 50, 44)
 W, H = 1080, 1350
 D = "/home/user/Edi-o-de-v-deo-/edita-ai/feedback/"
 out, prt = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else None)

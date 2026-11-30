@@ -4,6 +4,8 @@ sys.argv = [sys.argv[0]]
 sys.path.insert(0, "/home/user/Edi-o-de-v-deo-/edita-ai/scripts")
 from v1_overlay import *
 from retoque import retoque
+CARAMELO = (168, 116, 63)  # #A8743F: cor de destaque única (fundo claro e escuro)
+text_runs_c = lambda p, sz: text_runs(p, sz, accent=CARAMELO)
 from v2_overlay import ROXO, ROXO_LUZ
 C = "/home/user/Edi-o-de-v-deo-/edita-ai/capas/"
 
@@ -54,7 +56,7 @@ def centered(img, im, y): img.alpha_composite(im, ((W - im.width) // 2, int(y)))
 img = bg(C + "led_24.8.png")
 sombra(img, top_strength=235, top_h=980, bot_from=1500, bot_strength=120)
 pill(img, "NOVIDADE", 300)
-centered(img, text_runs(parse("Cílios de"), 110), 410)
+centered(img, text_runs_c(parse("Cílios de"), 110), 410)
 led_word(img, 680)
 sub(img, "Durabilidade de 30 a 40 dias", 900)
 img.convert("RGB").save(C + "capa_lancamento_led.jpg", quality=95)
@@ -63,8 +65,8 @@ img.convert("RGB").save(C + "capa_lancamento_led.jpg", quality=95)
 img = bg(C + "forca_73.5.png", scale=1.25, cx=560, top=440, ret=False)
 sombra(img, top_strength=150, top_h=380, bot_from=880, bot_strength=245)
 pill(img, "TESTE DE FORÇA", 1090)
-centered(img, text_runs(parse("Será que"), 104), 1190)
-centered(img, text_runs(parse("*aguenta?*"), 128), 1290)
+centered(img, text_runs_c(parse("Será que"), 104), 1190)
+centered(img, text_runs_c(parse("*aguenta?*"), 128), 1290)
 g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
 f1 = IN("Medium", 40); a = "Cílios de "; b = "LED"
 w = gd.textlength(a, font=f1) + gd.textlength(b, font=IN("Bold", 40)); x = (W - w) / 2
