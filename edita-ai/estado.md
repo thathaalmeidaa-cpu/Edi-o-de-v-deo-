@@ -66,3 +66,4 @@
 - capas/capa_start_lash.jpg: FORMANDAS · Curso Start Lash (caramelo) · 'Extensão de cílios · Certificado'; nomes das alunas desfocados nos certificados.
 - Durabilidade (ela editou no CapCut): capas/capa_durabilidade.jpg simples no estilo do modelo (foto escurecida da pinça + 'Agora eu quero ver falarem que o cílio' branco + 'caiu sozinho!' roxo com brilho). Legenda no estilo do modelo enviada.
 - Capa durabilidade refeita: quadro com a luz LED acesa (cor natural azul/roxa da luz), texto branco + 'caiu sozinho!' caramelo (sem roxo no texto, a pedido).
+- Exemplo alternativo: capas/capa_durabilidade_pinca.jpg (pinça pendurada; texto mais alto e menor). Aguardando ela escolher entre LED e pinça.
