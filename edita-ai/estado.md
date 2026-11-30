@@ -49,3 +49,6 @@
 - Referência do Instagram não abre daqui (instagram bloqueado). Áudio original = conversa ambiente → mudo; ela põe música no app.
 - teste_forca_led.mp4 (28,5 s): gancho "Cílios de LED: será que aguenta?" · processo acelerado ~7,7x (orig 18-64) · teste em tempo real (orig 70,5-84,5) "Agora só os fios segurando a pinça" / "E não solta!" · "Durabilidade de 30 a 40 dias" · cartão "Agende pelo link da bio". LED roxo com brilho.
 - Ela não quis tanto texto → teste_forca_simples.mp4: um único texto o vídeo todo, estilo trend (Inter Bold branco com contorno): 'Agora eu quero ver vocês falarem que o cílio caiu sozinho...'. PREFERÊNCIA: vídeos de prova/teste = texto mínimo.
+## Perfil / capas
+- Revisão do perfil enviada (bio, link com "brauty", destaques, fixados). Ela pediu começar pelas capas dos Reels.
+- capas/capa_lancamento_led.jpg (NOVIDADE · Cílios de LED roxo · 30 a 40 dias) e capas/capa_teste_forca.jpg (TESTE DE FORÇA · Será que aguenta? · Cílios de LED). Padrão: foto + sombra marrom-escura + pílula nude + Playfair; texto dentro do recorte do feed.
