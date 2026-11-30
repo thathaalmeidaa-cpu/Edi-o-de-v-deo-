@@ -46,7 +46,7 @@ def caption(gi, wi):
         cap_cache[(gi, wi)] = faixa(runs_led(parts, 58), px=40, py=18)
     return cap_cache[(gi, wi)]
 
-ROXO, ROXO_LUZ = (168, 116, 63), (150, 100, 50)  # LED em caramelo #A8743F (antes roxo)
+ROXO, ROXO_LUZ = (196, 140, 255), (140, 60, 255)  # LED roxo (ela preferiu o roxo)
 def runs_led(parts, size):
     """como text_runs, mas a palavra LED fica roxa com luz saindo dela"""
     f, fi = PF(size), PFI(size)

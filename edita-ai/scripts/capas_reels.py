@@ -7,7 +7,7 @@ from retoque import retoque
 CARAMELO = (168, 116, 63)  # #A8743F: cor de destaque única (fundo claro e escuro)
 text_runs_c = lambda p, sz: text_runs(p, sz, accent=CARAMELO)
 from v2_overlay import ROXO, ROXO_LUZ
-ROXO, ROXO_LUZ = CARAMELO, (150, 100, 50)  # LED também no caramelo (pedido dela)
+# LED roxo (ela voltou atrás: roxo ficou melhor)
 C = "/home/user/Edi-o-de-v-deo-/edita-ai/capas/"
 
 def spaced(d, cx, y, txt, font, fill, track=6):
