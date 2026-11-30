@@ -53,3 +53,4 @@
 - Revisão do perfil enviada (bio, link com "brauty", destaques, fixados). Ela pediu começar pelas capas dos Reels.
 - capas/capa_lancamento_led.jpg (NOVIDADE · Cílios de LED roxo · 30 a 40 dias) e capas/capa_teste_forca.jpg (TESTE DE FORÇA · Será que aguenta? · Cílios de LED). Padrão: foto + sombra marrom-escura + pílula nude + Playfair; texto dentro do recorte do feed.
 - Modelo Feedback da aluna (feedback/capa_feedback_modelo.jpg, 1080x1350): fundo creme + logo/linha originais + pílula 'DEPOIMENTO REAL' + 'Feedback da aluna' (marrom + caramelo itálico) + cartão branco com depoimento real (do post dela) ou print (scripts/feedback_capa.py saida.jpg print.png). Sem estrelas/curso inventados.
+- capas/capa_curso_sobrancelhas.jpg: FORMANDAS · Curso de Design de Sobrancelhas (corrigido de 'Dezing'/'Desing'). Os certificados impressos também dizem 'desing' — avisada. Falta: print do feedback para refazer a capa antiga.
