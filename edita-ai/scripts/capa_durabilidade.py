@@ -6,8 +6,9 @@ from v1_overlay import *
 from PIL import ImageEnhance
 C = "/home/user/Edi-o-de-v-deo-/edita-ai/capas/"
 ROXO, ROXO_LUZ = (196, 140, 255), (140, 60, 255)
-src = Image.open(C + "forca_73.5.png").convert("RGB")
-src = src.resize((int(1080 * 1.25), int(1920 * 1.25)), Image.LANCZOS).crop((115, 300, 1195, 2220))
+src = Image.open(C + "dled_23.5.png").convert("RGB")
+src = src.resize((int(1080 * 1.7), int(1920 * 1.7)), Image.LANCZOS)
+src = src.crop((380, 920, 380 + 1080, 920 + 1920))
 src = ImageEnhance.Brightness(src).enhance(0.72)
 img = src.convert("RGBA")
 sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
@@ -23,7 +24,7 @@ def line(txt, font, col, glow=False):
     dd.text((40, 40), txt, font=font, fill=col)
     s = Image.new("RGBA", im.size, (0, 0, 0, 0)); s.paste((0, 0, 0, 150), (0, 4), im.split()[3])
     out.alpha_composite(s.filter(ImageFilter.GaussianBlur(8))); out.alpha_composite(im); return out
-L = [line("Agora eu quero ver", PF(92), BRANCO), line("falarem que o cílio", PF(92), BRANCO), line("caiu sozinho!", PFI(128), ROXO, glow=True)]
+L = [line("Agora eu quero ver", PF(92), BRANCO), line("falarem que o cílio", PF(92), BRANCO), line("caiu sozinho!", PFI(128), (168, 116, 63))]
 y = 330
 for im in L:
     img.alpha_composite(im, ((W - im.width) // 2, y)); y += im.height - 70
