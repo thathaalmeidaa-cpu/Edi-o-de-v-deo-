@@ -14,14 +14,11 @@ def spaced(dr, cx, y, txt, font, fill, track=6):
     w = sum(dr.textlength(c, font=font) for c in txt) + track * (len(txt) - 1); x = cx - w / 2
     for c in txt: dr.text((x, y), c, font=font, fill=fill); x += dr.textlength(c, font=font) + track
 
-f = IN("Bold", 30); t = "ONDE ESTAMOS"; tw = sum(d.textlength(c, font=f) for c in t) + 6 * (len(t) - 1)
-pw = tw + 80; d.rounded_rectangle(((W - pw) / 2, 185, (W + pw) / 2, 249), radius=32, fill=NUDE); spaced(d, W / 2, 200, t, f, MARROM, 6)
-t1, t2 = "Venha nos ", "visitar"
-w = d.textlength(t1, font=PF(96)) + d.textlength(t2, font=PFI(104)); x = (W - w) / 2
-d.text((x, 275), t1, font=PF(96), fill=MARROM); d.text((x + d.textlength(t1, font=PF(96)), 268), t2, font=PFI(104), fill=CARAMELO)
+d.text((W / 2, 225), "Onde estamos", font=PF(96), fill=MARROM, anchor="mm")
+d.text((W / 2, 340), "localizados", font=PFI(104), fill=CARAMELO, anchor="mm")
 
 # mapa ilustrado
-mx0, my0, mw, mh = 110, 440, 860, 420
+mx0, my0, mw, mh = 110, 450, 860, 410
 mp = Image.new("RGBA", (mw, mh), (0, 0, 0, 0)); md = ImageDraw.Draw(mp)
 md.rounded_rectangle((0, 0, mw - 1, mh - 1), radius=36, fill=(244, 236, 226))
 random.seed(7)
