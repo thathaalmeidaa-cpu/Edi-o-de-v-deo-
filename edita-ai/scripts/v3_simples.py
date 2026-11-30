@@ -11,7 +11,7 @@ def linha(txt, size=62):
     d.text((20, 15), txt, font=f, fill=BRANCO, stroke_width=3, stroke_fill=(0, 0, 0))
     sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 150), (0, 4), im.split()[3])
     out = sh.filter(ImageFilter.GaussianBlur(8)); out.alpha_composite(im); return out
-TXT = stack([linha("Quero ver vocês falarem"), linha("agora que o cílio"), linha("saiu sozinho...")], gap=-14)
+TXT = stack([linha("Agora eu quero ver vocês"), linha("falarem que o cílio"), linha("caiu sozinho...")], gap=-14)
 scr = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(scr)
 for y in range(0, 620): sd.line([(0, y), (W, y)], fill=(0, 0, 0, int(90 * (1 - y / 620) ** 1.3)))
 def frame_at(t):
