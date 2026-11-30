@@ -45,3 +45,6 @@
 - anuncio_curso.mp4 (24,6 s, -14 LUFS): gancho BH · gráfico "a área que mais cresce" · cartão do curso (Do zero / Teoria + prática em modelo / Materiais de apoio inclusos) · nome "Thaís Almeida · lash e educadora" · certificado (nome da aluna desfocado) + carimbo · selo "Condição especial" · cartão "Me chame no Direct". Texto na metade de baixo (rostos em cima). Entregue; aguardando ajustes.
 - Opção 1 aprovada ("excelente"). Opção 2 (anuncio_curso_opcao2.mp4, VAR=b): abre com foto das formandas + gancho em tarjas (VOCÊ QUE É DE / Belo Horizonte / e quer começar na beleza?), outra ordem de imagens, final com mensagem de Direct sendo digitada. Mesmo áudio.
 - Capa: tirado 'para iniciantes' (ela não quer afastar quem já é avançada). Linha: 'Teoria + prática em modelo · Certificado'. Vídeo e legenda ainda citam 'iniciantes' — oferecido ajustar.
+## v3 · "Vídeo led durabilidade" (Drive, 94,8 s) — teste de força, edição simples
+- Referência do Instagram não abre daqui (instagram bloqueado). Áudio original = conversa ambiente → mudo; ela põe música no app.
+- teste_forca_led.mp4 (28,5 s): gancho "Cílios de LED: será que aguenta?" · processo acelerado ~7,7x (orig 18-64) · teste em tempo real (orig 70,5-84,5) "Agora só os fios segurando a pinça" / "E não solta!" · "Durabilidade de 30 a 40 dias" · cartão "Agende pelo link da bio". LED roxo com brilho.
