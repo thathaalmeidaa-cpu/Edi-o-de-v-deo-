@@ -24,7 +24,7 @@ def line(txt, font, col, glow=False):
     dd.text((40, 40), txt, font=font, fill=col)
     s = Image.new("RGBA", im.size, (0, 0, 0, 0)); s.paste((0, 0, 0, 150), (0, 4), im.split()[3])
     out.alpha_composite(s.filter(ImageFilter.GaussianBlur(8))); out.alpha_composite(im); return out
-L = [line("Agora eu quero ver", PF(92), BRANCO), line("falarem que o cílio", PF(92), BRANCO), line("caiu sozinho!", PFI(128), (168, 116, 63))]
+L = [line("Agora eu quero ver", PF(86), BRANCO), line("falarem que os cílios", PF(86), BRANCO), line("caíram sozinhos!", PFI(112), (168, 116, 63))]
 y = 330
 for im in L:
     img.alpha_composite(im, ((W - im.width) // 2, y)); y += im.height - 70
