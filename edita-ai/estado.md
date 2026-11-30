@@ -55,3 +55,4 @@
 - Modelo Feedback da aluna (feedback/capa_feedback_modelo.jpg, 1080x1350): fundo creme + logo/linha originais + pílula 'DEPOIMENTO REAL' + 'Feedback da aluna' (marrom + caramelo itálico) + cartão branco com depoimento real (do post dela) ou print (scripts/feedback_capa.py saida.jpg print.png). Sem estrelas/curso inventados.
 - capas/capa_curso_sobrancelhas.jpg: FORMANDAS · Curso de Design de Sobrancelhas (corrigido de 'Dezing'/'Desing'). Os certificados impressos também dizem 'desing' — avisada. Falta: print do feedback para refazer a capa antiga.
 - Feedback em VÍDEO: ela quer capa sem foto → feedback/capa_feedback_video.jpg (1080x1920, creme, logo centralizada, 'DEPOIMENTO EM VÍDEO', 'Feedback da aluna', botão play, @). Feedback em print → modelo com cartão.
+- Destaques (destaques/): fundo marrom + ícone nude em traço: curso, alunas, feedbacks, cílios de LED (brilho roxo), agenda, localização, semi joias, loja (para Mercado Livre, sem logo de marca).
