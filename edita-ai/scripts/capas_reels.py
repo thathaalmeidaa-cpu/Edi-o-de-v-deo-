@@ -7,6 +7,7 @@ from retoque import retoque
 CARAMELO = (168, 116, 63)  # #A8743F: cor de destaque única (fundo claro e escuro)
 text_runs_c = lambda p, sz: text_runs(p, sz, accent=CARAMELO)
 from v2_overlay import ROXO, ROXO_LUZ
+ROXO, ROXO_LUZ = CARAMELO, (150, 100, 50)  # LED também no caramelo (pedido dela)
 C = "/home/user/Edi-o-de-v-deo-/edita-ai/capas/"
 
 def spaced(d, cx, y, txt, font, fill, track=6):
@@ -42,7 +43,6 @@ def led_word(img, cy, size=230):
     for r in (46, 24, 11): lay.alpha_composite(glow.filter(ImageFilter.GaussianBlur(r)))
     ld = ImageDraw.Draw(lay)
     ld.text((W / 2, glow.height / 2), "LED", font=PFI(size), fill=ROXO, anchor="mm")
-    ld.text((W / 2, glow.height / 2), "LED", font=PFI(size), fill=None, anchor="mm", stroke_width=1, stroke_fill=(238, 224, 255))
     img.alpha_composite(lay, (0, int(cy - glow.height / 2)))
 
 def sub(img, txt, y):
