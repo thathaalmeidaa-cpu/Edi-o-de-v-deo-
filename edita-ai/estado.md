@@ -67,3 +67,4 @@
 - Durabilidade (ela editou no CapCut): capas/capa_durabilidade.jpg simples no estilo do modelo (foto escurecida da pinça + 'Agora eu quero ver falarem que o cílio' branco + 'caiu sozinho!' roxo com brilho). Legenda no estilo do modelo enviada.
 - Capa durabilidade refeita: quadro com a luz LED acesa (cor natural azul/roxa da luz), texto branco + 'caíram sozinhos!' caramelo (plural: 'os cílios') (sem roxo no texto, a pedido).
 - Exemplo alternativo: capas/capa_durabilidade_pinca.jpg (pinça pendurada; texto mais alto e menor). Aguardando ela escolher entre LED e pinça.
+## Dezembro: montagem 'porta' (scripts/dezembro.py) com fotos reais recortadas: Thaís (Interlash), família sem fundo 2026, alunas, cliente em moldura oval; DEZEMBRO dourado, partículas, frase. Fotos pessoais fora do git.
