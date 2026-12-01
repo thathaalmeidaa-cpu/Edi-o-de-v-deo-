@@ -69,3 +69,13 @@
 - Exemplo alternativo: capas/capa_durabilidade_pinca.jpg (pinça pendurada; texto mais alto e menor). Aguardando ela escolher entre LED e pinça.
 ## Dezembro: montagem 'porta' (scripts/dezembro.py) com fotos reais recortadas: Thaís (Interlash), família sem fundo 2026, alunas, cliente em moldura oval; DEZEMBRO dourado, partículas, frase. Fotos pessoais fora do git.
 - FEEDBACK DELA: imagens criativas/geradas → ela usa o ChatGPT (montagem do Dezembro não agradou). Comigo: edição de vídeo (aprovada), capas, legendas.
+## WL · fretes e mudanças (marido) · BH e região metropolitana — vídeo patrocinado
+- Paleta pedida: azul, cinza e branco; mesma linha moderna dos vídeos dela.
+- Drive pasta "WL": 5 clipes verticais, baixa resolução (480x848 / 464x832, vieram comprimidos). Brutos em wl/brutos (fora do git).
+  - wl1 (2,6 s): sala, homem levando geladeira pela porta, crianças no sofá.
+  - wl2 (2,5 s): vista de cima, homem carregando móvel nas costas pelo gramado.
+  - wl3 (5,2 s): caminhão baú, equipe passando tampo de mesa branco para dentro.
+  - wl4 (7,8 s): carregando sofá/poltrona no caminhão; áudio ambiente (crianças/conversa).
+  - wl5 (12 s): montagem já pronta com música + 2 cenas novas (móveis no quintal, criança com colchonete).
+- Total útil ~20 s. Transcrição whisper bloqueada (huggingface fora da rede).
+- Aguardando: nome/logo, WhatsApp, serviços, diferenciais, chamada, narração, vídeos originais em qualidade alta.
