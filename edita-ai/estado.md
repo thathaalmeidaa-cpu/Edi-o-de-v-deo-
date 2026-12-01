@@ -70,3 +70,4 @@
 ## Dezembro: montagem 'porta' (scripts/dezembro.py) com fotos reais recortadas: Thaís (Interlash), família sem fundo 2026, alunas, cliente em moldura oval; DEZEMBRO dourado, partículas, frase. Fotos pessoais fora do git.
 - FEEDBACK DELA: imagens criativas/geradas → ela usa o ChatGPT (montagem do Dezembro não agradou). Comigo: edição de vídeo (aprovada), capas, legendas.
 ## v4 'Vídeo andando' (8,3 s): estilo leia a legenda, texto Inter discreto central '10 coisas que eu faria ainda em dezembro para começar 2027 com os resultados que eu desejo' + '(leia a legenda)'. Sem som (ela põe música no app).
+- v4 refeito no PADRÃO DA MARCA (ela cobrou): Playfair branco + '2027' caramelo itálico + 'LEIA A LEGENDA' Inter nude espaçado; névoa escura suave atrás. REGRA: mesmo 'low profile' => SEMPRE fontes/cores da marca.
