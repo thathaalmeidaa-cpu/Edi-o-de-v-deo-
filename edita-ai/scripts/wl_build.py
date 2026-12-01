@@ -16,7 +16,7 @@ SEG = [("wl6.mp4", 0.20, 2.4, 1.00),   # equipe WL no caminhão carregado
        ("wl6.mp4", 3.60, 2.2, 1.08),   # levando o micro-ondas
        ("wl2.mp4", 0.10, 2.3, 1.00),   # vista de cima, móvel nas costas
        ("wl6.mp4", 18.6, 3.0, 1.06),   # banqueta rosa até a garagem
-       ("caminhao.jpg", 0, 2.6, 1.10), # caminhão baú
+       ("wl3.mp4", 2.60, 2.4, 1.06),   # mesa entrando no caminhão (recorte sem crianças)
        (None, 0, 3.9, 1.0)]            # cartão final
 T0 = [0.0]
 for s in SEG: T0.append(T0[-1] + s[2])
@@ -220,7 +220,7 @@ def base_cmd():
                  f"zoompan=z='1+{z-1}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS}")
         else:
             ins += ["-ss", f"{o}", "-t", f"{d}", "-i", R + src]
-            f = f"[{i}:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
+            f = f"[{i}:v]fps={FPS}," + ("crop=318:565:162:150," if src == "wl3.mp4" else "") + f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
             if z != 1.0:  # zoom suave ao longo do trecho
                 f += f",scale=w='trunc({W}*(1+{z-1}*t/{d})/2)*2':h='trunc({H}*(1+{z-1}*t/{d})/2)*2':eval=frame,crop={W}:{H}"
             f += ",unsharp=5:5:0.6,eq=contrast=1.06:saturation=1.08"
