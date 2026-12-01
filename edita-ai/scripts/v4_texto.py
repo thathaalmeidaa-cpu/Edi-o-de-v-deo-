@@ -13,9 +13,15 @@ for parts in LINES:
     for t, a in parts:
         d.text((x, y), t, font=PFI if a else PF, fill=(CARAMELO if a else BRANCO) + (255,), anchor="ls"); x += d.textlength(t, font=PFI if a else PF)
     y += 64
-lab = "LEIA A LEGENDA"; tr = 6
-w = sum(d.textlength(c, font=IN) for c in lab) + tr * (len(lab) - 1); x = (W - w) / 2
-for c in lab: d.text((x, y + 6), c, font=IN, fill=NUDE + (255,), anchor="ls"); x += d.textlength(c, font=IN) + tr
 a = txt.split()[3]
 sh = Image.new("RGBA", (W, H), (20, 12, 8, 0)); sh.putalpha(a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3)))
-img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); img.alpha_composite(sh); img.alpha_composite(txt); img.save("texto.png"); print("ok")
+img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); img.alpha_composite(sh); img.alpha_composite(txt)
+IB = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 30); lab = "LEIA A LEGENDA"; tr = 5
+dd = ImageDraw.Draw(img); w = sum(dd.textlength(c, font=IB) for c in lab) + tr * (len(lab) - 1)
+pw, ph = w + 70, 64; px, py = (W - pw) / 2, y + 10
+ps = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(ps).rounded_rectangle((px, py + 6, px + pw, py + ph + 6), radius=32, fill=(0, 0, 0, 110))
+img.alpha_composite(ps.filter(ImageFilter.GaussianBlur(10))); dd = ImageDraw.Draw(img)
+dd.rounded_rectangle((px, py, px + pw, py + ph), radius=32, fill=NUDE + (255,))
+x = px + 35
+for c in lab: dd.text((x, py + ph / 2), c, font=IB, fill=(59, 36, 24), anchor="lm"); x += dd.textlength(c, font=IB) + tr
+img.save("texto.png"); print("ok")
