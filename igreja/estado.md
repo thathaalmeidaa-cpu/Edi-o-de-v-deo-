@@ -61,3 +61,8 @@
   - Telas: 3 chaves ("O LIVRO DE ATOS NOS MOSTRA") · Bíblia Tiago 1:22 "Pratique a Palavra". Lista "QUE VÃO DESTRAVAR" A NOSSA MENTE / O NOSSO ESPÍRITO / AS NOSSAS VIDAS (cadeado aberto azul).
   - Final: logo + "QUER CONHECER AS 3 CHAVES?" + "Venha ao culto · Qui 20h · Dom 19h". Legenda agrupada por largura (≤860 px).
   - Scripts: v4_cortes.py, v4_edicao.py, v4_render.sh. Enviado; aguardando ajustes. Nome do pregador ainda não informado.
+## v5 · FL opção B "Não adianta só ler" (igreja_pratica_da_palavra.mp4, 33 s; fala 26,5 s)
+- Ordem: 82,9-88,9 "não adianta ler, entender, conhecer e não colocar em prática" → 46,8-55,6 "o livro de Atos... riquezas que nos aproximam de Deus" → 70-82,5 "livro prático... seja abençoado no quê? Na prática da Palavra".
+- 1º quadro: "NÃO ADIANTA SÓ" grande + lista LER / ENTENDER / CONHECER (check azul) → E NÃO COLOCAR EM/PRÁTICA · TODA A BÍBLIA É/PRÁTICA · SEJA ABENÇOADO/NO QUÊ? · NA PRÁTICA/DA PALAVRA.
+- Telas: baú com riquezas ("O LIVRO DE ATOS NOS REVELA" / Riquezas que nos aproximam de Deus) · Bíblia Tiago 1:22 "Seja praticante da Palavra". Final: logo + "LEIA. ENTENDA. PRATIQUE." + cultos.
+- Scripts: v5_cortes.py, v5_edicao.py, v5_render.sh. Enviado; sem capa (aguardando foto dela).
