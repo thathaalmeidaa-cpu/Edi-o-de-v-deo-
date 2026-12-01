@@ -84,3 +84,4 @@
   Gancho FRETES E MUDANÇAS / Vai se mudar em BH? · "Do frete pequeno à mudança completa" · checklist no topo (slogan da logo) · "Atendemos BH e região metropolitana" (pin) · final azul-marinho: logo em cartão + slogan + "Peça seu orçamento" + 2 WhatsApp + botão CHAME NO WHATSAPP.
 - Paleta WL: marinho #091B36 · azul #1E76FF · azul claro (destaque itálico) #78B4FF · cinza #96A0B0 · branco. Fonte Inter ExtraBold/ExtraBoldItalic.
 - Ajuste: foto do caminhão removida (ficou pequena). No lugar: wl3 2,6-5,0 recortado (crop 318x565 em 162,150) só com o homem e a mesa, sem crianças. Vídeo 16,2 s. Ela confirmou: SEM crianças (só se desfocadas/fora do quadro). Roteiro dela (ChatGPT) a caminho.
+- APROVADO ("ficou bom") o rascunho 2 → guardado em wl/wl_aprovado_sem_narracao.mp4 (não sobrescrever). Próximo: roteiro dela (ChatGPT) → ajustar textos/trechos ao roteiro, depois narração (cortes secos).
