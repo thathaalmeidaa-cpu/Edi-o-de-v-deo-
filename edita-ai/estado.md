@@ -71,3 +71,4 @@
 - FEEDBACK DELA: imagens criativas/geradas → ela usa o ChatGPT (montagem do Dezembro não agradou). Comigo: edição de vídeo (aprovada), capas, legendas.
 ## v4 'Vídeo andando' (8,3 s): estilo leia a legenda, texto Inter discreto central '10 coisas que eu faria ainda em dezembro para começar 2027 com os resultados que eu desejo' + '(leia a legenda)'. Sem som (ela põe música no app).
 - v4 refeito no PADRÃO DA MARCA (ela cobrou): Playfair branco + '2027' caramelo itálico + 'LEIA A LEGENDA' Inter nude espaçado; névoa escura suave atrás. REGRA: mesmo 'low profile' => SEMPRE fontes/cores da marca.
+- v4 final minimalista: 3 linhas Playfair 48 branco, '2027' caramelo, 'LEIA A LEGENDA' Inter nude 26, só contorno fino escuro (sem névoa).
