@@ -85,3 +85,6 @@
 - Paleta WL: marinho #091B36 · azul #1E76FF · azul claro (destaque itálico) #78B4FF · cinza #96A0B0 · branco. Fonte Inter ExtraBold/ExtraBoldItalic.
 - Ajuste: foto do caminhão removida (ficou pequena). No lugar: wl3 2,6-5,0 recortado (crop 318x565 em 162,150) só com o homem e a mesa, sem crianças. Vídeo 16,2 s. Ela confirmou: SEM crianças (só se desfocadas/fora do quadro). Roteiro dela (ChatGPT) a caminho.
 - APROVADO ("ficou bom") o rascunho 2 → guardado em wl/wl_aprovado_sem_narracao.mp4 (não sobrescrever). Próximo: roteiro dela (ChatGPT) → ajustar textos/trechos ao roteiro, depois narração (cortes secos).
+- Narração: 2 áudios no Drive ("Áudio de Thais Almeida Beauty", ogg) → wl/brutos/audio1.ogg (28,1 s, id 1KkHSDID…) e audio2.ogg (27,5 s, id 1QGtNqJT…). Mesmo texto lido 2x; ~24 s de fala cada; ambos limpos (ruído -57 dB, -19 LUFS, quase sem clipping). Frases por pausa: a1 12 blocos, a2 13 blocos.
+- Transcrição bloqueada: ambiente Default não libera huggingface. Ela RECUSOU mudar para o ambiente "Edi-o-de-v-deo-" (que libera) — não pedir de novo. Pedido a ela: colar o texto do roteiro para eu alinhar pelas pausas.
+- Vídeo vai precisar crescer de 16,2 s para ~23 s (há mais trechos sem crianças no wl6: 6-10 entrada na garagem, 12-17 caminhão, 26,5-28,6 caminhão carregado).
