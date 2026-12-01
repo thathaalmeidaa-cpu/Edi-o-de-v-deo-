@@ -52,3 +52,7 @@
 - Material: Drive pasta "Igreja cidade forte" (link liberado): 4 vídeos curtos (5316 fachada com letreiro · 5330 recepção na porta · 5339 igreja em adoração · 5321 casal acenando em frente ao painel "2026 o ano da busca") + 11 fotos (oração, mãos levantadas, abraços, crianças com Bíblia).
 - Música e narração: ela vai fazer DEPOIS; 1ª versão sem áudio (faixa muda).
 - v1 (scripts/quem_somos.py, 30,7 s): fachada "BEM-VINDO À CIDADE FORTE" → porta "AQUI VOCÊ É BEM-RECEBIDO" → adoração → 4 fotos "UM LUGAR DE ORAÇÃO" → 3 fotos "UM LUGAR DE FAMÍLIA" → 3 fotos crianças "PARA TODAS AS IDADES" → casal "TE ESPERAMOS DE BRAÇOS ABERTOS" → final branco com logo, cultos Qui 20h / Dom 19h, endereço, SIGA. Fotos com zoom lento; flash branco leve nas trocas. Enviado; aguardando opinião.
+## v4 · "FL" (Drive, pasta Igreja cidade forte, 585 MB) · cortes de 30-45 s · SEM capa por enquanto (ela vai mandar foto)
+- Pregador (iniciais FL) de camisa azul-marinho e calça cinza no púlpito, telão "BUSCA", luz azul. 3:03, 4K vertical (rotação -90), 30 qps.
+- Tema: introdução ao livro de Atos. Transcrição em igreja/v4_fl/trans.txt.
+- Opções dadas: A "Jesus continua operando milagres hoje / três chaves" (134,6-176,5) [recomendada] · B "Não adianta só ler, tem que praticar" (72,5-91,9 + contexto) · C "Cristo em nós / Jesus preparou os discípulos" (91,9-134). Obs.: o vídeo termina antes de revelar as 3 chaves. Aguardando escolha.
