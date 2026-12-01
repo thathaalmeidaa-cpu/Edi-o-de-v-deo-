@@ -68,3 +68,7 @@
 - Scripts: v5_cortes.py, v5_edicao.py, v5_render.sh. Enviado; sem capa (aguardando foto dela).
 - Ajuste v5 (igreja_pratica_da_palavra_v2.mp4, 30,2 s): ela achou pausas longas, principalmente no final. Cortes mais secos (limiar fala-10 dB, pausas >0,15 s, bordas aparadas sem comer fim de palavra) → fala 25,9 s. Final encurtado: tela Tiago 2,3 s (era 3,1) + cartão final 2,5 s (era 3,4). Tempos dos textos agora calculados pelas palavras (função T).
 - PADRÃO: final curto (tela de versículo ~2,3 s + cartão ~2,5 s); evitar silêncio longo no fim.
+## v6 · FL opção C "Cristo dentro de nós" (igreja_cristo_em_nos.mp4, 32,6 s; fala 30,5 s)
+- Trechos: 95,3-104,8 "a vida de Jesus em nós... Cristo dentro de nós através do Espírito Santo" → 116-125,9 "Jesus caminhou com os discípulos 3 anos e meio... ensinando, preparando, lançá-los" → 125,9-134,3 "exercer todos os ensinamentos" → 137,4-140,8 "e tudo isso continua nos dias de hoje". Cortes secos (mesmo padrão da v5).
+- 1º quadro: A VIDA DE JESUS/EM NÓS · tela coração com cruz "CRISTO DENTRO DE NÓS" (O PRIMEIRO PASSO, Gálatas 2:20) · CAMINHOU COM ELES/3 ANOS E MEIO · lista "ELE CAMINHOU COM ELES" ENSINANDO/PREPARANDO/LANÇANDO · EXERCER TODOS OS/ENSINAMENTOS · TUDO ISSO CONTINUA/NOS DIAS DE HOJE. Final curto: logo + "CRISTO VIVE EM VOCÊ." + cultos.
+- Scripts: v6_cortes.py, v6_edicao.py, v6_render.sh. Enviado; sem capa.
