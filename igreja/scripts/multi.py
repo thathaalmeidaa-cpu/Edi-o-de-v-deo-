@@ -7,6 +7,9 @@ import sys, json, subprocess, tempfile, os
 import numpy as np
 cfg = {}; exec(open(sys.argv[1]).read(), cfg)
 FONTES, SEG, OUT = cfg["FONTES"], cfg["SEG"], sys.argv[2]
+# ajuste dos cortes (o roteiro pode mudar): limiar abaixo da fala, pausa mínima, folgas
+C = dict(limiar=10, pausa=0.15, folga_in=0.07, folga_out=0.05, borda=8, borda_pre=0.06, borda_pos=0.10, fade=0.015)
+C.update(cfg.get("CORTE", {}))
 os.makedirs(OUT, exist_ok=True)
 
 DB, THR = {}, {}
@@ -14,7 +17,7 @@ for k, (_, wav, *_r) in FONTES.items():
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
     x = np.frombuffer(raw, np.int16).astype(float) / 32768
     db = np.array([20 * np.log10(np.sqrt(np.mean(x[i:i + 320] ** 2)) + 1e-9) for i in range(0, len(x) - 320, 160)])
-    sp = np.median(db[db > np.percentile(db, 40)]); DB[k], THR[k] = db, sp - 10
+    sp = np.median(db[db > np.percentile(db, 40)]); DB[k], THR[k] = db, sp - C["limiar"]
 
 def snap(db, t):
     i = int(t * 100); r = range(max(0, i - 15), min(len(db), i + 16))
@@ -30,16 +33,16 @@ for src, a, b in SEG:
             k = j
             while k < len(low) and low[k]: k += 1
             s, e = (i0 + j) / 100, (i0 + k) / 100
-            if e - s > 0.15 and s > a + 0.05 and e < b - 0.05:
-                parts.append((cur, s + 0.07)); cur = e - 0.05; ncut += 1
+            if e - s > C["pausa"] and s > a + 0.05 and e < b - 0.05:
+                parts.append((cur, s + C["folga_in"])); cur = e - C["folga_out"]; ncut += 1
             j = k
         else: j += 1
     parts.append((cur, b))
     for pa, pb in parts:  # apara silêncio nas bordas, sem comer fim de palavra
         q0, q1 = int(pa * 100), int(pb * 100)
-        while q0 < q1 - 10 and db[q0] < thr - 8: q0 += 1
-        while q1 > q0 + 10 and db[q1 - 1] < thr - 8: q1 -= 1
-        KEEP.append((src, round(max(pa, q0 / 100 - 0.06), 3), round(min(pb, q1 / 100 + 0.10), 3)))
+        while q0 < q1 - 10 and db[q0] < thr - C["borda"]: q0 += 1
+        while q1 > q0 + 10 and db[q1 - 1] < thr - C["borda"]: q1 -= 1
+        KEEP.append((src, round(max(pa, q0 / 100 - C["borda_pre"]), 3), round(min(pb, q1 / 100 + C["borda_pos"]), 3)))
 json.dump({"KEEP": KEEP, "SEG": SEG}, open(f"{OUT}/cortes.json", "w"))
 print("pausas cortadas:", ncut, "· fala:", round(sum(b - a for _, a, b in KEEP), 2), "s")
 
@@ -48,7 +51,7 @@ for i, (src, a, b) in enumerate(KEEP):
     mov, _, z, cx, ty = FONTES[src]; d = b - a; p = f"{tmp}/p{i:02d}.mov"
     vf = f"crop=iw/{z}:ih/{z}:min(max(iw*{cx}-iw/{z}/2\\,0)\\,iw-iw/{z}):ih*{ty},scale=1080:1920:flags=lanczos,fps=30"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", mov, "-vf", vf,
-                    "-af", f"afade=t=in:d=0.015,afade=t=out:st={d - 0.025:.3f}:d=0.025",
+                    "-af", f"afade=t=in:d={C['fade']},afade=t=out:st={d - C['fade'] - 0.01:.3f}:d={C['fade'] + 0.01}",
                     "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", p], check=True)
     lst.append(p)
