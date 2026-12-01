@@ -1,11 +1,15 @@
 """Gera base.mov (1080x1920) com os trechos de cortes.json, um pedaço por vez (pouca memória).
 Recorte leve (zoom 1,15, topo) direto do 4K para aproximar o pastor sem perder nitidez.
-uso: python3 v2_base.py ORIGINAL.mov cortes.json SAIDA.mov"""
+uso: python3 v2_base.py ORIGINAL.mov cortes.json SAIDA.mov [ZOOM CENTRO_X(0-1) TOPO_Y(0-1)]"""
 import sys, subprocess, json, tempfile
 src, cj, out = sys.argv[1:4]
 KEEP = json.load(open(cj))["KEEP"]
 tmp = tempfile.mkdtemp(); lst = []
-VF = "crop=iw/1.15:ih/1.15:(iw-iw/1.15)/2:0,scale=1080:1920:flags=lanczos,fps=30"
+if len(sys.argv) > 4:
+    z, cx, ty = map(float, sys.argv[4:7])
+    VF = f"crop=iw/{z}:ih/{z}:min(max(iw*{cx}-iw/{z}/2\\,0)\\,iw-iw/{z}):ih*{ty},scale=1080:1920:flags=lanczos,fps=30"
+else:
+    VF = "crop=iw/1.15:ih/1.15:(iw-iw/1.15)/2:0,scale=1080:1920:flags=lanczos,fps=30"
 for i, (a, b) in enumerate(KEEP):
     d = b - a; p = f"{tmp}/p{i:02d}.mov"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", src, "-vf", VF,

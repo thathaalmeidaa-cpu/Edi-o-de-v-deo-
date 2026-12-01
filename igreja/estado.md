@@ -55,4 +55,9 @@
 ## v4 · "FL" (Drive, pasta Igreja cidade forte, 585 MB) · cortes de 30-45 s · SEM capa por enquanto (ela vai mandar foto)
 - Pregador (iniciais FL) de camisa azul-marinho e calça cinza no púlpito, telão "BUSCA", luz azul. 3:03, 4K vertical (rotação -90), 30 qps.
 - Tema: introdução ao livro de Atos. Transcrição em igreja/v4_fl/trans.txt.
-- Opções dadas: A "Jesus continua operando milagres hoje / três chaves" (134,6-176,5) [recomendada] · B "Não adianta só ler, tem que praticar" (72,5-91,9 + contexto) · C "Cristo em nós / Jesus preparou os discípulos" (91,9-134). Obs.: o vídeo termina antes de revelar as 3 chaves. Aguardando escolha.
+- Opções dadas: A milagres/3 chaves (escolhida) · B "não adianta só ler" · C "Cristo em nós". O vídeo termina antes de revelar as 3 chaves.
+- Edição A (igreja_milagres_3chaves.mp4, 40 s; fala 35,7 s): 141,3-182,6 sem "três chaves em vossa" e sem "extraordinário sonho". Recorte 4K zoom 1,5 (centro x 0,57, topo 0,178) via v2_base.py (agora aceita ZOOM CX TOPO).
+  - Título grande já no 1º quadro: JESUS CONTINUA/OPERANDO MILAGRES · REPITA/COMIGO · NOS DIAS/DE HOJE · CONTINUA FAZENDO O/SOBRENATURAL.
+  - Telas: 3 chaves ("O LIVRO DE ATOS NOS MOSTRA") · Bíblia Tiago 1:22 "Pratique a Palavra". Lista "QUE VÃO DESTRAVAR" A NOSSA MENTE / O NOSSO ESPÍRITO / AS NOSSAS VIDAS (cadeado aberto azul).
+  - Final: logo + "QUER CONHECER AS 3 CHAVES?" + "Venha ao culto · Qui 20h · Dom 19h". Legenda agrupada por largura (≤860 px).
+  - Scripts: v4_cortes.py, v4_edicao.py, v4_render.sh. Enviado; aguardando ajustes. Nome do pregador ainda não informado.
