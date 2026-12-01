@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw
 import numpy as np
 
 W, H, FPS = 1080, 1920, 30
-BASE_DUR = 26.5
-DUR = 33.0
+BASE_DUR = 25.87
+DUR = 30.2
 GELO = (150, 200, 255)
 
 # ---------------- palavras (transcrição da base, com correções) ----------------
@@ -19,21 +19,25 @@ FIX = {}
 WORDS = [(w["w"], w["a"], w["b"]) for w in json.load(open(_args[1]))]
 
 # ---------------- eventos ----------------
+def T(palavra, n=0, fim=False):
+    """tempo (início ou fim) da n-ésima ocorrência de uma palavra na base"""
+    xs = [(a, b) for w, a, b in WORDS if w.lower().strip(",.?!") == palavra]
+    return xs[n][1] if fim else xs[n][0]
 BIG = [  # (início, fim, linha de cima, faixa azul)
-    (3.60, 5.95, "E NÃO COLOCAR EM", "PRÁTICA"),
-    (18.58, 20.55, "TODA A BÍBLIA É", "PRÁTICA"),
-    (22.70, 24.62, "SEJA ABENÇOADO", "NO QUÊ?"),
-    (24.84, 26.50, "NA PRÁTICA", "DA PALAVRA"),
+    (T("e"), T("e", 1) - 0.05, "E NÃO COLOCAR EM", "PRÁTICA"),
+    (T("bíblia", 0), T("porque"), "TODA A BÍBLIA É", "PRÁTICA"),
+    (T("seja"), T("na", 1) - 0.05, "SEJA ABENÇOADO", "NO QUÊ?"),
+    (T("na", 1) - 0.05, T("palavra", fim=True) + 0.1, "NA PRÁTICA", "DA PALAVRA"),
 ]
 INS = [  # (início, fim, ilustração, título, subtítulo, referência, etiqueta)
-    (9.38, 14.62, "bau", "RIQUEZAS QUE NOS\n*APROXIMAM DE DEUS*", "grandes fatos e riquezas", "", "O LIVRO DE ATOS NOS REVELA"),
-    (26.50, 29.60, "biblia", "SEJA *PRATICANTE*\nDA PALAVRA", "“...e não apenas ouvintes.”", "TIAGO 1:22", ""),
+    (T("revela"), T("e", 3) - 0.05, "bau", "RIQUEZAS QUE NOS\n*APROXIMAM DE DEUS*", "grandes fatos e riquezas", "", "O LIVRO DE ATOS NOS REVELA"),
+    (T("palavra", fim=True) + 0.1, T("palavra", fim=True) + 2.4, "biblia", "SEJA *PRATICANTE*\nDA PALAVRA", "“...e não apenas ouvintes.”", "TIAGO 1:22", ""),
 ]
-LISTA_A, LISTA_B = 0.0, 3.62
-LISTA = [(1.26, "LER"), (2.06, "ENTENDER"), (3.02, "CONHECER")]
+LISTA_A, LISTA_B = 0.0, T("e")
+LISTA = [(T("ler"), "LER"), (T("entender"), "ENTENDER"), (T("conhecer"), "CONHECER")]
 FRIO_A, FRIO_B = -1, -1
 FRIO = []
-FIM_A = 29.60
+FIM_A = T("palavra", fim=True) + 2.4
 
 def blocked(t):
     """legenda escondida quando há palavra grande, tela branca, lista ou 'frio'"""

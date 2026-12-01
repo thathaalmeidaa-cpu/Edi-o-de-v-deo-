@@ -66,3 +66,5 @@
 - 1º quadro: "NÃO ADIANTA SÓ" grande + lista LER / ENTENDER / CONHECER (check azul) → E NÃO COLOCAR EM/PRÁTICA · TODA A BÍBLIA É/PRÁTICA · SEJA ABENÇOADO/NO QUÊ? · NA PRÁTICA/DA PALAVRA.
 - Telas: baú com riquezas ("O LIVRO DE ATOS NOS REVELA" / Riquezas que nos aproximam de Deus) · Bíblia Tiago 1:22 "Seja praticante da Palavra". Final: logo + "LEIA. ENTENDA. PRATIQUE." + cultos.
 - Scripts: v5_cortes.py, v5_edicao.py, v5_render.sh. Enviado; sem capa (aguardando foto dela).
+- Ajuste v5 (igreja_pratica_da_palavra_v2.mp4, 30,2 s): ela achou pausas longas, principalmente no final. Cortes mais secos (limiar fala-10 dB, pausas >0,15 s, bordas aparadas sem comer fim de palavra) → fala 25,9 s. Final encurtado: tela Tiago 2,3 s (era 3,1) + cartão final 2,5 s (era 3,4). Tempos dos textos agora calculados pelas palavras (função T).
+- PADRÃO: final curto (tela de versículo ~2,3 s + cartão ~2,5 s); evitar silêncio longo no fim.

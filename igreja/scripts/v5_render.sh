@@ -1,7 +1,7 @@
 #!/bin/bash
 # uso: v2_render.sh BASE.mov PALAVRAS.json SAIDA.mp4
 set -e
-B=$1; W=$2; OUT=$3; D=33.0; SC=$(dirname "$0"); SND=$(mktemp -d)
+B=$1; W=$2; OUT=$3; D=30.2; SC=$(dirname "$0"); SND=$(mktemp -d)
 python3 $SC/sfx.py $SND
 VOL=( [0]=0 ); declare -A V=( [boom]=0.35 [whoosh]=0.22 [ding]=0.18 [pop]=0.25 )
 ins=""; fc=""; n=0; labels=""
