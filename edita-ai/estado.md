@@ -79,3 +79,7 @@
   - wl5 (12 s): montagem já pronta com música + 2 cenas novas (móveis no quintal, criança com colchonete).
 - Total útil ~20 s. Transcrição whisper bloqueada (huggingface fora da rede).
 - Aguardando: nome/logo, WhatsApp, serviços, diferenciais, chamada, narração, vídeos originais em qualidade alta.
+- Novos no Drive: logo "WL Transportes" (azul/preto, fundo #F4F4F4, WhatsApp (31) 98714-0818 e (31) 98428-2919, slogan Confiança · Agilidade · Segurança), foto do caminhão baú branco (lateral), wl6 (28,6 s, 576x1024, equipe com camiseta WL descarregando micro-ondas e banqueta rosa, sem crianças). Vídeo cccc7215 (10,8 MB) não baixa pelo conector (limite 10 MB) — pedir versão menor ou cortada.
+- wl/wl_rascunho.mp4 (16,4 s, SEM áudio — narração depois; roteiro dela virá do ChatGPT). scripts/wl_build.py. Evitei cenas com crianças (wl1, wl3, wl4, wl5) até ela confirmar.
+  Gancho FRETES E MUDANÇAS / Vai se mudar em BH? · "Do frete pequeno à mudança completa" · checklist no topo (slogan da logo) · "Atendemos BH e região metropolitana" (pin) · final azul-marinho: logo em cartão + slogan + "Peça seu orçamento" + 2 WhatsApp + botão CHAME NO WHATSAPP.
+- Paleta WL: marinho #091B36 · azul #1E76FF · azul claro (destaque itálico) #78B4FF · cinza #96A0B0 · branco. Fonte Inter ExtraBold/ExtraBoldItalic.
