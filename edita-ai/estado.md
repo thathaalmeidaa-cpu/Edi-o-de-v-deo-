@@ -73,3 +73,4 @@
 - v4 refeito no PADRÃO DA MARCA (ela cobrou): Playfair branco + '2027' caramelo itálico + 'LEIA A LEGENDA' Inter nude espaçado; névoa escura suave atrás. REGRA: mesmo 'low profile' => SEMPRE fontes/cores da marca.
 - v4 final minimalista: 3 linhas Playfair 48 branco, '2027' caramelo, 'LEIA A LEGENDA' Inter nude 26, só contorno fino escuro (sem névoa).
 - v4: 'LEIA A LEGENDA' agora em etiqueta (pílula) nude com letra marrom, como nas capas.
+## v5 'Momentos curso' (IMG_1929 gatinho 39,8 s / IMG_1930 boneca 55 s, flipchart mapeamento). Proposta: 2 Reels (boneca ~30 s, gatinho ~32 s), edição cinematográfica (grade quente, zoom flipchart/rosto, legenda Inter + números/palavras Playfair caramelo, gráfico do olho com medidas, CTA Direct). Aguardando ok.
