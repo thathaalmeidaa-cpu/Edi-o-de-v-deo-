@@ -1,0 +1,275 @@
+"""Motion 'Mapeamento gatinho passo a passo' — só animação + voz da aula (IMG_0960).
+uso: v6_motion.py audio|sfx|info|prev t1,t2|(frames no stdout)"""
+import sys, math, subprocess, json, os
+_a = sys.argv; sys.argv = [_a[0]]
+sys.path.insert(0, "/home/user/Edi-o-de-v-deo-/edita-ai/scripts")
+from v1_overlay import *
+sys.argv = _a
+import numpy as np
+V = "/home/user/Edi-o-de-v-deo-/edita-ai/v5/"; SRC = V + "brutos/IMG_0960.mov"
+CARAMELO, CREME2 = (168, 116, 63), (240, 230, 220)
+
+RANGES = [(6.00, 7.17), (8.17, 9.33), (9.67, 14.84), (15.67, 19.94), (21.56, 24.31), (33.45, 36.95), (41.75, 44.45), (45.78, 47.85),
+          (54.12, 55.65), (59.42, 63.80), (65.30, 68.60), (69.70, 71.95), (72.08, 72.98), (74.88, 75.62), (77.36, 77.98), (79.32, 80.20), (81.82, 82.30)]
+W_ORIG = [("A", 6.06), ("sua", 6.14), ("cliente", 6.24), ("chegou.", 6.62), ("A", 8.18), ("gente", 8.38), ("vai", 8.48), ("fazer", 8.62), ("esse", 8.8), ("mapeamento,", 9.22),
+    ("que", 10.82), ("a", 11.04), ("gente", 11.06), ("vai", 11.16), ("usar", 11.32), ("o", 11.42), ("pad.", 11.64), ("O", 12.02), ("que", 12.1), ("é", 12.16), ("o", 12.3), ("pad?", 12.38),
+    ("O", 12.7), ("que", 12.76), ("a", 12.86), ("gente", 13.04), ("usa", 13.16), ("para", 13.4), ("proteger", 13.6), ("os", 14.0), ("cílios", 14.24), ("de", 14.5), ("baixo.", 14.6),
+    ("Então", 15.68), ("a", 15.88), ("gente", 15.94), ("vai", 16.04), ("marcar", 16.24), ("aqui", 16.64), ("o", 17.0), ("primeiro", 17.3), ("fio", 17.56), ("bom", 17.88), ("da", 18.08),
+    ("cliente,", 18.2), ("que", 18.74), ("é", 18.84), ("o", 18.92), ("início", 18.98), ("do", 19.24), ("olho.", 19.5),
+    ("E", 21.58), ("o", 21.78), ("último", 21.88), ("fio", 22.12), ("bom", 22.44), ("da", 22.66), ("cliente,", 22.82), ("que", 23.34), ("é", 23.36), ("o", 23.44), ("final", 23.54), ("do", 23.74), ("olho.", 24.1),
+    ("Gatinho:", 33.5), ("maior", 34.72), ("tamanho", 35.08), ("vai", 35.62), ("ser", 35.86), ("no", 35.92), ("final", 36.06), ("do", 36.28), ("olho.", 36.62),
+    ("Do", 41.82), ("colorido", 41.98), ("do", 42.72), ("olho,", 43.04), ("que", 43.34), ("a", 43.4), ("gente", 43.44), ("chama", 43.58), ("de", 43.82), ("íris,", 44.04),
+    ("pra", 45.84), ("lá", 46.0), ("a", 46.4), ("gente", 46.42), ("vai", 46.52), ("deixar", 46.68), ("o", 46.9), ("nosso", 47.0), ("maior", 47.14), ("tamanho.", 47.38),
+    ("Imagina", 54.2), ("que", 54.44), ("a", 54.54), ("gente", 54.58), ("vai", 54.68), ("usar", 54.84), ("um", 54.92), ("tamanho", 55.04), ("12.", 55.36),
+    ("O", 59.5), ("que", 59.68), ("sobrou,", 59.78), ("o", 60.18), ("restante,", 60.3), ("a", 60.82), ("gente", 60.86), ("vai", 60.94), ("dividir.", 61.1),
+    ("Eu", 62.3), ("gosto", 62.62), ("de", 62.78), ("dividir", 63.0), ("no", 63.32), ("meio,", 63.44),
+    ("aí", 65.36), ("eu", 65.52), ("divido", 65.64), ("no", 65.9), ("meio", 66.02), ("de", 66.26), ("novo", 66.44), ("e", 67.6), ("no", 67.74), ("meio", 67.86), ("de", 68.08), ("novo.", 68.24),
+    ("E", 69.78), ("eu", 69.9), ("vou", 70.0), ("descendo,", 70.1), ("sempre", 70.68), ("de", 70.94), ("1", 71.34), ("em", 71.52), ("1.", 71.66),
+    ("Então,", 72.14), ("12,", 72.6), ("11,", 74.95), ("10,", 77.42), ("9,", 79.38), ("8.", 81.88)]
+KEY = {"mapeamento", "pad", "cílios", "baixo", "primeiro", "início", "último", "final", "olho", "Gatinho", "maior", "íris", "colorido", "12", "11", "10", "9", "8", "meio", "dividir", "divido"}
+def iskey(w): return w.rstrip(".,!?:") in KEY
+
+# cortes internos de pausa dentro de cada trecho
+def cuts():
+    out = []
+    for a, b in RANGES:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-t", str(b - a), "-i", SRC, "-vn", "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
+        x = np.frombuffer(raw, np.int16).astype(float) / 32768
+        db = np.array([20 * np.log10(np.sqrt(np.mean(x[i:i + 480] ** 2)) + 1e-9) for i in range(0, len(x) - 480, 160)])
+        sp = db > -47; segs, st, last = [], None, None
+        for i, s in enumerate(sp):
+            t = a + i * 0.01
+            if s:
+                st = t if st is None else st; last = t
+            elif st is not None and t - last > 0.35: segs.append([st, last]); st = None
+        if st is not None: segs.append([st, last])
+        if not segs: segs = [[a, b]]
+        segs[0][0] = a; segs[-1][1] = b
+        for k in range(1, len(segs)): segs[k][0] -= 0.08
+        for k in range(len(segs) - 1): segs[k][1] += 0.12
+        out += [s for s in segs if s[1] - s[0] > 0.1]
+    return out
+CJ = V + "motion_segs.json"
+SEG = json.load(open(CJ)) if os.path.exists(CJ) else cuts()
+json.dump(SEG, open(CJ, "w"))
+OFF, acc = [], 0.0
+for a, b in SEG: OFF.append((a, b, a - acc)); acc += b - a
+FALA = acc; TAIL = 3.2; DUR = round(FALA + TAIL, 2)
+def m(t):
+    for a, b, off in OFF:
+        if t <= b + 1e-3: return max(a, t) - off
+    return OFF[-1][1] - OFF[-1][2]
+WORDS = []
+for i, (w, a) in enumerate(W_ORIG):
+    nb = W_ORIG[i + 1][1] if i + 1 < len(W_ORIG) else 82.3
+    WORDS.append((w, m(a), min(m(nb), m(a) + 0.9)))
+def at(word, n=0): return [a for w, a, _ in WORDS if w.rstrip(".,!?:") == word][n]
+
+def build_audio():
+    ins, fc, lab = [], [], []
+    for i, (a, b) in enumerate(SEG):
+        d = b - a; ins += ["-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC]
+        fo = 0.15 if i == len(SEG) - 1 else 0.02
+        fc.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={d - fo:.3f}:d={fo}[a{i}]"); lab.append(f"[a{i}]")
+    fc.append("".join(lab) + f"concat=n={len(SEG)}:v=0:a=1,highpass=f=90,afftdn=nf=-30,acompressor=threshold=-24dB:ratio=3:attack=5:release=120,apad=whole_dur={DUR}[a]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[a]", "-ar", "48000", V + "voz_motion.wav"], check=True)
+
+# ---------------- tempos-chave ----------------
+T_PAD = at("pad"); T_INI = at("início"); T_FIN = at("final"); T_GAT = at("Gatinho"); T_IRIS = at("íris"); T_MAIOR = at("maior", 1)
+T_12A = at("12"); T_DIV1 = at("meio", 0); T_DIV2 = at("meio", 1); T_DIV3 = at("meio", 2); T_DESC = at("descendo")
+NUMS = {12: at("12", 1), 11: at("11"), 10: at("10"), 9: at("9"), 8: at("8")}
+STEPS = [(T_PAD - 0.15, "PASSO 1", "Coloque o ", "pad"), (T_INI - 1.6, "PASSO 2", "Marque o ", "início e o final"),
+         (T_GAT - 0.1, "PASSO 3", "Defina o ", "maior tamanho"), (at("dividir") - 0.1, "PASSO 4", "Divida em ", "partes"),
+         (T_DESC - 0.1, "PASSO 5", "Desça de ", "1 em 1"), (FALA, None, None, None)]
+
+# ---------------- desenho ----------------
+BG = Image.new("RGBA", (W, H)); bd = ImageDraw.Draw(BG)
+for r in range(1400, 0, -10):
+    k = r / 1400; c = tuple(int(a * (1 - k) + b * k) for a, b in zip((70, 44, 30), (16, 10, 7))); bd.ellipse((W / 2 - r, 820 - r * 1.15, W / 2 + r, 820 + r * 1.15), fill=c + (255,))
+CX, CY, EW = W / 2, 900, 820
+X0, X1 = CX - EW / 2, CX + EW / 2
+def upper(u): return (X0 + EW * u, CY - 170 * math.sin(math.pi * u) ** 0.85 - 40 * u ** 3)
+def lower(u): return (X0 + EW * u, CY + 95 * math.sin(math.pi * u) ** 1.1 - 40 * u ** 3)
+IR = 118; ICX, ICY = CX - 10, CY - 30
+U_INI, U_FIN, U_IRIS = 0.06, 0.965, (ICX + IR - X0) / EW
+ZONES = {8: (U_INI, 0.205), 9: (0.205, 0.35), 10: (0.35, 0.5), 11: (0.5, U_IRIS), 12: (U_IRIS, U_FIN)}
+def normal(u):
+    (x1, y1), (x2, y2) = upper(max(0, u - 0.01)), upper(min(1, u + 0.01)); dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy) or 1
+    return dy / L, -dx / L
+EYE_MASK = Image.new("L", (W, H), 0)
+ImageDraw.Draw(EYE_MASK).polygon([upper(i / 80) for i in range(81)] + [lower(1 - i / 80) for i in range(81)], fill=255)
+
+def draw_eye(fr, t):
+    d = ImageDraw.Draw(fr)
+    p = ease((t - 0.25) / 1.3)
+    if p <= 0: return
+    n = int(80 * p)
+    # íris (dentro do olho)
+    if p > 0.5:
+        ir = Image.new("RGBA", (W, H), (0, 0, 0, 0)); idr = ImageDraw.Draw(ir); a = int(255 * min(1, (p - 0.5) * 2))
+        idr.ellipse((ICX - IR, ICY - IR, ICX + IR, ICY + IR), fill=(92, 60, 38, a)); idr.ellipse((ICX - 52, ICY - 52, ICX + 52, ICY + 52), fill=(28, 18, 12, a))
+        idr.ellipse((ICX - 60, ICY - 70, ICX - 30, ICY - 40), fill=(255, 255, 255, int(a * 0.8)))
+        m_ = EYE_MASK.copy(); ir.putalpha(ImageChops.multiply(ir.split()[3], m_)); fr.alpha_composite(ir)
+    d = ImageDraw.Draw(fr)
+    d.line([upper(i / 80) for i in range(n + 1)], fill=CREME2, width=7, joint="curve")
+    d.line([lower(i / 80) for i in range(n + 1)], fill=CREME2 + (200,), width=4, joint="curve")
+    if p >= 1: d.line([upper(1), (upper(1)[0] + 70, upper(1)[1] - 46)], fill=CREME2, width=7)  # puxadinho gatinho
+from PIL import ImageChops
+
+def draw_pad(fr, t):
+    if t < T_PAD - 0.1: return
+    p = ease((t - T_PAD + 0.1) / 0.5)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    top = [(x, y + 24) for x, y in (lower(0.04 + 0.92 * i / 60) for i in range(61))]
+    bot = [(x, y + 24 + 150 * math.sin(math.pi * (0.04 + 0.92 * (60 - i) / 60)) ** 0.9) for i, (x, y) in enumerate(lower(0.04 + 0.92 * (60 - i) / 60) for i in range(61))]
+    ld.polygon(top + bot, fill=NUDE + (int(225 * p),))
+    off = int(120 * (1 - p)); fr.alpha_composite(lay, (0, off))
+    if t < T_INI - 1.0:
+        a = min(1, (t - T_PAD) / 0.3, (T_INI - 1.0 - t) / 0.3)
+        if a > 0: ImageDraw.Draw(fr).text((CX, CY + 175 + off), "PAD", font=IN("ExtraBold", 40), fill=MARROM + (int(255 * a),), anchor="mm")
+
+def marker(d, u, label, p, up=150):
+    x, y = upper(u); nx, ny = normal(u)
+    d.ellipse((x - 14 * p, y - 14 * p, x + 14 * p, y + 14 * p), fill=CARAMELO)
+    ex, ey = x + nx * up * p, y + ny * up * p
+    d.line([(x, y), (ex, ey)], fill=CARAMELO, width=4)
+    if p > 0.5: d.text((ex, ey - 28), label, font=IN("Bold", 30), fill=BRANCO + (int(255 * (p - 0.5) * 2),), anchor="mm")
+
+def lashes(d, n, p):
+    a, b = ZONES[n]; L = (46 + 20 * (n - 8)) * p; k = 4 if n != 12 else 6
+    for j in range(k):
+        u = a + (b - a) * (j + 0.5) / k; x, y = upper(u); nx, ny = normal(u)
+        tilt = 0.25 + 0.5 * u; dx, dy = nx + tilt, ny - 0.1; ll = math.hypot(dx, dy); dx, dy = dx / ll, dy / ll
+        d.line([(x, y), (x + dx * L, y + dy * L)], fill=CARAMELO, width=5)
+
+def draw_map(fr, t):
+    d = ImageDraw.Draw(fr)
+    # início / final (somem quando começa a numeração)
+    fade = 1 - max(0, min(1, (t - T_DIV1 + 0.3) / 0.4))
+    if t >= T_INI and fade > 0: marker(d, U_INI, "INÍCIO", ease((t - T_INI) / 0.35) * fade)
+    if t >= T_FIN and fade > 0: marker(d, U_FIN, "FINAL", ease((t - T_FIN) / 0.35) * fade)
+    # fim da íris (linha tracejada)
+    if t >= T_IRIS - 0.1:
+        p = ease((t - T_IRIS + 0.1) / 0.35); x = ICX + IR
+        for y in range(int(CY - 300), int(CY + 120), 22): d.line([(x, y), (x, min(y + 12, CY + 120))], fill=NUDE + (int(200 * p),), width=3)
+        if t < T_DIV1: d.text((x, CY - 320), "FIM DA ÍRIS", font=IN("Bold", 26), fill=NUDE + (int(255 * p),), anchor="mm")
+    # destaque da zona do maior tamanho
+    if t >= T_MAIOR - 0.1:
+        p = ease((t - T_MAIOR + 0.1) / 0.4); a, b = ZONES[12]
+        pts = [upper(a + (b - a) * i / 20) for i in range(21)]
+        d.line([(x + normal(a + (b - a) * i / 20)[0] * 26, y + normal(a + (b - a) * i / 20)[1] * 26) for i, (x, y) in enumerate(pts)][: max(2, int(21 * p))], fill=NUDE, width=6, joint="curve")
+    # divisões
+    for tt, us in ((T_DIV1, [0.35]), (T_DIV2, [0.205, 0.5])):
+        if t >= tt - 0.05:
+            p = ease((t - tt + 0.05) / 0.3)
+            for u in us:
+                x, y = upper(u); nx, ny = normal(u)
+                d.line([(x - nx * 10, y - ny * 10), (x + nx * 90 * p, y + ny * 90 * p)], fill=NUDE, width=4)
+    # números + fios
+    first12 = T_12A
+    for n in (12, 11, 10, 9, 8):
+        tn = first12 if n == 12 else NUMS[n]
+        if t >= tn - 0.05:
+            p = ease((t - tn + 0.05) / 0.3); lashes(d, n, p)
+            a, b = ZONES[n]; u = (a + b) / 2; x, y = upper(u); nx, ny = normal(u)
+            L = 46 + 20 * (n - 8) + 50
+            pop = 1 + 0.25 * math.sin(math.pi * min(1, (t - (NUMS[n] if n != 12 or t > NUMS[12] else tn)) / 0.3)) if t < (NUMS[n] + 0.3) else 1
+            f = PF(int((64 if n == 12 else 54) * max(1, pop)))
+            d.text((x + nx * L + 14, y + ny * L - 6), str(n), font=f, fill=(CARAMELO if n == 12 else BRANCO) + (int(255 * p),), anchor="mm")
+
+def spaced(d, cx, y, txt, font, fill, track=6):
+    w = sum(d.textlength(c, font=font) for c in txt) + track * (len(txt) - 1); x = cx - w / 2
+    for c in txt: d.text((x, y), c, font=font, fill=fill); x += d.textlength(c, font=font) + track
+def pill_img(txt, size=30):
+    f = IN("Bold", size); tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1))); w = sum(tmp.textlength(c, font=f) for c in txt) + 5 * (len(txt) - 1)
+    im = Image.new("RGBA", (int(w) + 72, size + 34), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=im.height // 2, fill=NUDE); spaced(d, im.width / 2, 15, txt, f, MARROM, 5); return im
+def titulo(parts, size):
+    f, fi = PF(size), PFI(int(size * 1.06)); tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    w = sum(tmp.textlength(t, font=fi if a else f) for t, a in parts); asc, desc = f.getmetrics()
+    im = Image.new("RGBA", (int(w) + 60, asc + desc + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 30
+    for t, a in parts: d.text((x, 25 + asc), t, font=fi if a else f, fill=(CARAMELO if a else BRANCO) + (255,), anchor="ls"); x += d.textlength(t, font=fi if a else f)
+    return im
+HOOK = [pill_img("MAPEAMENTO GATINHO"), titulo([("Passo a ", 0), ("passo", 1)], 100)]
+STEP_IMG = [(a, (pill_img(k, 28), titulo([(t1, 0), (t2, 1)], 66)) if k else None) for a, k, t1, t2 in STEPS]
+
+groups, cur = [], []
+for w in WORDS:
+    cur.append(w)
+    if w[0][-1] in ".,!?:" or len(cur) == 4: groups.append(cur); cur = []
+if cur: groups.append(cur)
+cap_cache = {}
+def caption(gi, wi):
+    if (gi, wi) in cap_cache: return cap_cache[(gi, wi)]
+    g = groups[gi]; fI, fK = IN("Bold", 58), PFI(72); tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    toks = [(w.rstrip(".,!?:") if w.rstrip(".,!?:").isdigit() else (w.rstrip(",") if iskey(w) else w)) for w, _, _ in g]
+    sp = tmp.textlength(" ", font=fI); ws = [tmp.textlength(t, font=fK if iskey(t) else fI) for t in toks]
+    im = Image.new("RGBA", (int(sum(ws) + sp * (len(toks) - 1)) + 60, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 30
+    for i, t in enumerate(toks):
+        k = iskey(t); col = CARAMELO if k else (NUDE if i == wi else BRANCO)
+        if k and i == wi: col = (196, 140, 80)
+        d.text((x, 92), t, font=fK if k else fI, fill=col + (255,), anchor="ls"); x += ws[i] + sp
+    cap_cache[(gi, wi)] = im; return im
+def cur_caption(t):
+    for gi, g in enumerate(groups):
+        a = g[0][1]; nxt = groups[gi + 1][0][1] if gi + 1 < len(groups) else g[-1][2] + 0.3
+        if a - 0.04 <= t < min(nxt, g[-1][2] + 0.5):
+            wi = max([i for i, (_, wa, _) in enumerate(g) if t >= wa - 0.03] or [0]); return caption(gi, wi), ease((t - g[wi][1] + 0.03) / 0.12)
+    return None, 1
+
+def cta():
+    w, h = 860, 330; c = card(w, h, 244); d = ImageDraw.Draw(c)
+    d.text((w / 2, 74), "Quer aprender comigo?", font=PF(58), fill=BRANCO, anchor="mm")
+    d.text((w / 2, 150), "Me chame no Direct", font=PFI(66), fill=CARAMELO, anchor="mm")
+    d.line([(220, 205), (w - 220, 205)], fill=NUDE + (110,), width=2)
+    spaced(d, w / 2, 232, "CURSO DE EXTENSÃO DE CÍLIOS", IN("Bold", 26), NUDE, 5)
+    d.text((w / 2, 292), "@thaisalmeidaabeauty", font=IN("SemiBold", 30), fill=(235, 228, 222), anchor="mm")
+    return shadow(c)
+CTA, CTA_PAD = cta()
+LOGO = None
+try:
+    LOGO = Image.open("/home/user/Edi-o-de-v-deo-/edita-ai/feedback/capa_antiga.jpg").crop((690, 15, 1005, 112)).convert("L")
+except Exception: pass
+
+def frame_at(t):
+    fr = BG.copy()
+    # olho (sobe um pouco no final para dar lugar ao CTA)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_pad(lay, t); draw_eye(lay, t); draw_map(lay, t)
+    sc = 1.0
+    if t >= FALA - 0.1:
+        q = ease((t - FALA + 0.1) / 0.5); sc = 1 - 0.28 * q; lay = lay.resize((int(W * sc), int(H * sc)), Image.LANCZOS)
+        fr.alpha_composite(lay, (int((W - lay.width) / 2), int(-120 * q + (H - lay.height) * 0.25)))
+    else: fr.alpha_composite(lay)
+    # topo: gancho / passo atual
+    if t < STEPS[0][0]:
+        y = 230
+        for k, im in enumerate(HOOK):
+            p = ease((t - 0.08 * k) / 0.4); a = min(p, 1 - max(0, (t - STEPS[0][0] + 0.25) / 0.25))
+            if a > 0: place(fr, im, W / 2, y, a, dy=20 * (1 - p))
+            y += im.height - 4
+    for i, (a0, imgs) in enumerate(STEP_IMG[:-1]):
+        b0 = STEP_IMG[i + 1][0]
+        if a0 <= t < b0:
+            p = ease((t - a0) / 0.35); a = min(p, 1 - max(0, (t - b0 + 0.25) / 0.25))
+            place(fr, imgs[0], W / 2, 230, a, dy=16 * (1 - p)); place(fr, imgs[1], W / 2, 300, a, dy=24 * (1 - p))
+    if t < FALA:
+        cap, p = cur_caption(t)
+        if cap is not None: place(fr, cap, W / 2, 1560, 1.0, scale=0.97 + 0.03 * p)
+    else:
+        p = ease((t - FALA) / 0.45); place(fr, CTA, W / 2, 1180 - CTA_PAD, p, dy=40 * (1 - p))
+    return fr
+
+SFX = [("whoosh", 0.0, .2), ("whoosh", T_PAD, .18), ("pop", T_INI, .2), ("pop", T_FIN, .2), ("whoosh", T_GAT, .18), ("pop", T_IRIS, .18),
+       ("pop", T_12A, .22), ("tique", T_DIV1, .25), ("tique", T_DIV2, .25)] + [("pop", NUMS[n], .2) for n in (12, 11, 10, 9, 8)] + [("ding", FALA, .22)]
+
+if __name__ == "__main__":
+    arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    if arg == "audio": build_audio(); print(DUR); sys.exit()
+    if arg == "sfx": print(" ".join(f"{n}:{int(t*1000)}:{v}" for n, t, v in SFX)); sys.exit()
+    if arg == "info": print(json.dumps({"DUR": DUR, "FALA": FALA, "nseg": len(SEG), "steps": [round(s[0], 2) for s in STEPS], "nums": NUMS, "t12a": T_12A})); sys.exit()
+    if arg == "prev":
+        for ts in sys.argv[2].split(","): frame_at(float(ts)).save(V + f"mprev_{ts}.png")
+        sys.exit()
+    out = sys.stdout.buffer
+    for i in range(int(round(DUR * FPS))): out.write(frame_at(i / FPS).convert("RGB").tobytes())
