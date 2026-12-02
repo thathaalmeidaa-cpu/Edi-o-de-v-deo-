@@ -74,3 +74,4 @@
 - v4 final minimalista: 3 linhas Playfair 48 branco, '2027' caramelo, 'LEIA A LEGENDA' Inter nude 26, só contorno fino escuro (sem névoa).
 - v4: 'LEIA A LEGENDA' agora em etiqueta (pílula) nude com letra marrom, como nas capas.
 ## v5 'Momentos curso' (IMG_1929 gatinho 39,8 s / IMG_1930 boneca 55 s, flipchart mapeamento). Proposta: 2 Reels (boneca ~30 s, gatinho ~32 s), edição cinematográfica (grade quente, zoom flipchart/rosto, legenda Inter + números/palavras Playfair caramelo, gráfico do olho com medidas, CTA Direct). Aguardando ok.
+- v5 Reels 2 'Mapeamento Gatinho' entregue (v5/mapeamento_gatinho.mp4, 30 s, -14 LUFS): 15 cortes sem pausas, enquadramento punch-in alternado 1,40-1,70 + push-in, grade quente + vinheta + grão, retoque, legenda Inter Bold com palavras-chave em Playfair itálico caramelo, etiqueta ÍRIS, diagrama do olho 12→8 sincronizado, CTA 'Quer aprender comigo? Me chame no Direct'. 8/Entendeu/Gato com tempo manual (whisper errou).
