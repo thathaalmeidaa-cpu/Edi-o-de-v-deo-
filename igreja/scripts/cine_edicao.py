@@ -67,12 +67,11 @@ SHOTS = [
     ("p", T("jesus", 1) - 0.25, T("ensinando") - 0.1, 1.00, 1.12, 0.30),
     ("f", T("ensinando") - 0.1, T("então") - 0.1, "foto_1a98", 1.00, 1.12),
     ("p", T("então") - 0.1, T("e", 1) - 0.05, 1.85, 2.05, 0.34),
-    ("v", T("e", 1) - 0.05, T("da", 2) - 0.1, "IMG_5339.MOV", 0.6),
+    ("p", T("e", 1) - 0.05, T("da", 2) - 0.1, 1.15, 1.30, 0.30),           # (tirado: vídeo da igreja batendo palma)
     ("f", T("da", 2) - 0.1, T("ele", 1) - 0.1, "nova_grupo_orando", 1.14, 1.22),
     ("p", T("ele", 1) - 0.1, T("assumiram") - 0.3, 1.40, 1.60, 0.32),
     ("f", T("assumiram") - 0.3, T("e", 3) - 0.1, "nova_homem_orando", 1.00, 1.10),
-    ("f", T("e", 3) - 0.1, T("todos", 1) - 0.2, "foto_ad9d", 1.08, 1.00),
-    ("f", T("todos", 1) - 0.2, T("deus", 1) - 0.2, "IMG_5324", 1.00, 1.08),
+    ("f", T("e", 3) - 0.1, T("deus", 1) - 0.2, "foto_ad9d", 1.12, 1.00),   # (tirado: diaconato orando em roda)
     ("p", T("deus", 1) - 0.2, T("então", 1) - 0.1, 1.90, 2.10, 0.34),     # versículo de Jeremias por cima (desfocado)
     ("f", T("então", 1) - 0.1, T("promessa") + 0.6, "IMG_5404", 1.00, 1.10),
     ("f", T("promessa") + 0.6, T("deus", 4) - 0.2, "nova_ministracao", 1.10, 1.00),
