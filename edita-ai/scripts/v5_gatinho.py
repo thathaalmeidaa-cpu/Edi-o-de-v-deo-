@@ -12,10 +12,10 @@ CARAMELO = (168, 116, 63)
 SEG = [(0.00, 6.62, 1.40, 0.60), (7.36, 10.72, 1.70, 0.56), (12.22, 15.62, 1.45, 0.58), (16.05, 17.85, 1.70, 0.60),
        (18.12, 18.42, 1.70, 0.62), (19.33, 22.06, 1.45, 0.58), (22.58, 24.80, 1.70, 0.55), (25.22, 26.02, 1.45, 0.55),
        (26.38, 28.92, 1.70, 0.56), (29.22, 29.92, 1.45, 0.55), (30.78, 31.42, 1.70, 0.55), (32.73, 33.52, 1.45, 0.55),
-       (35.18, 35.72, 1.70, 0.56), (38.22, 38.62, 1.45, 0.68), (39.20, 39.75, 1.70, 0.70)]
+       (35.18, 35.72, 1.70, 0.56), (38.22, 38.74, 1.45, 0.68), (38.74, 39.45, 1.45, 0.68)]
 OFF = []; acc = 0.0
 for a, b, z, cx in SEG: OFF.append((a, b, a - acc)); acc += b - a
-FALA = acc; TAIL = 2.6; DUR = round(FALA + TAIL, 2)
+FALA = acc - (39.45 - 38.74); TAIL = 1.6; DUR = round(acc + TAIL, 2)
 def m(t):
     for a, b, off in OFF:
         if t <= b + 1e-3: return max(a, t) - off
@@ -32,12 +32,12 @@ W_ORIG = [("A", 0.02), ("gente", 0.08), ("vai", 0.14), ("deixar", 0.36), ("o", 0
     ("Vão", 22.60), ("dar", 22.82), ("uma", 23.00), ("média", 23.20), ("de", 23.42), ("quatro", 23.62), ("quadrantes,", 23.98),
     ("quase", 25.25), ("sempre.", 25.50),
     ("E", 26.44), ("a", 26.54), ("gente", 26.58), ("vai", 26.70), ("descendo", 26.90), ("de", 27.32), ("1", 27.56), ("em", 27.74), ("1.", 27.86),
-    ("Então", 28.04), ("aqui,", 28.12), ("12,", 28.50), ("11,", 29.25), ("10,", 30.80), ("9,", 32.75), ("8.", 35.20), ("Entendeu?", 38.25), ("Gato!", 39.22)]
+    ("Então", 28.04), ("aqui,", 28.12), ("12,", 28.50), ("11,", 29.25), ("10,", 30.80), ("9,", 32.75), ("8.", 35.20), ("Entendeu?", 38.25)]
 WORDS = []
 for i, (w, a) in enumerate(W_ORIG):
-    nb = W_ORIG[i + 1][1] if i + 1 < len(W_ORIG) else 39.70
+    nb = W_ORIG[i + 1][1] if i + 1 < len(W_ORIG) else 38.72
     WORDS.append((w, m(a), min(m(nb), m(a) + 0.9)))
-KEY = {"final", "olho", "destacado", "maior", "íris", "Íris", "colorido", "12", "11", "10", "9", "8", "quadrantes", "meio", "quatro", "Gato"}
+KEY = {"final", "olho", "destacado", "maior", "íris", "Íris", "colorido", "12", "11", "10", "9", "8", "quadrantes", "meio", "quatro"}
 def iskey(w): return w.rstrip(".,!?") in KEY
 
 # ---------------- base (cortes + enquadramento + cor + retoque) ----------------
@@ -51,11 +51,11 @@ def build_base():
                   f"setsar=1,trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]")
         lab.append(f"[v{i}]")
     fc.append("".join(lab) + f"concat=n={len(SEG)}:v=1:a=0,tpad=stop_mode=clone:stop_duration={TAIL},"
-              "eq=contrast=1.07:saturation=0.9:gamma=0.98,colorbalance=rs=0.04:gs=0.0:bs=-0.05:rm=0.03:bm=-0.04:rh=0.02:bh=-0.03,"
-              "vignette=PI/5,noise=alls=3:allf=t,format=yuv420p,scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24[v]")
+              "eq=contrast=1.04:saturation=0.95:gamma=1.04:brightness=0.015,colorbalance=rs=0.02:bs=-0.02:rm=0.015:bm=-0.02,"
+              "vignette=PI/7,noise=alls=2:allf=t,format=yuv420p,scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24[v]")
     open(V + "base.txt", "w").write(";\n".join(fc))
     cmd = (f"ffmpeg -v error -y -threads 4 {' '.join(ins)} -filter_complex_script {V}base.txt -map '[v]' -r 30 -f rawvideo -pix_fmt bgr24 - | "
-           f"python3 /home/user/Edi-o-de-v-deo-/edita-ai/scripts/v2_retoque_pipe.py | ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 30 -i - "
+           f"RET_FORCA=0.45 RET_SIGMA=22 python3 /home/user/Edi-o-de-v-deo-/edita-ai/scripts/v2_retoque_pipe.py | ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 30 -i - "
            f"-vf 'scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p' -c:v libx264 -crf 15 -preset fast "
            f"-color_primaries bt709 -color_trc bt709 -colorspace bt709 {V}base.mp4")
     subprocess.run(cmd, shell=True, check=True)
@@ -64,7 +64,9 @@ def build_audio():
     ins, fc, lab = [], [], []
     for i, (a, b, z, cx) in enumerate(SEG):
         d = b - a; ins += ["-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC]
-        fc.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={d - 0.02:.3f}:d=0.02[a{i}]")
+        mute = ",volume=0" if a >= 38.74 else ""
+        fo = 0.12 if abs(b - 38.74) < 1e-3 else 0.02
+        fc.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={d - fo:.3f}:d={fo}{mute}[a{i}]")
         lab.append(f"[a{i}]")
     fc.append("".join(lab) + f"concat=n={len(SEG)}:v=0:a=1,highpass=f=90,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,apad=whole_dur={DUR}[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[a]", "-ar", "48000", V + "voz.wav"], check=True)
