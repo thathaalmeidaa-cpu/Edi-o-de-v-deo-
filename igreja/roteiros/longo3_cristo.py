@@ -13,7 +13,7 @@ SEG = [
 ]
 
 FIX = {"é@0": None, "e@1": "em", "Deus.@27": "Jesus.", "lançar": ("+", "lançá-los"), "cumpre.": "cumpra.",
-       "de@43": "diante", "antossenhor,": "do Senhor,", "Ministério.": "ministério."}
+       "de@42": "diante", "entre@43": None, "o@43": "do", "antossenhor,": "do Senhor,", "Ministério.": "ministério."}
 
 def eventos(T, FIM):
     IL = __import__("ilustracoes")

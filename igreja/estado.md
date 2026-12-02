@@ -85,3 +85,5 @@
 - Enviados; aguardando opinião. Capas ainda não (ela vai mandar foto).
 - ESCOLHIDO: "Cristo dentro de nós" (C). Ajuste v2 (igreja_cristo_em_nos_1min_v2.mp4): ela achou palavras picadas → cortes suaves (CORTE no roteiro: limiar 13 dB, pausa >0,30 s, folgas 0,12/0,10, bordas 0,15/0,22, fade 30 ms) → só 3 pausas cortadas, fala 71 s. Telas brancas encurtadas para 2,6 s (coração e olho); no lugar entram palavras grandes ATRAVÉS DO/ESPÍRITO SANTO e EU ESTOU VELANDO PELA/MINHA PALAVRA.
 - PADRÃO NOVO: cortes suaves (não picar palavras) e telas brancas ~2,5 s.
+- Ajuste v3 (igreja_cristo_em_nos_1min_v3.mp4, 73,7 s): ela sentiu "atrasos nas falas" = DESCOMPASSO voz × boca. Causa: cada pedaço saía com imagem um pouco mais longa que o som (arredondamento de quadros) e no concat o som ia se adiantando (0,36 s no fim). CORRIGIDO em multi.py e v2_base.py: cada pedaço com nº exato de quadros (-frames:v) e áudio cortado/completado no mesmo tamanho (apad+atrim). Base agora 71,10 s imagem = 71,10 s som.
+- ATENÇÃO: todos os vídeos anteriores da igreja (v2-v7 e longos 1-2) foram feitos com o problema; refazer se ela quiser.
