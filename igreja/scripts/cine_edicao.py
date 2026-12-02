@@ -20,7 +20,7 @@ IL = lambda s: ImageFont.truetype(INTER + "Inter-Light.otf", s)
 IM = lambda s: ImageFont.truetype(INTER + "Inter-Medium.otf", s)
 ISB = lambda s: ImageFont.truetype(INTER + "Inter-SemiBold.otf", s)
 SERIF_I = lambda s: ImageFont.truetype(os.path.join(PF, "pf1.ttf"), s)   # Playfair SemiBold Itálico
-BRANCO = (255, 255, 255); AZUL_CLARO = (150, 185, 255)
+BRANCO = (255, 255, 255); AZUL_CLARO = (150, 185, 255); AZUL_LUZ = (120, 165, 255)   # azul da igreja, mais claro para fundo escuro
 
 def ease(p):
     p = max(0.0, min(1.0, p)); return 1 - (1 - p) ** 3
@@ -165,7 +165,8 @@ def frase(cima, baixo):
         espacado(d, W / 2, 40, cima.upper(), IL(40), BRANCO, 10)
         sz = 104
         while d.textlength(baixo, font=SERIF_I(sz)) > 940: sz -= 4
-        d.text((W / 2, 185), baixo, font=SERIF_I(sz), fill=BRANCO, anchor="mm")
+        d.text((W / 2, 185), baixo, font=SERIF_I(sz), fill=AZUL_LUZ, anchor="mm")   # opção B: frase principal em azul claro
+        d.line((W / 2 - 40, 268, W / 2 + 40, 268), fill=AZUL_LUZ, width=3)
         _frase[k] = sombra(im, r=16, op=0.6)
     return _frase[k]
 
@@ -208,13 +209,16 @@ GRUPOS.append(cur)
 def ocupado(t):
     return any(a <= t < b for a, b, *_ in FRASES) or any(a <= t < b for a, b, *_ in VERSOS) or t >= FIM_A - 0.4
 _leg = {}
-def legenda(gi):
-    if gi not in _leg:
-        txt = " ".join(WORDS[k][0] for k in GRUPOS[gi])
+def legenda(gi, wi):
+    """legenda discreta; a palavra falada no momento fica em azul claro (opção B)"""
+    if (gi, wi) not in _leg:
+        ws = [WORDS[k][0] for k in GRUPOS[gi]]; txt = " ".join(ws); f = IM(42)
         im = Image.new("RGBA", (W, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.text((W / 2, 45), txt, font=IM(42), fill=BRANCO, anchor="mm")
-        _leg[gi] = sombra(im, r=10, op=0.75)
-    return _leg[gi]
+        x = W / 2 - d.textlength(txt, font=f) / 2
+        for k, w in enumerate(ws):
+            d.text((x, 45), w, font=f, fill=AZUL_LUZ if k == wi else BRANCO, anchor="lm"); x += d.textlength(w + " ", font=f)
+        _leg[(gi, wi)] = sombra(im, r=10, op=0.75)
+    return _leg[(gi, wi)]
 
 def colar(fr, im, cy, al, dy=0):
     if al <= 0.01: return
@@ -259,7 +263,8 @@ def texto(t):
             a = WORDS[idx[0]][1]; b = WORDS[idx[-1]][2] + 0.25
             nxt = WORDS[GRUPOS[gi + 1][0]][1] if gi + 1 < len(GRUPOS) else b
             if a <= t < min(b, nxt):
-                colar(fr, legenda(gi), 1640, fade(t, a, min(b, nxt), 0.15, 0.12))
+                wi = max(j for j, k in enumerate(idx) if WORDS[k][1] <= t)
+                colar(fr, legenda(gi, wi), 1640, fade(t, a, min(b, nxt), 0.15, 0.12))
     return fr
 
 # ---------------- leitura da base ----------------
