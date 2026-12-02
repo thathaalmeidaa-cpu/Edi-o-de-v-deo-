@@ -9,10 +9,17 @@ from wl_build import (Image, ImageDraw, IN, W, H, FPS, NAVY, AZUL, AZUL_C, CINZA
 B, R = K.B, K.R
 
 # ---------- narração: blocos de fala do áudio 2 (início, fim) ----------
-BLK = [(0.60, 1.98), (2.33, 3.04), (3.70, 6.91), (7.50, 10.24), (10.47, 12.51), (12.98, 14.51),
-       (14.83, 16.09), (16.60, 18.03), (18.16, 19.89), (20.28, 21.34), (21.57, 22.83), (23.32, 24.84), (25.20, 26.40)]
-GAP = {1: 0.22, 2: 0.16}          # pausa curta para "...de frete | ou viagem?"; o resto fica seco
-GAP_STD = 0.12
+BLK0 = [(0.60, 2.02), (2.33, 3.22), (3.70, 6.96), (7.46, 10.40), (10.47, 12.60), (12.98, 14.62),
+       (14.83, 16.42), (16.59, 18.05), (18.16, 19.97), (20.28, 21.36), (21.57, 22.86), (23.23, 24.91), (25.18, 26.44)]
+# margem para não picar começo/fim das palavras (sem invadir o bloco vizinho)
+PRE, POS = 0.07, 0.07
+BLK = []
+for k, (a, b) in enumerate(BLK0):
+    a2 = max(0.0, a - PRE, (BLK0[k - 1][1] + a) / 2 if k else 0.0)
+    b2 = min(b + POS, (b + BLK0[k + 1][0]) / 2) if k + 1 < len(BLK0) else b + 0.15
+    BLK.append((round(a2, 3), round(b2, 3)))
+GAP = {1: 0.14, 2: 0.08}          # pausa curta para "...de frete | ou viagem?"; o resto fica seco
+GAP_STD = 0.04
 NB = []; t = 0.0
 for i, (a, b) in enumerate(BLK):
     if i: t += GAP.get(i, GAP_STD)
@@ -39,7 +46,7 @@ SRC = [("wl6.mp4", 0.20, 1.00),   # equipe WL no caminhão carregado (gancho)
        ("wl6.mp4", 3.60, 1.08),   # micro-ondas saindo
        ("wl2.mp4", 0.10, 1.00),   # vista de cima ("fretes")
        ("wl6.mp4", 26.5, 1.06),   # caminhão cheio de móveis ("mudanças residenciais")
-       ("wl3.mp4", 2.60, 1.06),   # mesa entrando no caminhão (recorte)
+       ("wl3.mp4", 2.50, 1.06),   # mesa entrando no caminhão (recorte)
        ("wl6.mp4", 12.0, 1.05),   # camiseta 90 no caminhão
        ("wl6.mp4", 18.6, 1.06),   # banqueta rosa
        ("wl6.mp4", 6.00, 1.05),   # entrando na garagem
@@ -109,7 +116,7 @@ def voz():
     fc, lab = [], []
     for i, (a, b) in enumerate(BLK):
         d = b - a
-        fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={d-0.03:.3f}:d=0.03[s{i}]")
+        fc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.03:curve=qsin,afade=t=out:st={d-0.06:.3f}:d=0.06:curve=qsin[s{i}]")
         lab.append(f"[s{i}]")
         if i + 1 < len(BLK):
             g = GAP.get(i + 1, GAP_STD)
