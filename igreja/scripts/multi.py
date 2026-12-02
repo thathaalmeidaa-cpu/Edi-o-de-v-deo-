@@ -10,6 +10,7 @@ FONTES, SEG, OUT = cfg["FONTES"], cfg["SEG"], sys.argv[2]
 # ajuste dos cortes (o roteiro pode mudar): limiar abaixo da fala, pausa mínima, folgas
 C = dict(limiar=10, pausa=0.15, folga_in=0.07, folga_out=0.05, borda=8, borda_pre=0.06, borda_pos=0.10, fade=0.015)
 C.update(cfg.get("CORTE", {}))
+OW, OH = cfg.get("SAIDA", (1080, 1920))  # resolução da base (maior = permite aproximar sem perder nitidez)
 os.makedirs(OUT, exist_ok=True)
 
 DB, THR = {}, {}
@@ -49,7 +50,7 @@ print("pausas cortadas:", ncut, "· fala:", round(sum(b - a for _, a, b in KEEP)
 tmp = tempfile.mkdtemp(); lst = []
 for i, (src, a, b) in enumerate(KEEP):
     mov, _, z, cx, ty = FONTES[src]; nf = max(1, round((b - a) * 30)); d = nf / 30; p = f"{tmp}/p{i:02d}.mov"  # imagem e som com o MESMO tamanho (sem descompasso)
-    vf = f"crop=iw/{z}:ih/{z}:min(max(iw*{cx}-iw/{z}/2\\,0)\\,iw-iw/{z}):ih*{ty},scale=1080:1920:flags=lanczos,fps=30"
+    vf = f"crop=iw/{z}:ih/{z}:min(max(iw*{cx}-iw/{z}/2\\,0)\\,iw-iw/{z}):ih*{ty},scale={OW}:{OH}:flags=lanczos,fps=30"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", mov, "-vf", vf,
                     "-af", f"afade=t=in:d={C['fade']},afade=t=out:st={d - C['fade'] - 0.01:.3f}:d={C['fade'] + 0.01},apad,atrim=0:{d:.6f}", "-frames:v", str(nf),
                     "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-pix_fmt", "yuv420p", "-r", "30",

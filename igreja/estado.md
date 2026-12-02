@@ -87,3 +87,10 @@
 - PADRÃO NOVO: cortes suaves (não picar palavras) e telas brancas ~2,5 s.
 - Ajuste v3 (igreja_cristo_em_nos_1min_v3.mp4, 73,7 s): ela sentiu "atrasos nas falas" = DESCOMPASSO voz × boca. Causa: cada pedaço saía com imagem um pouco mais longa que o som (arredondamento de quadros) e no concat o som ia se adiantando (0,36 s no fim). CORRIGIDO em multi.py e v2_base.py: cada pedaço com nº exato de quadros (-frames:v) e áudio cortado/completado no mesmo tamanho (apad+atrim). Base agora 71,10 s imagem = 71,10 s som.
 - ATENÇÃO: todos os vídeos anteriores da igreja (v2-v7 e longos 1-2) foram feitos com o problema; refazer se ela quiser.
+## TESTE estilo CINEMATOGRÁFICO · "Cristo dentro de nós" (pedido dela; sem faixas pretas; usar fotos da pasta; mais de 20 s → fiz o vídeo inteiro, 75,5 s)
+- Base em alta (1620x2880, roteiros/cine_cristo.py via multi.py SAIDA) para aproximar sem perder nitidez; rosto rastreado (OpenCV, rosto.json) → planos aberto/médio/fechado acompanhando o pregador com aproximação lenta.
+- Imagens de apoio (pasta "Igreja cidade forte"): moça orando (Cristo dentro de nós), mãos levantadas + Gálatas 2:20, menina lendo a Bíblia (ensinando), igreja em adoração em câmera lenta + fachada (início da nossa história), homem orando, meninas com Bíblia + oração em roda (anunciando todos os dias), abraços (a promessa se cumpre), homens orando (o que Ele prometeu). Jeremias 1:12 sobre o pregador desfocado/escurecido.
+- Textos: versalete fino espaçado (Inter Light) + frase em serifa itálica (Playfair); legenda discreta Inter Medium 42 sem destaque; escurecido embaixo; fusões 0,45 s; abre/fecha no preto; cartão final preto com logo branca "DEUS CUMPRE o que promete." + @ + cultos.
+- Cor: curves (pretos profundos), sombras frias, saturação 0,86, vinheta, granulado. Sem efeitos sonoros.
+- 2 arquivos: sem trilha e com trilha de TESTE sintetizada (pad Ré-Sim-Sol-Lá, scripts/trilha_pad.py) — ideal é ela mandar uma instrumental de verdade.
+- Scripts: cine_edicao.py (passadas imagem/texto), cine_render.sh, trilha_pad.py. Enviado; aguardando opinião.
