@@ -19,7 +19,9 @@ SERIF_I = lambda s: ImageFont.truetype(PF, s)
 BRANCO = (255, 255, 255); AZUL_LUZ = (120, 165, 255)
 
 ABRE = 1.9          # até aqui o original ainda está escurecendo (vem do preto)
-TIT_A, TIT_B = 0.0, 3.4
+TIT_A, TIT_B = 0.0, 7.83   # título fica até o fim da cena do diaconato de mãos dadas (4,7-7,83 s)
+TIT_Y = 0.255             # mais alto, para deixar as mãos dadas à mostra
+CAPA_T = 6.2              # quadro da capa: diaconato de mãos dadas
 FIM_A = DUR_SRC - 1.4   # cartão final entra por cima do último abraço
 DUR = DUR_SRC + 1.6
 
@@ -46,7 +48,7 @@ def titulo():
     return sombra(im, r=22, op=0.75)
 TIT = titulo()
 # escurecido suave no centro, para o título aparecer sobre as flores claras
-_y = (np.arange(H) - H * 0.5) / (H * 0.32); _x = (np.arange(W) - W / 2) / (W * 0.75)
+_y = (np.arange(H) - H * TIT_Y) / (H * 0.26); _x = (np.arange(W) - W / 2) / (W * 0.75)
 VEU = Image.new("RGBA", (W, H), (0, 0, 0, 255))
 VEU.putalpha(Image.fromarray((np.exp(-(_y[:, None] ** 2 + _x[None, :] ** 2)) * 150).astype(np.uint8), "L"))
 
@@ -94,7 +96,7 @@ def compor(t, src, abertura):
         al = min(1, smooth((TIT_B - t) / 0.6)) if t > 0.05 else 1
         veu = VEU.copy(); veu.putalpha(veu.split()[3].point(lambda v: int(v * al))); fr.alpha_composite(veu)
         tt = TIT.copy(); tt.putalpha(tt.split()[3].point(lambda v: int(v * al)))
-        fr.alpha_composite(tt, ((W - tt.width) // 2, int(H * 0.5 - tt.height / 2)))
+        fr.alpha_composite(tt, ((W - tt.width) // 2, int(H * TIT_Y - tt.height / 2)))
     if t >= FIM_A:
         p = t - FIM_A
         fr.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * smooth(p / 0.8)))))
@@ -105,7 +107,8 @@ if __name__ == "__main__":
     if MODO == "dur": print(round(DUR, 2)); sys.exit()
     ab = quadro_abertura()
     if MODO == "capa":
-        compor(0.0, ab, ab).save(sys.argv[3], quality=95); sys.exit()
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(CAPA_T), "-i", SRC, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        compor(CAPA_T, Image.frombytes("RGB", (W, H), raw), ab).save(sys.argv[3], quality=95); sys.exit()
     if MODO == "prev":
         ts = [float(x) for x in sys.argv[3].split(",")]
         for i, s in zip(range(int(DUR * FPS)), frames_src()):
