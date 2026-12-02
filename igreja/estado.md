@@ -95,3 +95,5 @@
 - 2 arquivos: sem trilha e com trilha de TESTE sintetizada (pad Ré-Sim-Sol-Lá, scripts/trilha_pad.py) — ideal é ela mandar uma instrumental de verdade.
 - Scripts: cine_edicao.py (passadas imagem/texto), cine_render.sh, trilha_pad.py. Enviado; aguardando opinião.
 - Retorno: ainda NÃO é o novo padrão (ela está comparando as duas opções). Não gostou da FACHADA (IMG_5316) no cinematográfico → trocar por uma das fotos novas que ela vai mandar.
+- Fotos novas (mandadas no chat): grupo orando (moça/senhora/rapaz, mãos abertas) · moça chorando recebendo oração da diaconia · senhor de camisa clara orando. Salvas em scratchpad/quem/fotos/nova_*.jpg.
+- Cinematográfico v2: fachada SAIU → grupo orando em "o início da nossa história" (recorte mais baixo, sem o ar-condicionado; FOCO por foto); senhor orando em "assumiram a posição diante do Senhor" (no lugar de IMG_5402); moça sendo ministrada em "a promessa se cumpre na sua vida" (no lugar de IMG_5400). Enviado.

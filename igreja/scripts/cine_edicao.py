@@ -68,18 +68,19 @@ SHOTS = [
     ("f", T("ensinando") - 0.1, T("então") - 0.1, "foto_1a98", 1.00, 1.12),
     ("p", T("então") - 0.1, T("e", 1) - 0.05, 1.85, 2.05, 0.34),
     ("v", T("e", 1) - 0.05, T("da", 2) - 0.1, "IMG_5339.MOV", 0.6),
-    ("v", T("da", 2) - 0.1, T("ele", 1) - 0.1, "IMG_5316.MOV", 0.8),
+    ("f", T("da", 2) - 0.1, T("ele", 1) - 0.1, "nova_grupo_orando", 1.14, 1.22),
     ("p", T("ele", 1) - 0.1, T("assumiram") - 0.3, 1.40, 1.60, 0.32),
-    ("f", T("assumiram") - 0.3, T("e", 3) - 0.1, "IMG_5402", 1.00, 1.10),
+    ("f", T("assumiram") - 0.3, T("e", 3) - 0.1, "nova_homem_orando", 1.00, 1.10),
     ("f", T("e", 3) - 0.1, T("todos", 1) - 0.2, "foto_ad9d", 1.08, 1.00),
     ("f", T("todos", 1) - 0.2, T("deus", 1) - 0.2, "IMG_5324", 1.00, 1.08),
     ("p", T("deus", 1) - 0.2, T("então", 1) - 0.1, 1.90, 2.10, 0.34),     # versículo de Jeremias por cima (desfocado)
     ("f", T("então", 1) - 0.1, T("promessa") + 0.6, "IMG_5404", 1.00, 1.10),
-    ("f", T("promessa") + 0.6, T("deus", 4) - 0.2, "IMG_5400", 1.10, 1.00),
+    ("f", T("promessa") + 0.6, T("deus", 4) - 0.2, "nova_ministracao", 1.10, 1.00),
     ("p", T("deus", 4) - 0.2, T("se", 2) - 0.6, 1.75, 2.00, 0.33),
     ("f", T("se", 2) - 0.6, DUR, "IMG_5405", 1.00, 1.12),
 ]
 XF = 0.45   # duração das fusões entre planos
+FOCO = {"nova_grupo_orando": 0.63}   # foto: altura do ponto de interesse (0 = topo, 1 = base)
 BLUR_A, BLUR_B = T("deus", 1) + 0.3, T("então", 1) - 0.3   # pregador desfocado enquanto aparece o versículo
 
 # ---------------- mídia de apoio ----------------
@@ -127,7 +128,8 @@ def shot_img(s, t, base):
         _, _, _, nome, z0, z1 = s
         big = foto(nome); z = z0 + (z1 - z0) * smooth(p)
         cw, ch = big.width / 1.15 / z, big.height / 1.15 / z
-        cx, cy = big.width / 2, big.height / 2
+        cx = big.width / 2
+        cy = min(max(FOCO.get(nome, 0.5) * big.height, ch / 2), big.height - ch / 2)   # ponto de interesse na vertical
         return big.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
     _, _, _, nome, vel = s
     return vid_frame(nome, int((t - a) * FPS * vel))
