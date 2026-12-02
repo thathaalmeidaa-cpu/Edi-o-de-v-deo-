@@ -26,7 +26,7 @@ if REEL == "A":
     HOOK_PILL = "DICA DE MAPEAMENTO"; HOOK1 = [("Por que o início", 0)]; HOOK2 = [("nunca passa do ", 0), ("9", 1), ("?", 0)]
     CENTER = lambda t: 0.52
 else:
-    RANGE = (4.25, 32.62); OUT = "como_comecar_mapeamento"
+    RANGE = (4.25, 30.95); OUT = "como_comecar_mapeamento"
     W_ORIG = [("Como", 4.3), ("que", 4.54), ("a", 4.7), ("gente", 4.78), ("vai", 4.86), ("marcar?", 5.12), ("A", 6.06), ("sua", 6.14),
         ("cliente", 6.24), ("chegou.", 6.62), ("A", 8.18), ("gente", 8.38), ("vai", 8.48), ("fazer", 8.62), ("esse", 8.8), ("mapeamento,", 9.22),
         ("que", 10.82), ("a", 11.04), ("gente", 11.06), ("vai", 11.16), ("usar", 11.32), ("o", 11.42), ("pad.", 11.64), ("O", 12.02), ("que", 12.1),
@@ -37,8 +37,7 @@ else:
         ("o", 21.78), ("último", 21.88), ("fio", 22.12), ("bom", 22.44), ("da", 22.66), ("cliente,", 22.82), ("que", 23.34), ("é", 23.36),
         ("o", 23.44), ("final", 23.54), ("do", 23.74), ("olho.", 24.1), ("Então,", 25.66), ("marcamos.", 26.06), ("E", 26.92), ("aí", 27.08),
         ("você", 27.18), ("vai", 27.36), ("definir", 27.54), ("o", 28.1), ("que", 28.22), ("você", 28.3), ("vai", 28.62), ("fazer:", 28.74),
-        ("é", 29.02), ("um", 29.38), ("gatinho?", 29.48), ("É", 30.04), ("uma", 30.14), ("boneca?", 30.24), ("Vamos", 31.18), ("fazer", 31.46),
-        ("agora", 31.66), ("um", 31.84), ("gatinho,", 32.0), ("tá?", 32.3)]
+        ("é", 29.02), ("um", 29.38), ("gatinho?", 29.48), ("É", 30.04), ("uma", 30.14), ("boneca?", 30.24)]
     KEY = {"marcar", "mapeamento", "pad", "cílios", "baixo", "primeiro", "início", "último", "final", "olho", "gatinho", "boneca"}
     HOOK_PILL = "MAPEAMENTO"; HOOK1 = [("Por onde ", 0), ("começar", 1), ("?", 0)]; HOOK2 = None
     CENTER = lambda t: 0.50 if t < 7.0 else 0.60
@@ -75,7 +74,7 @@ for i, (a, b) in enumerate(SEGS):
     SEG.append((a, b, z, CENTER(a - RANGE[0])))
 OFF = []; acc = 0.0
 for a, b, _, _ in SEG: OFF.append((a, b, a - acc)); acc += b - a
-FALA = acc; TAIL = 2.2; DUR = round(FALA + TAIL, 2)
+FALA = acc; TAIL = 2.2 if REEL == "A" else 3.6; DUR = round(FALA + TAIL, 2)
 def m(t):
     for a, b, off in OFF:
         if t <= b + 1e-3: return max(a, t) - off
@@ -237,7 +236,20 @@ def cta():
     spaced(d, w / 2, 232, "CURSO DE EXTENSÃO DE CÍLIOS", IN("Bold", 26), NUDE, 5)
     d.text((w / 2, 292), "@thaisalmeidaabeauty", font=IN("SemiBold", 30), fill=(235, 228, 222), anchor="mm")
     return shadow(c)
-CTA, CTA_PAD = cta()
+def resumo():
+    w, h = 880, 560; c = card(w, h, 244); d = ImageDraw.Draw(c)
+    spaced(d, w / 2, 34, "PASSO A PASSO", IN("Bold", 28), NUDE, 6)
+    passos = [("1", "Coloque o ", "pad"), ("2", "Marque o ", "início"), ("3", "Marque o ", "final"), ("4", "Escolha o ", "efeito")]
+    for k, (n, a, b) in enumerate(passos):
+        y = 96 + k * 72
+        d.ellipse((90, y, 142, y + 52), fill=NUDE); d.text((116, y + 27), n, font=PF(34), fill=MARROM, anchor="mm")
+        d.text((170, y + 40), a, font=IN("SemiBold", 40), fill=BRANCO, anchor="ls")
+        d.text((170 + d.textlength(a, font=IN("SemiBold", 40)), y + 42), b, font=PFI(48), fill=CARAMELO, anchor="ls")
+    d.line([(160, 400), (w - 160, 400)], fill=NUDE + (110,), width=2)
+    d.text((w / 2, 448), "Comenta GATINHO ou BONECA", font=IN("Bold", 38), fill=BRANCO, anchor="mm")
+    d.text((w / 2, 505), "que eu te mostro o próximo passo", font=PFI(40), fill=CARAMELO, anchor="mm")
+    return shadow(c)
+CTA, CTA_PAD = cta() if REEL == "A" else resumo()
 CAP_Y = 1610
 
 def frame_at(t):
@@ -259,7 +271,7 @@ def frame_at(t):
         cap, p = cur_caption(t)
         if cap is not None: place(fr, cap, W / 2, CAP_Y, 1.0, scale=0.97 + 0.03 * p)
     if t >= FALA - 0.05:
-        p = ease((t - FALA + 0.05) / 0.4); place(fr, CTA, W / 2, 1240 - CTA_PAD, p, dy=40 * (1 - p))
+        p = ease((t - FALA + 0.05) / 0.4); place(fr, CTA, W / 2, (1240 if REEL == "A" else 1020) - CTA_PAD, p, dy=40 * (1 - p))
     return fr
 
 SFX = [("whoosh", 0.0, .22)] + [("whoosh", a0, .18) for a0, _, _, _ in CARDS] + [("pop", a0, .2) for a0, _, _, _ in TAGS] + [("ding", FALA, .22)]
