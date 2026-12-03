@@ -88,3 +88,4 @@
 - Motion v2: faixa do 12 removida (re-renderizado). Capa capas/capa_mapeamento_motion.jpg (bege, olho final com 8-12, MAPEAMENTO GATINHO, 'Passo a passo', @).
 - Capa do motion refeita no estilo 'Feedback em vídeo' (creme, logo, pílula PASSO A PASSO, 'Mapeamento' marrom + 'gatinho' caramelo, mini olho com fios retos). scripts/capa_motion_creme.py.
 - Motion v2: legenda com quebra automática (máx 920 px; 'mapeamento gatinho sem complicação' estava cortada). Olho descido (CY 1000), fios bem maiores (95+40·(n-8)) chegando perto dos números.
+- Capa motion: olho igual ao do vídeo (fios grandes 8→12, marcações retas) em escala 0,62.
