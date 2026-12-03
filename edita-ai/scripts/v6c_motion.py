@@ -95,7 +95,7 @@ STEPS = [(at("Primeira") - 0.1, "PASSO 1", "Marque o ", "início e o final"), (a
 BG = Image.new("RGBA", (W, H)); bd = ImageDraw.Draw(BG)
 for r in range(1400, 0, -10):
     k = r / 1400; c = tuple(int(a * (1 - k) + b * k) for a, b in zip(BG_IN, BG_OUT)); bd.ellipse((W / 2 - r, 820 - r * 1.15, W / 2 + r, 820 + r * 1.15), fill=c + (255,))
-CX, CY, EW = W / 2, 900, 820
+CX, CY, EW = W / 2, 1000, 820
 X0, X1 = CX - EW / 2, CX + EW / 2
 def upper(u): return (X0 + EW * u, CY - 170 * math.sin(math.pi * u) ** 0.85 - 40 * u ** 3)
 def lower(u): return (X0 + EW * u, CY + 95 * math.sin(math.pi * u) ** 1.1 - 40 * u ** 3)
@@ -138,7 +138,7 @@ def draw_pad(fr, t):
         a = min(1, (t - T_PAD) / 0.3, (T_INI - 1.0 - t) / 0.3)
         if a > 0: ImageDraw.Draw(fr).text((CX, CY + 175 + off), "PAD", font=IN("ExtraBold", 40), fill=C_PADTXT + (int(255 * a),), anchor="mm")
 
-Y_TOP, Y_NUM = CY - 375, CY - 420
+Y_TOP, Y_NUM = CY - 440, CY - 485
 def vline(d, u, p, col, w=4):
     """linha de marcação reta (vertical) da pálpebra até o topo da guia"""
     x, y = upper(u); y2 = y + (Y_TOP - y) * p
@@ -151,7 +151,7 @@ def marker(d, u, label, p, lab_a=1.0):
 
 def lashes(d, n, p):
     """fios a 90 graus (retos, verticais), comprimento proporcional ao número"""
-    a, b = ZONES[n]; L = (44 + 34 * (n - 8)) * p; k = 4 if n != 12 else 6
+    a, b = ZONES[n]; L = (95 + 40 * (n - 8)) * p; k = 4 if n != 12 else 6
     for j in range(k):
         u = a + (b - a) * (j + 0.5) / k; x, y = upper(u)
         extra = (y - min(upper(i / 100)[1] for i in range(101))) * p if n == 12 else 0  # 12 compensa a queda da pálpebra
@@ -200,7 +200,10 @@ HOOK = [pill_img("MAPEAMENTO GATINHO"), titulo([("Passo a ", 0), ("passo", 1)], 
 STEP_IMG = [(a, (pill_img(k, 28), titulo([(t1, 0), (t2, 1)], 66)) if k else None) for a, k, t1, t2 in STEPS]
 
 groups, cur = [], []
+_tmpd = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+def _gw(ws): return sum(_tmpd.textlength(x[0] + " ", font=(PFI(72) if iskey(x[0]) else IN("Bold", 58))) for x in ws)
 for w in WORDS:
+    if cur and _gw(cur + [w]) > 920: groups.append(cur); cur = []
     cur.append(w)
     if w[0][-1] in ".,!?:" or len(cur) == 4: groups.append(cur); cur = []
 if cur: groups.append(cur)

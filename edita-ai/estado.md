@@ -87,3 +87,4 @@
 - Motion v2: tirado 'O que é íris? É o colorido do olho' (56,7 s). Fios maiores (44+34·(n-8)), 12 compensa queda da pálpebra para ficar o mais alto.
 - Motion v2: faixa do 12 removida (re-renderizado). Capa capas/capa_mapeamento_motion.jpg (bege, olho final com 8-12, MAPEAMENTO GATINHO, 'Passo a passo', @).
 - Capa do motion refeita no estilo 'Feedback em vídeo' (creme, logo, pílula PASSO A PASSO, 'Mapeamento' marrom + 'gatinho' caramelo, mini olho com fios retos). scripts/capa_motion_creme.py.
+- Motion v2: legenda com quebra automática (máx 920 px; 'mapeamento gatinho sem complicação' estava cortada). Olho descido (CY 1000), fios bem maiores (95+40·(n-8)) chegando perto dos números.
