@@ -18,7 +18,7 @@ else:
     C_LINE, C_PAD, C_PADL, C_GUIDE, C_LASH = (240, 230, 220), (230, 207, 191), (230, 207, 191), (230, 207, 191), (168, 116, 63)
     C_TEXT, C_ACTIVE, C_PILL_BG, C_PILL_FG, C_PADTXT = (255, 255, 255), (230, 207, 191), (230, 207, 191), (59, 36, 24), (59, 36, 24)
 
-RANGES = [(1.95, 17.70), (17.88, 27.74), (28.24, 29.40), (31.30, 37.55), (46.08, 48.45), (50.35, 60.20), (60.65, 64.10), (64.45, 72.40)]
+RANGES = [(1.95, 17.70), (17.88, 26.40), (31.30, 37.55), (46.08, 48.45), (50.35, 60.20), (60.65, 64.10), (64.45, 72.40)]
 W_ORIG = [("Você", 2.06), ("sabe", 2.56), ("fazer", 2.84), ("o", 3.1), ("mapeamento", 3.24), ("gatinho?", 3.64), ("Se", 4.6), ("não", 4.82), ("sabe,", 4.94),
     ("presta", 5.42), ("atenção", 5.64), ("nesse", 6.02), ("vídeo,", 6.3), ("que", 6.62), ("eu", 6.76), ("vou", 6.82), ("te", 6.9), ("ensinar", 7.02), ("passo", 7.3), ("a", 7.7), ("passo.", 7.86),
     ("Primeira", 8.68), ("coisa:", 9.18), ("você", 9.66), ("tem", 9.74), ("que", 10.0), ("definir", 10.12), ("onde", 10.66), ("começa", 11.14), ("e", 11.78), ("onde", 11.9), ("termina", 12.04),
@@ -26,7 +26,6 @@ W_ORIG = [("Você", 2.06), ("sabe", 2.56), ("fazer", 2.84), ("o", 3.1), ("mapeam
     ("e", 15.58), ("o", 16.0), ("último", 16.12), ("fio", 16.32), ("bom", 16.56), ("da", 16.74), ("sua", 16.88), ("cliente.", 17.02),
     ("No", 17.92), ("mapeamento", 18.22), ("gatinho,", 18.62), ("o", 19.22), ("maior", 19.36), ("tamanho", 19.52), ("fica", 20.04), ("sempre", 20.2), ("no", 20.92), ("final", 21.52), ("do", 21.82), ("olho.", 22.06),
     ("Então", 22.54), ("você", 22.8), ("vai", 23.04), ("marcar", 23.2), ("do", 23.66), ("final", 23.9), ("da", 24.34), ("íris", 24.64), ("até", 24.98), ("o", 25.3), ("final", 25.48), ("do", 25.74), ("olho.", 26.06),
-    ("O", 26.8), ("que", 27.0), ("é", 27.12), ("íris?", 27.38), ("É", 28.26), ("o", 28.36), ("colorido", 28.46), ("do", 28.94), ("olho.", 29.16),
     ("Depois", 31.36), ("de", 31.66), ("marcar", 31.86), ("esse", 32.18), ("pedaço,", 32.44), ("defina", 33.02), ("qual", 33.26), ("a", 33.78), ("numeração", 34.02), ("você", 34.3), ("vai", 34.54), ("usar.", 34.68),
     ("Aqui", 35.44), ("eu", 35.7), ("vou", 35.8), ("dar", 35.9), ("o", 35.96), ("exemplo", 36.06), ("com", 36.34), ("a", 36.54), ("numeração", 36.6), ("12.", 37.04),
     ("O", 46.12), ("restante", 46.18), ("do", 46.54), ("quadrante,", 46.7), ("você", 47.06), ("vai", 47.34), ("dividir", 47.46), ("ele", 47.82), ("no", 47.96), ("meio.", 48.1),
@@ -139,7 +138,7 @@ def draw_pad(fr, t):
         a = min(1, (t - T_PAD) / 0.3, (T_INI - 1.0 - t) / 0.3)
         if a > 0: ImageDraw.Draw(fr).text((CX, CY + 175 + off), "PAD", font=IN("ExtraBold", 40), fill=C_PADTXT + (int(255 * a),), anchor="mm")
 
-Y_TOP, Y_NUM = CY - 300, CY - 345
+Y_TOP, Y_NUM = CY - 375, CY - 420
 def vline(d, u, p, col, w=4):
     """linha de marcação reta (vertical) da pálpebra até o topo da guia"""
     x, y = upper(u); y2 = y + (Y_TOP - y) * p
@@ -152,10 +151,11 @@ def marker(d, u, label, p, lab_a=1.0):
 
 def lashes(d, n, p):
     """fios a 90 graus (retos, verticais), comprimento proporcional ao número"""
-    a, b = ZONES[n]; L = (34 + 26 * (n - 8)) * p; k = 4 if n != 12 else 6
+    a, b = ZONES[n]; L = (44 + 34 * (n - 8)) * p; k = 4 if n != 12 else 6
     for j in range(k):
         u = a + (b - a) * (j + 0.5) / k; x, y = upper(u)
-        d.line([(x, y), (x, y - L)], fill=C_LASH, width=5)
+        extra = (y - min(upper(i / 100)[1] for i in range(101))) * p if n == 12 else 0  # 12 compensa a queda da pálpebra
+        d.line([(x, y), (x, y - L - extra)], fill=C_LASH, width=5)
 
 def draw_map(fr, t):
     d = ImageDraw.Draw(fr)
