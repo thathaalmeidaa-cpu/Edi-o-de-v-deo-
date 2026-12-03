@@ -132,18 +132,30 @@ for (im, nome, yy, lab, z) in ((B, "depois", y1, "DEPOIS", 1.0), (A, "antes", y2
     sh = Image.new("RGBA", (PW4 + 80, PH4 + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + PW4, 50 + PH4), radius=30, fill=(80, 50, 30, 55))
     v4.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (M - 40, yy - 40)); v4.alpha_composite(ph_img, (M, yy))
     p = pill(lab, MARROM if lab == "DEPOIS" else NUDE, NUDE if lab == "DEPOIS" else MARROM, 24); v4.alpha_composite(p, (M + 24, yy + 22))
-# frase no canto inferior direito (sobre o antes), como na referência
-fr = Image.new("RGBA", (W1, H1), (0, 0, 0, 0)); fd = ImageDraw.Draw(fr)
-lines = [("e esse era", PF(54)), ("o antes", PFI(62))]
-yy = y2 + PH4 - 150
-for t, f in lines:
-    fd.text((M + PW4 - 36, yy), t, font=f, fill=(255, 255, 255, 255), anchor="rs"); yy += 64
-ax1, ay = M + PW4 - 250, yy - 22
-fd.rounded_rectangle((ax1, ay - 14, M + PW4 - 36, ay + 14), radius=14, outline=(255, 255, 255, 255), width=3)
-fd.line([(ax1 + 20, ay), (M + PW4 - 60, ay)], fill=(255, 255, 255, 255), width=3); fd.line([(M + PW4 - 76, ay - 9), (M + PW4 - 60, ay), (M + PW4 - 76, ay + 9)], fill=(255, 255, 255, 255), width=3)
-shd = Image.new("RGBA", (W1, H1), (0, 0, 0, 0)); shd.paste((20, 12, 8, 200), (0, 3), fr.split()[3])
-v4.alpha_composite(shd.filter(ImageFilter.GaussianBlur(9))); v4.alpha_composite(fr)
 d = ImageDraw.Draw(v4)
 d.text((W1 - M, H1 - 22), "@thaisalmeidaabeauty", font=IN("SemiBold", 26), fill=CARAMELO, anchor="rs")
 v4.convert("RGB").save(D + "lash_lifting_v4_referencia.jpg", quality=95)
 print("v4 ok")
+
+# ---------- Post 2: mesmo modelo, olhos inteiros, frase "Pra você que nunca fez Lash Lifting..." ----------
+def ambos(im, nome, pw, ph):
+    (x1, y1), (x2, y2) = [(x * S, y * S) for x, y in EYES[nome]]
+    ang = np.degrees(np.arctan2(y2 - y1, x2 - x1)); cx, cy = (x1 + x2) / 2, (y1 + y2) / 2 - 30 * S
+    rot = im.rotate(ang, resample=Image.BICUBIC, center=(cx, cy))
+    dist = np.hypot(x2 - x1, y2 - y1); hw = dist * 0.88; hh = hw * ph / pw
+    return rot.crop((int(cx - hw), int(cy - hh), int(cx + hw), int(cy + hh))).resize((pw, ph), Image.LANCZOS)
+p2 = Image.new("RGBA", (W1, H1), CREME + (255,)); d = ImageDraw.Draw(p2)
+x = M + 6
+for ch in "LASH LIFTING": d.text((x, 62), ch, font=f_lab, fill=CARAMELO); x += d.textlength(ch, font=f_lab) + 6
+d.text((M, 150), "Pra você que nunca fez", font=PF(68), fill=MARROM, anchor="ls")
+d.text((M, 232), "Lash Lifting...", font=PFI(80), fill=CARAMELO, anchor="ls")
+for (im, nome, yy, lab) in ((B, "depois", y1, "DEPOIS"), (A, "antes", y2, "ANTES")):
+    ph_img = rounded(ambos(im, nome, PW4, PH4), 30)
+    sh = Image.new("RGBA", (PW4 + 80, PH4 + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + PW4, 50 + PH4), radius=30, fill=(80, 50, 30, 55))
+    p2.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (M - 40, yy - 40)); p2.alpha_composite(ph_img, (M, yy))
+    pl = pill(lab, MARROM if lab == "DEPOIS" else NUDE, NUDE if lab == "DEPOIS" else MARROM, 24); p2.alpha_composite(pl, (M + 24, yy + 22))
+d = ImageDraw.Draw(p2)
+d.text((M, H1 - 22), "Sem extensão. Só os seus cílios.", font=PFI(34), fill=MARROM, anchor="ls")
+d.text((W1 - M, H1 - 22), "@thaisalmeidaabeauty", font=IN("SemiBold", 26), fill=CARAMELO, anchor="rs")
+p2.convert("RGB").save(D + "lash_lifting_post2_olhos.jpg", quality=95)
+print("post2 ok")
