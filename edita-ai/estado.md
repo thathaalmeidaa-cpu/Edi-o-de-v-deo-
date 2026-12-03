@@ -97,3 +97,4 @@
 ## Lash lifting antes/depois: 2 layouts (lado a lado creme / close olhos marrom), retoque leve com olhos protegidos. Pasta lifting/ fora do git (fotos de cliente). Script scripts/lifting.py.
 - Lash lifting final: V2 em CREME, DEPOIS em cima (1º lugar), ANTES embaixo, título 'Lash lifting' EMBAIXO + @; logo no topo. PADRÃO p/ antes e depois: depois sempre primeiro, nome do procedimento embaixo.
 - Lash lifting V3 (escolhida): um painel só, DEPOIS em cima e ANTES embaixo fundidos com degradê suave (sem divisão), creme, título embaixo. PADRÃO antes/depois profissional.
+- Lash lifting V4 (estilo referência julianaladeira, post único): fundo creme, sem logo; 'LASH LIFTING' + 'Seus cílios naturais, curvados sem extensão'; close de um olho só: DEPOIS em cima, ANTES embaixo; 'e esse era o antes' + seta no canto inferior direito.

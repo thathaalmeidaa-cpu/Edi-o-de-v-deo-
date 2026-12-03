@@ -110,3 +110,40 @@ d.line([(380, 1250), (W1 - 380, 1250)], fill=NUDE, width=3)
 d.text((W1 / 2, 1295), "@thaisalmeidaabeauty", font=IN("SemiBold", 30), fill=CARAMELO, anchor="mm")
 v3.convert("RGB").save(D + "lash_lifting_v3_degrade.jpg", quality=95)
 print("v3 ok")
+
+# ---------- Versão 4: estilo referência (olho único em close), fundo claro, sem logo ----------
+def olho1(im, nome, pw, ph, zoom=1.0):
+    (x1, y1), (x2, y2) = [(x * S, y * S) for x, y in EYES[nome]]
+    ang = np.degrees(np.arctan2(y2 - y1, x2 - x1)); cx, cy = x1 + 15 * S, y1 - 35 * S
+    rot = im.rotate(ang, resample=Image.BICUBIC, center=(cx, cy))
+    hw = 290 * S / zoom; hh = hw * ph / pw
+    return rot.crop((int(cx - hw), int(cy - hh), int(cx + hw), int(cy + hh))).resize((pw, ph), Image.LANCZOS)
+v4 = Image.new("RGBA", (W1, H1), CREME + (255,)); d = ImageDraw.Draw(v4)
+M, PW4, PH4, GAP = 40, 1000, 470, 22
+# título (no fundo claro)
+f_lab = IN("Bold", 24); lab = "LASH LIFTING"; x = M + 6
+for ch in lab: d.text((x, 62), ch, font=f_lab, fill=CARAMELO); x += d.textlength(ch, font=f_lab) + 6
+d.text((M, 150), "Seus cílios naturais,", font=PF(68), fill=MARROM, anchor="ls")
+d.text((M, 232), "curvados", font=PFI(78), fill=CARAMELO, anchor="ls")
+d.text((M + d.textlength("curvados", font=PFI(78)) + 16, 232), "sem extensão", font=PF(68), fill=MARROM, anchor="ls")
+y1 = 290; y2 = y1 + PH4 + GAP
+for (im, nome, yy, lab, z) in ((B, "depois", y1, "DEPOIS", 1.0), (A, "antes", y2, "ANTES", 1.0)):
+    ph_img = rounded(olho1(im, nome, PW4, PH4, z), 30)
+    sh = Image.new("RGBA", (PW4 + 80, PH4 + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + PW4, 50 + PH4), radius=30, fill=(80, 50, 30, 55))
+    v4.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (M - 40, yy - 40)); v4.alpha_composite(ph_img, (M, yy))
+    p = pill(lab, MARROM if lab == "DEPOIS" else NUDE, NUDE if lab == "DEPOIS" else MARROM, 24); v4.alpha_composite(p, (M + 24, yy + 22))
+# frase no canto inferior direito (sobre o antes), como na referência
+fr = Image.new("RGBA", (W1, H1), (0, 0, 0, 0)); fd = ImageDraw.Draw(fr)
+lines = [("e esse era", PF(54)), ("o antes", PFI(62))]
+yy = y2 + PH4 - 150
+for t, f in lines:
+    fd.text((M + PW4 - 36, yy), t, font=f, fill=(255, 255, 255, 255), anchor="rs"); yy += 64
+ax1, ay = M + PW4 - 250, yy - 22
+fd.rounded_rectangle((ax1, ay - 14, M + PW4 - 36, ay + 14), radius=14, outline=(255, 255, 255, 255), width=3)
+fd.line([(ax1 + 20, ay), (M + PW4 - 60, ay)], fill=(255, 255, 255, 255), width=3); fd.line([(M + PW4 - 76, ay - 9), (M + PW4 - 60, ay), (M + PW4 - 76, ay + 9)], fill=(255, 255, 255, 255), width=3)
+shd = Image.new("RGBA", (W1, H1), (0, 0, 0, 0)); shd.paste((20, 12, 8, 200), (0, 3), fr.split()[3])
+v4.alpha_composite(shd.filter(ImageFilter.GaussianBlur(9))); v4.alpha_composite(fr)
+d = ImageDraw.Draw(v4)
+d.text((W1 - M, H1 - 22), "@thaisalmeidaabeauty", font=IN("SemiBold", 26), fill=CARAMELO, anchor="rs")
+v4.convert("RGB").save(D + "lash_lifting_v4_referencia.jpg", quality=95)
+print("v4 ok")
