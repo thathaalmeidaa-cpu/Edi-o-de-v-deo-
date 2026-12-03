@@ -268,3 +268,35 @@ def il_olho(p=1.0):
         d.rectangle((cx - 10 * s, cy - 55 * s, cx + 10 * s, cy + 55 * s), fill=BRANCO)
         d.rectangle((cx - 40 * s, cy - 25 * s, cx + 40 * s, cy - 8 * s), fill=BRANCO)
     return finish(im)
+
+def il_balanca(p=1.0, inclina=1.0):
+    """balança da justiça; inclina=1 desequilibrada, 0 equilibrada (com luz)"""
+    im, d = canvas(); s = S2; cx = 380 * s
+    q = ease(p / 0.8); ang = math.radians(16 * inclina * q)
+    if inclina < 0.5: rays(d, cx, 150 * s, 120 * s, 170 * s, 9, 20, 160, AZUL, 7 * s)
+    d.line((cx, 120 * s, cx, 480 * s), fill=PRETO, width=LW)                       # coluna
+    d.polygon([(cx - 110 * s, 500 * s), (cx + 110 * s, 500 * s), (cx + 60 * s, 470 * s), (cx - 60 * s, 470 * s)], fill=PRETO)
+    d.ellipse((cx - 16 * s, 104 * s, cx + 16 * s, 136 * s), fill=AZUL)
+    L = 250
+    bx = (cx - L * s * math.cos(ang), 150 * s + L * s * math.sin(ang)); ex = (cx + L * s * math.cos(ang), 150 * s - L * s * math.sin(ang))
+    d.line((bx, ex), fill=PRETO, width=LW)                                            # travessão
+    for k, (x, y) in enumerate((bx, ex)):
+        top = y; bot = y + 170 * s
+        d.line((x, top, x - 70 * s, bot), fill=PRETO, width=5 * s); d.line((x, top, x + 70 * s, bot), fill=PRETO, width=5 * s)
+        d.chord((x - 95 * s, bot - 40 * s, x + 95 * s, bot + 40 * s), 0, 180, fill=AZUL if k == 0 else BRANCO, outline=PRETO, width=LW)
+    return finish(im)
+
+def il_tribunal(p=1.0):
+    """tribunal celestial: prédio com colunas e luz acima"""
+    im, d = canvas(); s = S2; cx = 380 * s
+    q = ease(p / 0.7)
+    rays(d, cx, 170 * s, 150 * s + 25 * s * q, 200 * s + 35 * s * q, 11, 15, 165, AZUL, 7 * s)
+    d.polygon([(cx - 260 * s, 220 * s), (cx, 110 * s), (cx + 260 * s, 220 * s)], fill=BRANCO, outline=PRETO, width=LW)   # frontão
+    d.ellipse((cx - 24 * s, 150 * s, cx + 24 * s, 198 * s), fill=AZUL)
+    d.rectangle((cx - 250 * s, 220 * s, cx + 250 * s, 250 * s), fill=BRANCO, outline=PRETO, width=LW)
+    for k in range(5):                                                              # colunas
+        x = cx - 200 * s + k * 100 * s
+        d.rectangle((x - 22 * s, 262 * s, x + 22 * s, 440 * s), fill=BRANCO, outline=PRETO, width=7 * s)
+    d.rectangle((cx - 270 * s, 450 * s, cx + 270 * s, 480 * s), fill=BRANCO, outline=PRETO, width=LW)
+    d.rectangle((cx - 300 * s, 485 * s, cx + 300 * s, 512 * s), fill=BRANCO, outline=PRETO, width=LW)
+    return finish(im)
