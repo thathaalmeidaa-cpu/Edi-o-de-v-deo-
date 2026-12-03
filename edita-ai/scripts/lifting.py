@@ -155,7 +155,9 @@ for (im, nome, yy, lab) in ((B, "depois", y1, "DEPOIS"), (A, "antes", y2, "ANTES
     p2.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (M - 40, yy - 40)); p2.alpha_composite(ph_img, (M, yy))
     pl = pill(lab, MARROM if lab == "DEPOIS" else NUDE, NUDE if lab == "DEPOIS" else MARROM, 24); p2.alpha_composite(pl, (M + 24, yy + 22))
 d = ImageDraw.Draw(p2)
-d.text((M, H1 - 22), "Sem extensão. Só os seus cílios.", font=PFI(34), fill=MARROM, anchor="ls")
-d.text((W1 - M, H1 - 22), "@thaisalmeidaabeauty", font=IN("SemiBold", 26), fill=CARAMELO, anchor="rs")
+t1, t2 = "você pode se surpreender com o ", "resultado"
+f1, f2 = PFI(44), PFI(48); w = d.textlength(t1, font=f1) + d.textlength(t2, font=f2); x = (W1 - w) / 2
+d.text((x, 1304), t1, font=f1, fill=MARROM, anchor="ls"); d.text((x + d.textlength(t1, font=f1), 1304), t2, font=f2, fill=CARAMELO, anchor="ls")
+d.text((W1 / 2, 1336), "@thaisalmeidaabeauty", font=IN("SemiBold", 22), fill=CARAMELO, anchor="mm")
 p2.convert("RGB").save(D + "lash_lifting_post2_olhos.jpg", quality=95)
 print("post2 ok")

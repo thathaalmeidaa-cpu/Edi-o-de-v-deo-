@@ -99,3 +99,4 @@
 - Lash lifting V3 (escolhida): um painel só, DEPOIS em cima e ANTES embaixo fundidos com degradê suave (sem divisão), creme, título embaixo. PADRÃO antes/depois profissional.
 - Lash lifting V4 (estilo referência julianaladeira, post único): fundo creme, sem logo; 'LASH LIFTING' + 'Seus cílios naturais, curvados sem extensão'; close de um olho só: DEPOIS em cima, ANTES embaixo; 'e esse era o antes' + seta no canto inferior direito.
 - Lash lifting: post 1 = V4 sem 'e esse era o antes'. Post 2 (lash_lifting_post2_olhos.jpg) mesmo modelo com os DOIS olhos: 'Pra você que nunca fez Lash Lifting...' + rodapé 'Sem extensão. Só os seus cílios.'
+- Post 2 lifting: rodapé trocado por continuação 'você pode se surpreender com o resultado' (resultado em caramelo) + @ pequeno.
