@@ -101,3 +101,4 @@
 - Lash lifting: post 1 = V4 sem 'e esse era o antes'. Post 2 (lash_lifting_post2_olhos.jpg) mesmo modelo com os DOIS olhos: 'Pra você que nunca fez Lash Lifting...' + rodapé 'Sem extensão. Só os seus cílios.'
 - Post 2 lifting: rodapé trocado por continuação 'você pode se surpreender com o resultado' (resultado em caramelo) + @ pequeno.
 - Post 2 lifting rebalanceado: fotos 375 px de altura, frase de baixo no mesmo tamanho da de cima (2 linhas, alinhada à direita), @ espaçado embaixo.
+## Referência 'Vídeo modelo' (Drive, 29 s, perfil de outra lash): talking head 'Traduzindo materiais do mundo dos cílios'; ela aponta esq/dir/baixo e cards brancos com foto do material + rótulo aparecem onde aponta (3 por grupo); final: print do perfil + ícone do Instagram + 'segue o perfil'. Pedido à Thaís: vídeo dela apontando + fotos dos materiais + print do perfil; roteiro enviado.
