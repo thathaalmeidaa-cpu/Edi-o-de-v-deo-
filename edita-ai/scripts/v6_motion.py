@@ -8,6 +8,15 @@ sys.argv = _a
 import numpy as np
 V = "/home/user/Edi-o-de-v-deo-/edita-ai/v5/"; SRC = V + "brutos/IMG_0960.mov"
 CARAMELO, CREME2 = (168, 116, 63), (240, 230, 220)
+CLARO = os.environ.get("TEMA", "claro") == "claro"
+if CLARO:
+    BG_IN, BG_OUT = (248, 241, 233), (226, 208, 190)
+    C_LINE, C_PAD, C_PADL, C_GUIDE, C_LASH = (59, 36, 24), (253, 249, 245), (205, 180, 160), (150, 108, 76), (59, 36, 24)
+    C_TEXT, C_ACTIVE, C_PILL_BG, C_PILL_FG, C_PADTXT = (59, 36, 24), (168, 116, 63), (59, 36, 24), (230, 207, 191), (150, 108, 76)
+else:
+    BG_IN, BG_OUT = (70, 44, 30), (16, 10, 7)
+    C_LINE, C_PAD, C_PADL, C_GUIDE, C_LASH = (240, 230, 220), (230, 207, 191), (230, 207, 191), (230, 207, 191), (168, 116, 63)
+    C_TEXT, C_ACTIVE, C_PILL_BG, C_PILL_FG, C_PADTXT = (255, 255, 255), (230, 207, 191), (230, 207, 191), (59, 36, 24), (59, 36, 24)
 
 RANGES = [(6.00, 7.17), (8.17, 9.33), (9.67, 14.84), (15.67, 19.94), (21.56, 24.31), (33.45, 36.95), (41.75, 44.45), (45.78, 47.85),
           (54.12, 55.65), (59.42, 63.80), (65.30, 68.60), (69.70, 71.95), (72.08, 72.98), (74.88, 75.62), (77.36, 77.98), (79.32, 80.20), (81.82, 82.30)]
@@ -85,7 +94,7 @@ STEPS = [(T_PAD - 0.15, "PASSO 1", "Coloque o ", "pad"), (T_INI - 1.6, "PASSO 2"
 # ---------------- desenho ----------------
 BG = Image.new("RGBA", (W, H)); bd = ImageDraw.Draw(BG)
 for r in range(1400, 0, -10):
-    k = r / 1400; c = tuple(int(a * (1 - k) + b * k) for a, b in zip((70, 44, 30), (16, 10, 7))); bd.ellipse((W / 2 - r, 820 - r * 1.15, W / 2 + r, 820 + r * 1.15), fill=c + (255,))
+    k = r / 1400; c = tuple(int(a * (1 - k) + b * k) for a, b in zip(BG_IN, BG_OUT)); bd.ellipse((W / 2 - r, 820 - r * 1.15, W / 2 + r, 820 + r * 1.15), fill=c + (255,))
 CX, CY, EW = W / 2, 900, 820
 X0, X1 = CX - EW / 2, CX + EW / 2
 def upper(u): return (X0 + EW * u, CY - 170 * math.sin(math.pi * u) ** 0.85 - 40 * u ** 3)
@@ -111,9 +120,9 @@ def draw_eye(fr, t):
         idr.ellipse((ICX - 60, ICY - 70, ICX - 30, ICY - 40), fill=(255, 255, 255, int(a * 0.8)))
         m_ = EYE_MASK.copy(); ir.putalpha(ImageChops.multiply(ir.split()[3], m_)); fr.alpha_composite(ir)
     d = ImageDraw.Draw(fr)
-    d.line([upper(i / 80) for i in range(n + 1)], fill=CREME2, width=7, joint="curve")
-    d.line([lower(i / 80) for i in range(n + 1)], fill=CREME2 + (200,), width=4, joint="curve")
-    if p >= 1: d.line([upper(1), (upper(1)[0] + 70, upper(1)[1] - 46)], fill=CREME2, width=7)  # puxadinho gatinho
+    d.line([upper(i / 80) for i in range(n + 1)], fill=C_LINE, width=7, joint="curve")
+    d.line([lower(i / 80) for i in range(n + 1)], fill=C_LINE + (200,), width=4, joint="curve")
+    if p >= 1: d.line([upper(1), (upper(1)[0] + 70, upper(1)[1] - 46)], fill=C_LINE, width=7)  # puxadinho gatinho
 from PIL import ImageChops
 
 def draw_pad(fr, t):
@@ -122,25 +131,25 @@ def draw_pad(fr, t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     top = [(x, y + 24) for x, y in (lower(0.04 + 0.92 * i / 60) for i in range(61))]
     bot = [(x, y + 24 + 150 * math.sin(math.pi * (0.04 + 0.92 * (60 - i) / 60)) ** 0.9) for i, (x, y) in enumerate(lower(0.04 + 0.92 * (60 - i) / 60) for i in range(61))]
-    ld.polygon(top + bot, fill=NUDE + (int(225 * p),))
+    ld.polygon(top + bot, fill=C_PAD + (int(235 * p),), outline=C_PADL + (int(255 * p),), width=3)
     off = int(120 * (1 - p)); fr.alpha_composite(lay, (0, off))
     if t < T_INI - 1.0:
         a = min(1, (t - T_PAD) / 0.3, (T_INI - 1.0 - t) / 0.3)
-        if a > 0: ImageDraw.Draw(fr).text((CX, CY + 175 + off), "PAD", font=IN("ExtraBold", 40), fill=MARROM + (int(255 * a),), anchor="mm")
+        if a > 0: ImageDraw.Draw(fr).text((CX, CY + 175 + off), "PAD", font=IN("ExtraBold", 40), fill=C_PADTXT + (int(255 * a),), anchor="mm")
 
 def marker(d, u, label, p, up=150):
     x, y = upper(u); nx, ny = normal(u)
     d.ellipse((x - 14 * p, y - 14 * p, x + 14 * p, y + 14 * p), fill=CARAMELO)
     ex, ey = x + nx * up * p, y + ny * up * p
     d.line([(x, y), (ex, ey)], fill=CARAMELO, width=4)
-    if p > 0.5: d.text((ex, ey - 28), label, font=IN("Bold", 30), fill=BRANCO + (int(255 * (p - 0.5) * 2),), anchor="mm")
+    if p > 0.5: d.text((ex, ey - 28), label, font=IN("Bold", 30), fill=C_TEXT + (int(255 * (p - 0.5) * 2),), anchor="mm")
 
 def lashes(d, n, p):
     a, b = ZONES[n]; L = (46 + 20 * (n - 8)) * p; k = 4 if n != 12 else 6
     for j in range(k):
         u = a + (b - a) * (j + 0.5) / k; x, y = upper(u); nx, ny = normal(u)
         tilt = 0.25 + 0.5 * u; dx, dy = nx + tilt, ny - 0.1; ll = math.hypot(dx, dy); dx, dy = dx / ll, dy / ll
-        d.line([(x, y), (x + dx * L, y + dy * L)], fill=CARAMELO, width=5)
+        d.line([(x, y), (x + dx * L, y + dy * L)], fill=C_LASH, width=5)
 
 def draw_map(fr, t):
     d = ImageDraw.Draw(fr)
@@ -151,20 +160,20 @@ def draw_map(fr, t):
     # fim da íris (linha tracejada)
     if t >= T_IRIS - 0.1:
         p = ease((t - T_IRIS + 0.1) / 0.35); x = ICX + IR
-        for y in range(int(CY - 300), int(CY + 120), 22): d.line([(x, y), (x, min(y + 12, CY + 120))], fill=NUDE + (int(200 * p),), width=3)
-        if t < T_DIV1: d.text((x, CY - 320), "FIM DA ÍRIS", font=IN("Bold", 26), fill=NUDE + (int(255 * p),), anchor="mm")
+        for y in range(int(CY - 300), int(CY + 120), 22): d.line([(x, y), (x, min(y + 12, CY + 120))], fill=C_GUIDE + (int(200 * p),), width=3)
+        if t < T_DIV1: d.text((x, CY - 320), "FIM DA ÍRIS", font=IN("Bold", 26), fill=C_GUIDE + (int(255 * p),), anchor="mm")
     # destaque da zona do maior tamanho
     if t >= T_MAIOR - 0.1:
         p = ease((t - T_MAIOR + 0.1) / 0.4); a, b = ZONES[12]
         pts = [upper(a + (b - a) * i / 20) for i in range(21)]
-        d.line([(x + normal(a + (b - a) * i / 20)[0] * 26, y + normal(a + (b - a) * i / 20)[1] * 26) for i, (x, y) in enumerate(pts)][: max(2, int(21 * p))], fill=NUDE, width=6, joint="curve")
+        d.line([(x + normal(a + (b - a) * i / 20)[0] * 26, y + normal(a + (b - a) * i / 20)[1] * 26) for i, (x, y) in enumerate(pts)][: max(2, int(21 * p))], fill=C_GUIDE, width=6, joint="curve")
     # divisões
     for tt, us in ((T_DIV1, [0.35]), (T_DIV2, [0.205, 0.5])):
         if t >= tt - 0.05:
             p = ease((t - tt + 0.05) / 0.3)
             for u in us:
                 x, y = upper(u); nx, ny = normal(u)
-                d.line([(x - nx * 10, y - ny * 10), (x + nx * 90 * p, y + ny * 90 * p)], fill=NUDE, width=4)
+                d.line([(x - nx * 10, y - ny * 10), (x + nx * 90 * p, y + ny * 90 * p)], fill=C_GUIDE, width=4)
     # números + fios
     first12 = T_12A
     for n in (12, 11, 10, 9, 8):
@@ -175,7 +184,7 @@ def draw_map(fr, t):
             L = 46 + 20 * (n - 8) + 50
             pop = 1 + 0.25 * math.sin(math.pi * min(1, (t - (NUMS[n] if n != 12 or t > NUMS[12] else tn)) / 0.3)) if t < (NUMS[n] + 0.3) else 1
             f = PF(int((64 if n == 12 else 54) * max(1, pop)))
-            d.text((x + nx * L + 14, y + ny * L - 6), str(n), font=f, fill=(CARAMELO if n == 12 else BRANCO) + (int(255 * p),), anchor="mm")
+            d.text((x + nx * L + 14, y + ny * L - 6), str(n), font=f, fill=(CARAMELO if n == 12 else C_TEXT) + (int(255 * p),), anchor="mm")
 
 def spaced(d, cx, y, txt, font, fill, track=6):
     w = sum(d.textlength(c, font=font) for c in txt) + track * (len(txt) - 1); x = cx - w / 2
@@ -183,12 +192,12 @@ def spaced(d, cx, y, txt, font, fill, track=6):
 def pill_img(txt, size=30):
     f = IN("Bold", size); tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1))); w = sum(tmp.textlength(c, font=f) for c in txt) + 5 * (len(txt) - 1)
     im = Image.new("RGBA", (int(w) + 72, size + 34), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=im.height // 2, fill=NUDE); spaced(d, im.width / 2, 15, txt, f, MARROM, 5); return im
+    d.rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=im.height // 2, fill=C_PILL_BG); spaced(d, im.width / 2, 15, txt, f, C_PILL_FG, 5); return im
 def titulo(parts, size):
     f, fi = PF(size), PFI(int(size * 1.06)); tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     w = sum(tmp.textlength(t, font=fi if a else f) for t, a in parts); asc, desc = f.getmetrics()
     im = Image.new("RGBA", (int(w) + 60, asc + desc + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 30
-    for t, a in parts: d.text((x, 25 + asc), t, font=fi if a else f, fill=(CARAMELO if a else BRANCO) + (255,), anchor="ls"); x += d.textlength(t, font=fi if a else f)
+    for t, a in parts: d.text((x, 25 + asc), t, font=fi if a else f, fill=(CARAMELO if a else C_TEXT) + (255,), anchor="ls"); x += d.textlength(t, font=fi if a else f)
     return im
 HOOK = [pill_img("MAPEAMENTO GATINHO"), titulo([("Passo a ", 0), ("passo", 1)], 100)]
 STEP_IMG = [(a, (pill_img(k, 28), titulo([(t1, 0), (t2, 1)], 66)) if k else None) for a, k, t1, t2 in STEPS]
@@ -206,8 +215,8 @@ def caption(gi, wi):
     sp = tmp.textlength(" ", font=fI); ws = [tmp.textlength(t, font=fK if iskey(t) else fI) for t in toks]
     im = Image.new("RGBA", (int(sum(ws) + sp * (len(toks) - 1)) + 60, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 30
     for i, t in enumerate(toks):
-        k = iskey(t); col = CARAMELO if k else (NUDE if i == wi else BRANCO)
-        if k and i == wi: col = (196, 140, 80)
+        k = iskey(t); col = CARAMELO if k else (C_ACTIVE if i == wi else C_TEXT)
+        if k and i == wi: col = (196, 140, 80) if not CLARO else (130, 84, 42)
         d.text((x, 92), t, font=fK if k else fI, fill=col + (255,), anchor="ls"); x += ws[i] + sp
     cap_cache[(gi, wi)] = im; return im
 def cur_caption(t):
@@ -219,6 +228,7 @@ def cur_caption(t):
 
 def cta():
     w, h = 860, 330; c = card(w, h, 244); d = ImageDraw.Draw(c)
+    if CLARO: d.rounded_rectangle((0, 0, w - 1, h - 1), radius=28, fill=(59, 36, 24, 250))
     d.text((w / 2, 74), "Quer aprender comigo?", font=PF(58), fill=BRANCO, anchor="mm")
     d.text((w / 2, 150), "Me chame no Direct", font=PFI(66), fill=CARAMELO, anchor="mm")
     d.line([(220, 205), (w - 220, 205)], fill=NUDE + (110,), width=2)
