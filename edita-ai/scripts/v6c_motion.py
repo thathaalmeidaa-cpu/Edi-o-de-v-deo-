@@ -167,12 +167,6 @@ def draw_map(fr, t):
     if t >= T_IRIS - 0.1:
         p = ease((t - T_IRIS + 0.1) / 0.4); vline(d, U_IRIS, p, C_GUIDE, 4)
         if t < T_12A: d.text((upper(U_IRIS)[0], Y_TOP - 30), "FIM DA ÍRIS", font=IN("Bold", 26), fill=C_GUIDE + (int(255 * p),), anchor="mm")
-    # zona do maior tamanho
-    if t >= T_MAIOR - 0.1:
-        p = ease((t - T_MAIOR + 0.1) / 0.4); a_, b_ = ZONES[12]
-        x0_, x1_ = upper(a_)[0], upper(b_)[0]
-        ov = Image.new("RGBA", fr.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).rectangle((x0_, Y_TOP, x0_ + (x1_ - x0_) * p, CY - 40), fill=CARAMELO + (40,))
-        fr.alpha_composite(ov); d = ImageDraw.Draw(fr)
     # divisões: linhas retas
     for tt, us in ((T_DIV1, [U_INI + 2 * _H]), (T_DIV2, [U_INI + _H, U_INI + 3 * _H])):
         if t >= tt - 0.05:
