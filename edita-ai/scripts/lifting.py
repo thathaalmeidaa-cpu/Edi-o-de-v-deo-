@@ -57,13 +57,8 @@ d.text((W1 / 2, 1292), "@thaisalmeidaabeauty", font=IN("SemiBold", 30), fill=MAR
 v1.convert("RGB").save(D + "lash_lifting_v1_lado_a_lado.jpg", quality=95)
 
 # ---------- Versão 2: close nos olhos, antes em cima / depois embaixo, fundo marrom ----------
-v2 = Image.new("RGBA", (W1, H1), (40, 26, 18, 255)); d = ImageDraw.Draw(v2)
-for r in range(900, 0, -10):
-    k = r / 900; c = tuple(int(a * (1 - k) + b * k) for a, b in zip((72, 47, 32), (30, 19, 13))); d.ellipse((W1 / 2 - r, H1 / 2 - r, W1 / 2 + r, H1 / 2 + r), fill=c + (255,))
-p = pill("ANTES E DEPOIS", NUDE, MARROM, 28); v2.alpha_composite(p, ((W1 - p.width) // 2, 48))
-t1, t2 = "Lash ", "lifting"
-w = d.textlength(t1, font=PF(92)) + d.textlength(t2, font=PFI(100)); x = (W1 - w) / 2
-d.text((x, 205), t1, font=PF(92), fill=BRANCO, anchor="ls"); d.text((x + d.textlength(t1, font=PF(92)), 205), t2, font=PFI(100), fill=CARAMELO, anchor="ls")
+v2 = Image.new("RGBA", (W1, H1), CREME + (255,)); d = ImageDraw.Draw(v2)
+v2.paste(logo, ((W1 - logo.width) // 2, 22))
 pw, ph = 960, 500
 def close(im, nome):
     (x1, y1), (x2, y2) = [(x * S, y * S) for x, y in EYES[nome]]
@@ -71,9 +66,16 @@ def close(im, nome):
     rot = im.rotate(ang, resample=Image.BICUBIC, center=(cx, cy))
     dist = np.hypot(x2 - x1, y2 - y1); hw = dist * 0.95; hh = hw * ph / pw
     return rot.crop((int(cx - hw), int(cy - hh), int(cx + hw), int(cy + hh))).resize((pw, ph), Image.LANCZOS)
-for k, (im, nome, lab) in enumerate(((A, "antes", "ANTES"), (B, "depois", "DEPOIS"))):
-    y0 = 250 + k * (ph + 30)
-    c = rounded(close(im, nome), 28); v2.alpha_composite(c, ((W1 - pw) // 2, y0))
-    p = pill(lab, NUDE if k == 0 else CARAMELO, MARROM if k == 0 else BRANCO, 26); v2.alpha_composite(p, ((W1 - pw) // 2 + 24, y0 + 22))
+for k, (im, nome, lab) in enumerate(((B, "depois", "DEPOIS"), (A, "antes", "ANTES"))):
+    y0 = 140 + k * (ph + 26)
+    c = rounded(close(im, nome), 28)
+    sh = Image.new("RGBA", (pw + 80, ph + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 48, 40 + pw, 48 + ph), radius=28, fill=(80, 50, 30, 55))
+    v2.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), ((W1 - pw) // 2 - 40, y0 - 40)); v2.alpha_composite(c, ((W1 - pw) // 2, y0))
+    p = pill(lab, MARROM if k == 0 else NUDE, NUDE if k == 0 else MARROM, 26); v2.alpha_composite(p, ((W1 - pw) // 2 + 24, y0 + 22))
+d = ImageDraw.Draw(v2)
+t1, t2 = "Lash ", "lifting"
+w = d.textlength(t1, font=PF(92)) + d.textlength(t2, font=PFI(100)); x = (W1 - w) / 2
+d.text((x, 1272), t1, font=PF(92), fill=MARROM, anchor="ls"); d.text((x + d.textlength(t1, font=PF(92)), 1272), t2, font=PFI(100), fill=CARAMELO, anchor="ls")
+d.text((W1 / 2, 1318), "@thaisalmeidaabeauty", font=IN("SemiBold", 28), fill=CARAMELO, anchor="mm")
 v2.convert("RGB").save(D + "lash_lifting_v2_close_olhos.jpg", quality=95)
 print("ok")
