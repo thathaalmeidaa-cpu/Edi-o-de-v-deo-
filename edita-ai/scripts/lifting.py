@@ -149,15 +149,16 @@ x = M + 6
 for ch in "LASH LIFTING": d.text((x, 62), ch, font=f_lab, fill=CARAMELO); x += d.textlength(ch, font=f_lab) + 6
 d.text((M, 150), "Pra você que nunca fez", font=PF(68), fill=MARROM, anchor="ls")
 d.text((M, 232), "Lash Lifting...", font=PFI(80), fill=CARAMELO, anchor="ls")
-for (im, nome, yy, lab) in ((B, "depois", y1, "DEPOIS"), (A, "antes", y2, "ANTES")):
-    ph_img = rounded(ambos(im, nome, PW4, PH4), 30)
-    sh = Image.new("RGBA", (PW4 + 80, PH4 + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + PW4, 50 + PH4), radius=30, fill=(80, 50, 30, 55))
+PH5, Y1, GAP5 = 375, 280, 20
+for (im, nome, yy, lab) in ((B, "depois", Y1, "DEPOIS"), (A, "antes", Y1 + PH5 + GAP5, "ANTES")):
+    ph_img = rounded(ambos(im, nome, PW4, PH5), 30)
+    sh = Image.new("RGBA", (PW4 + 80, PH5 + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + PW4, 50 + PH5), radius=30, fill=(80, 50, 30, 55))
     p2.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16)), (M - 40, yy - 40)); p2.alpha_composite(ph_img, (M, yy))
     pl = pill(lab, MARROM if lab == "DEPOIS" else NUDE, NUDE if lab == "DEPOIS" else MARROM, 24); p2.alpha_composite(pl, (M + 24, yy + 22))
 d = ImageDraw.Draw(p2)
-t1, t2 = "você pode se surpreender com o ", "resultado"
-f1, f2 = PFI(44), PFI(48); w = d.textlength(t1, font=f1) + d.textlength(t2, font=f2); x = (W1 - w) / 2
-d.text((x, 1304), t1, font=f1, fill=MARROM, anchor="ls"); d.text((x + d.textlength(t1, font=f1), 1304), t2, font=f2, fill=CARAMELO, anchor="ls")
-d.text((W1 / 2, 1336), "@thaisalmeidaabeauty", font=IN("SemiBold", 22), fill=CARAMELO, anchor="mm")
+d.text((W1 - M, 1150), "você pode se surpreender", font=PF(68), fill=MARROM, anchor="rs")
+d.text((W1 - M, 1232), "com o resultado", font=PFI(80), fill=CARAMELO, anchor="rs")
+x = W1 - M - 6
+for ch in reversed("@THAISALMEIDAABEAUTY"): x -= d.textlength(ch, font=f_lab); d.text((x, 1290), ch, font=f_lab, fill=CARAMELO); x -= 6
 p2.convert("RGB").save(D + "lash_lifting_post2_olhos.jpg", quality=95)
 print("post2 ok")
