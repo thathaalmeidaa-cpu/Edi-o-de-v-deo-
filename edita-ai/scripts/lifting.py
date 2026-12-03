@@ -79,3 +79,34 @@ d.text((x, 1272), t1, font=PF(92), fill=MARROM, anchor="ls"); d.text((x + d.text
 d.text((W1 / 2, 1318), "@thaisalmeidaabeauty", font=IN("SemiBold", 28), fill=CARAMELO, anchor="mm")
 v2.convert("RGB").save(D + "lash_lifting_v2_close_olhos.jpg", quality=95)
 print("ok")
+
+# ---------- Versão 3: depois em cima / antes embaixo, fundidos com degradê ----------
+PW3, CH, OV = 980, 560, 150
+PH3 = 2 * CH - OV
+def close3(im, nome):
+    (x1, y1), (x2, y2) = [(x * S, y * S) for x, y in EYES[nome]]
+    ang = np.degrees(np.arctan2(y2 - y1, x2 - x1)); cx, cy = (x1 + x2) / 2, (y1 + y2) / 2 - 15 * S
+    rot = im.rotate(ang, resample=Image.BICUBIC, center=(cx, cy))
+    dist = np.hypot(x2 - x1, y2 - y1); hw = dist * 0.92; hh = hw * CH / PW3
+    return rot.crop((int(cx - hw), int(cy - hh), int(cx + hw), int(cy + hh))).resize((PW3, CH), Image.LANCZOS)
+dep, ant = close3(B, "depois"), close3(A, "antes")
+mix = Image.new("RGB", (PW3, PH3)); mix.paste(dep, (0, 0))
+g = Image.new("L", (PW3, CH), 255); gd = ImageDraw.Draw(g)
+for y in range(OV): t = y / OV; gd.line([(0, y), (PW3, y)], fill=int(255 * (t * t * (3 - 2 * t))))
+mix.paste(ant, (0, CH - OV), g)
+v3 = Image.new("RGBA", (W1, H1), CREME + (255,)); d = ImageDraw.Draw(v3)
+v3.paste(logo, ((W1 - logo.width) // 2, 22))
+x0, y0 = (W1 - PW3) // 2, 130
+sh = Image.new("RGBA", (PW3 + 80, PH3 + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 50, 40 + PW3, 50 + PH3), radius=32, fill=(80, 50, 30, 60))
+v3.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)), (x0 - 40, y0 - 40)); v3.alpha_composite(rounded(mix, 32), (x0, y0))
+# véu escuro suave no rodapé da foto para as etiquetas
+p1, p2 = pill("DEPOIS", MARROM, NUDE, 28), pill("ANTES", NUDE, MARROM, 28)
+v3.alpha_composite(p1, (x0 + 30, y0 + 28)); v3.alpha_composite(p2, (x0 + 30, y0 + PH3 - p2.height - 28))
+d = ImageDraw.Draw(v3)
+t1, t2 = "Lash ", "lifting"
+w = d.textlength(t1, font=PF(100)) + d.textlength(t2, font=PFI(108)); x = (W1 - w) / 2
+d.text((x, 1215), t1, font=PF(100), fill=MARROM, anchor="ls"); d.text((x + d.textlength(t1, font=PF(100)), 1215), t2, font=PFI(108), fill=CARAMELO, anchor="ls")
+d.line([(380, 1250), (W1 - 380, 1250)], fill=NUDE, width=3)
+d.text((W1 / 2, 1295), "@thaisalmeidaabeauty", font=IN("SemiBold", 30), fill=CARAMELO, anchor="mm")
+v3.convert("RGB").save(D + "lash_lifting_v3_degrade.jpg", quality=95)
+print("v3 ok")

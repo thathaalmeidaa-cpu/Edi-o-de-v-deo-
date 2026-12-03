@@ -96,3 +96,4 @@
 - LIMPEZA (03/12): apagados os vídeos brutos baixados do Drive e arquivos intermediários (4,1 GB → 0,47 GB). Ficaram só os vídeos finais, capas, scripts e transcrições. Para reeditar algum vídeo, baixar de novo do Drive.
 ## Lash lifting antes/depois: 2 layouts (lado a lado creme / close olhos marrom), retoque leve com olhos protegidos. Pasta lifting/ fora do git (fotos de cliente). Script scripts/lifting.py.
 - Lash lifting final: V2 em CREME, DEPOIS em cima (1º lugar), ANTES embaixo, título 'Lash lifting' EMBAIXO + @; logo no topo. PADRÃO p/ antes e depois: depois sempre primeiro, nome do procedimento embaixo.
+- Lash lifting V3 (escolhida): um painel só, DEPOIS em cima e ANTES embaixo fundidos com degradê suave (sem divisão), creme, título embaixo. PADRÃO antes/depois profissional.
