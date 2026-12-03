@@ -92,3 +92,4 @@
 ## v7 Stories rotina (pasta Drive 'Vídeo simples stories', 11 clipes): v7/rotina_com_texto.mp4 e rotina_sem_texto.mp4 (14,2 s, sem som): treino (3 cortes) → cozinha (3) → carro → café → sala. Texto: 'Antes de atender...' + pílulas Treino / Comida de verdade / A caminho / Organizando o espaço / Pronta pra atender. Script scripts/v7_stories.py. Pasta está aberta por link — avisar.
 - v7: ela escolheu SEM TEXTO; treino aumentado (3×2,4 s) → 16,9 s.
 - v7: + 4º corte de treino (6573 44,0-46,6) → 19,5 s, treino ≈ 9,8 s.
+- v7: luta com 8 cortes acelerados 1,5x (≈10,6 s) + rotina → 20,4 s, sem texto.

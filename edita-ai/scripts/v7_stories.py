@@ -7,19 +7,22 @@ sys.argv = _a
 V = "/home/user/Edi-o-de-v-deo-/edita-ai/v7/"
 CARAMELO = (168, 116, 63)
 # (arquivo, início, duração, zoom, centro_x, centro_y, texto)
-CL = [("6570", 22.8, 2.4, 1.15, 0.80, 0.55, "Treino"), ("6572", 15.6, 2.4, 1.25, 0.60, 0.55, None), ("6573", 44.0, 2.6, 1.30, 0.55, 0.55, None), ("6574", 12.6, 2.4, 1.35, 0.48, 0.55, None),
-      ("6578", 1.2, 1.5, 1.0, 0.5, 0.5, "Comida de verdade"), ("6576", 2.6, 1.3, 1.0, 0.5, 0.5, None), ("6579", 1.0, 1.2, 1.0, 0.5, 0.5, None),
-      ("6582", 2.0, 1.6, 1.0, 0.5, 0.5, "A caminho"), ("6584", 3.2, 1.7, 1.0, 0.5, 0.5, "Organizando o espaço"), ("6586", 0.1, 2.4, 1.0, 0.5, 0.5, "Pronta pra atender")]
+SP = 1.5  # luta acelerada
+LUTA = [("6570", 22.9), ("6572", 15.7), ("6570", 24.9), ("6573", 44.6), ("6574", 12.6), ("6570", 26.4), ("6572", 17.4), ("6574", 16.3)]
+POS = {"6570": (1.15, 0.80), "6572": (1.25, 0.60), "6573": (1.30, 0.55), "6574": (1.35, 0.48)}
+CL = [(f, a, round(2.0 / SP, 3), POS[f][0], POS[f][1], 0.55, "Treino" if i == 0 else None, SP) for i, (f, a) in enumerate(LUTA)] + [
+      ("6578", 1.2, 1.5, 1.0, 0.5, 0.5, "Comida de verdade", 1), ("6576", 2.6, 1.3, 1.0, 0.5, 0.5, None, 1), ("6579", 1.0, 1.2, 1.0, 0.5, 0.5, None, 1),
+      ("6582", 2.0, 1.6, 1.0, 0.5, 0.5, "A caminho", 1), ("6584", 3.2, 1.7, 1.0, 0.5, 0.5, "Organizando o espaço", 1), ("6586", 0.1, 2.4, 1.0, 0.5, 0.5, "Pronta pra atender", 1)]
 T0 = []; acc = 0
 for c in CL: T0.append(acc); acc += c[2]
 DUR = round(acc, 2)
 
 def base():
     ins, fc, lab = [], [], []
-    for i, (f, a, d, z, cx, cy, _) in enumerate(CL):
-        ins += ["-ss", str(a), "-t", f"{d:.3f}", "-i", V + f"brutos/{f}.mov"]
+    for i, (f, a, d, z, cx, cy, _, sp) in enumerate(CL):
+        ins += ["-ss", str(a), "-t", f"{d * sp:.3f}", "-i", V + f"brutos/{f}.mov"]
         W2, H2 = int(1080 * z), int(1920 * z)
-        fc.append(f"[{i}:v]scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:'(iw-1080)*{cx}':'(ih-1920)*{cy}',fps=30,setsar=1,trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]")
+        fc.append(f"[{i}:v]scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:'(iw-1080)*{cx}':'(ih-1920)*{cy}',setpts=(PTS-STARTPTS)/{sp},fps=30,setsar=1,trim=duration={d:.3f},setpts=PTS-STARTPTS[v{i}]")
         lab.append(f"[v{i}]")
     fc.append("".join(lab) + f"concat=n={len(CL)}:v=1:a=0,eq=contrast=1.04:saturation=0.97:gamma=1.02,colorbalance=rs=0.015:bs=-0.015,fade=t=out:st={DUR - 0.35}:d=0.35,format=yuv420p[v]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", "4", *ins, "-f", "lavfi", "-t", str(DUR), "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", ";".join(fc),
