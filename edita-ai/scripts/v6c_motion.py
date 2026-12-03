@@ -85,7 +85,7 @@ def build_audio():
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[a]", "-ar", "48000", V + "voz_motion3.wav"], check=True)
 
 # ---------------- tempos-chave ----------------
-T_PAD = 9999; T_INI = at("primeiro"); T_FIN = at("último"); T_GAT = at("gatinho", 1); T_IRIS = at("íris"); T_MAIOR = at("até")
+T_PAD = 9999; T_INI = at("marca"); T_FIN = at("último"); T_GAT = at("gatinho", 1); T_IRIS = at("íris"); T_MAIOR = at("até")
 T_12A = at("12"); T_DIV1 = at("meio", 0); T_DIV2 = at("meio", 1); T_QUAD = T_DIV1; T_DESC = at("descendo"); T_FIM = at("Pronto"); T_SALVA = at("salva")
 NUMS = {12: at("12", 1), 11: at("11"), 10: at("10"), 9: at("9"), 8: at("8")}
 STEPS = [(at("Primeira") - 0.1, "PASSO 1", "Marque o ", "início e o final"), (at("No") - 0.1, "PASSO 2", "Defina o ", "maior tamanho"),
@@ -139,54 +139,55 @@ def draw_pad(fr, t):
         a = min(1, (t - T_PAD) / 0.3, (T_INI - 1.0 - t) / 0.3)
         if a > 0: ImageDraw.Draw(fr).text((CX, CY + 175 + off), "PAD", font=IN("ExtraBold", 40), fill=C_PADTXT + (int(255 * a),), anchor="mm")
 
-def marker(d, u, label, p, up=150):
-    x, y = upper(u); nx, ny = normal(u)
-    d.ellipse((x - 14 * p, y - 14 * p, x + 14 * p, y + 14 * p), fill=CARAMELO)
-    ex, ey = x + nx * up * p, y + ny * up * p
-    d.line([(x, y), (ex, ey)], fill=CARAMELO, width=4)
-    if p > 0.5: d.text((ex, ey - 28), label, font=IN("Bold", 30), fill=C_TEXT + (int(255 * (p - 0.5) * 2),), anchor="mm")
+Y_TOP, Y_NUM = CY - 300, CY - 345
+def vline(d, u, p, col, w=4):
+    """linha de marcação reta (vertical) da pálpebra até o topo da guia"""
+    x, y = upper(u); y2 = y + (Y_TOP - y) * p
+    d.line([(x, y), (x, y2)], fill=col, width=w)
+def marker(d, u, label, p, lab_a=1.0):
+    x, y = upper(u)
+    vline(d, u, p, CARAMELO, 5)
+    d.ellipse((x - 12 * p, y - 12 * p, x + 12 * p, y + 12 * p), fill=CARAMELO)
+    if p > 0.5 and lab_a > 0: d.text((x, Y_TOP - 30), label, font=IN("Bold", 30), fill=C_TEXT + (int(255 * (p - 0.5) * 2 * lab_a),), anchor="mm")
 
 def lashes(d, n, p):
-    a, b = ZONES[n]; L = (46 + 20 * (n - 8)) * p; k = 4 if n != 12 else 6
+    """fios a 90 graus (retos, verticais), comprimento proporcional ao número"""
+    a, b = ZONES[n]; L = (34 + 26 * (n - 8)) * p; k = 4 if n != 12 else 6
     for j in range(k):
-        u = a + (b - a) * (j + 0.5) / k; x, y = upper(u); nx, ny = normal(u)
-        tilt = 0.25 + 0.5 * u; dx, dy = nx + tilt, ny - 0.1; ll = math.hypot(dx, dy); dx, dy = dx / ll, dy / ll
-        d.line([(x, y), (x + dx * L, y + dy * L)], fill=C_LASH, width=5)
+        u = a + (b - a) * (j + 0.5) / k; x, y = upper(u)
+        d.line([(x, y), (x, y - L)], fill=C_LASH, width=5)
 
 def draw_map(fr, t):
     d = ImageDraw.Draw(fr)
     # início / final (somem quando começa a numeração)
-    fade = 1 - max(0, min(1, (t - T_QUAD + 0.3) / 0.4))
-    if t >= T_INI and fade > 0: marker(d, U_INI, "INÍCIO", ease((t - T_INI) / 0.35) * fade)
-    if t >= T_FIN and fade > 0: marker(d, U_FIN, "FINAL", ease((t - T_FIN) / 0.35) * fade)
-    # fim da íris (linha tracejada)
+    lab_a = 1 - max(0, min(1, (t - NUMS[12] + 0.3) / 0.3))
+    if t >= T_INI: marker(d, U_INI, "INÍCIO", ease((t - T_INI) / 0.4), lab_a)
+    if t >= T_FIN: marker(d, U_FIN, "FINAL", ease((t - T_FIN) / 0.4), lab_a)
+    # fim da íris: marcação reta
     if t >= T_IRIS - 0.1:
-        p = ease((t - T_IRIS + 0.1) / 0.35); x = ICX + IR
-        for y in range(int(CY - 300), int(CY + 120), 22): d.line([(x, y), (x, min(y + 12, CY + 120))], fill=C_GUIDE + (int(200 * p),), width=3)
-        if t < T_QUAD: d.text((x, CY - 320), "FIM DA ÍRIS", font=IN("Bold", 26), fill=C_GUIDE + (int(255 * p),), anchor="mm")
-    # destaque da zona do maior tamanho
+        p = ease((t - T_IRIS + 0.1) / 0.4); vline(d, U_IRIS, p, C_GUIDE, 4)
+        if t < T_12A: d.text((upper(U_IRIS)[0], Y_TOP - 30), "FIM DA ÍRIS", font=IN("Bold", 26), fill=C_GUIDE + (int(255 * p),), anchor="mm")
+    # zona do maior tamanho
     if t >= T_MAIOR - 0.1:
-        p = ease((t - T_MAIOR + 0.1) / 0.4); a, b = ZONES[12]
-        pts = [upper(a + (b - a) * i / 20) for i in range(21)]
-        d.line([(x + normal(a + (b - a) * i / 20)[0] * 26, y + normal(a + (b - a) * i / 20)[1] * 26) for i, (x, y) in enumerate(pts)][: max(2, int(21 * p))], fill=C_GUIDE, width=6, joint="curve")
-    # divisões
+        p = ease((t - T_MAIOR + 0.1) / 0.4); a_, b_ = ZONES[12]
+        x0_, x1_ = upper(a_)[0], upper(b_)[0]
+        ov = Image.new("RGBA", fr.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).rectangle((x0_, Y_TOP, x0_ + (x1_ - x0_) * p, CY - 40), fill=CARAMELO + (40,))
+        fr.alpha_composite(ov); d = ImageDraw.Draw(fr)
+    # divisões: linhas retas
     for tt, us in ((T_DIV1, [U_INI + 2 * _H]), (T_DIV2, [U_INI + _H, U_INI + 3 * _H])):
         if t >= tt - 0.05:
-            p = ease((t - tt + 0.05) / 0.3)
-            for u in us:
-                x, y = upper(u); nx, ny = normal(u)
-                d.line([(x - nx * 10, y - ny * 10), (x + nx * 90 * p, y + ny * 90 * p)], fill=C_GUIDE, width=4)
+            p = ease((t - tt + 0.05) / 0.35)
+            for u in us: vline(d, u, p, C_GUIDE, 4)
     # números + fios
     first12 = T_12A
     for n in (12, 11, 10, 9, 8):
         tn = first12 if n == 12 else NUMS[n]
         if t >= tn - 0.05:
             p = ease((t - tn + 0.05) / 0.3); lashes(d, n, p)
-            a, b = ZONES[n]; u = (a + b) / 2; x, y = upper(u); nx, ny = normal(u)
-            L = 46 + 20 * (n - 8) + 50
-            pop = 1 + 0.25 * math.sin(math.pi * min(1, (t - (NUMS[n] if n != 12 or t > NUMS[12] else tn)) / 0.3)) if t < (NUMS[n] + 0.3) else 1
-            f = PF(int((64 if n == 12 else 54) * max(1, pop)))
-            d.text((x + nx * L + 14, y + ny * L - 6), str(n), font=f, fill=(CARAMELO if n == 12 else C_TEXT) + (int(255 * p),), anchor="mm")
+            a, b = ZONES[n]; x = (upper(a)[0] + upper(b)[0]) / 2
+            pop = 1 + 0.25 * math.sin(math.pi * min(1, (t - NUMS[n]) / 0.3)) if NUMS[n] <= t < NUMS[n] + 0.3 else 1
+            f = PF(int((60 if n == 12 else 52) * pop))
+            d.text((x, Y_NUM), str(n), font=f, fill=(CARAMELO if n == 12 else C_TEXT) + (int(255 * p),), anchor="mm")
 
 def spaced(d, cx, y, txt, font, fill, track=6):
     w = sum(d.textlength(c, font=font) for c in txt) + track * (len(txt) - 1); x = cx - w / 2
