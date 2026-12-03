@@ -22,6 +22,8 @@ SERIF_I = lambda s: ImageFont.truetype(PF, s)
 BRANCO = (255, 255, 255); AZUL_LUZ = (120, 165, 255)
 LOGO = os.path.join(os.path.dirname(__file__), "..", "marca", "logo_preta.png")
 
+# FORMATO=45 no ambiente: título mais alto, para caber no recorte 4:5 (carrossel: y 285-1635)
+TIT_Y = 1330 if os.environ.get("FORMATO") == "45" else 1560
 TIT_B = 3.0                      # o título antigo some em ~2,9 s
 VELHO = (0, 1400, 1080, 1860)   # área do título antigo (x0, y0, x1, y1)
 FIM_A = DUR_SRC - 0.9
@@ -88,7 +90,7 @@ def compor(t, src):
         fr = fr.convert("RGBA")
         g = GRAD.copy(); g.putalpha(g.split()[3].point(lambda v: int(v * al))); fr.alpha_composite(g)
         tt = TIT.copy(); tt.putalpha(tt.split()[3].point(lambda v: int(v * al)))
-        fr.alpha_composite(tt, ((W - tt.width) // 2, 1560 - tt.height // 2))
+        fr.alpha_composite(tt, ((W - tt.width) // 2, TIT_Y - tt.height // 2))
     fr = fr.convert("RGBA")
     if t >= FIM_A:
         p = t - FIM_A
