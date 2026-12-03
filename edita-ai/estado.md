@@ -89,3 +89,4 @@
 - Capa do motion refeita no estilo 'Feedback em vídeo' (creme, logo, pílula PASSO A PASSO, 'Mapeamento' marrom + 'gatinho' caramelo, mini olho com fios retos). scripts/capa_motion_creme.py.
 - Motion v2: legenda com quebra automática (máx 920 px; 'mapeamento gatinho sem complicação' estava cortada). Olho descido (CY 1000), fios bem maiores (95+40·(n-8)) chegando perto dos números.
 - Capa motion: olho igual ao do vídeo (fios grandes 8→12, marcações retas) em escala 0,62.
+## v7 Stories rotina (pasta Drive 'Vídeo simples stories', 11 clipes): v7/rotina_com_texto.mp4 e rotina_sem_texto.mp4 (14,2 s, sem som): treino (3 cortes) → cozinha (3) → carro → café → sala. Texto: 'Antes de atender...' + pílulas Treino / Comida de verdade / A caminho / Organizando o espaço / Pronta pra atender. Script scripts/v7_stories.py. Pasta está aberta por link — avisar.
