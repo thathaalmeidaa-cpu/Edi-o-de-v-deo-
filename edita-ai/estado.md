@@ -93,3 +93,4 @@
 - v7: ela escolheu SEM TEXTO; treino aumentado (3×2,4 s) → 16,9 s.
 - v7: + 4º corte de treino (6573 44,0-46,6) → 19,5 s, treino ≈ 9,8 s.
 - v7: luta com 8 cortes acelerados 1,5x (≈10,6 s) + rotina → 20,4 s, sem texto.
+- LIMPEZA (03/12): apagados os vídeos brutos baixados do Drive e arquivos intermediários (4,1 GB → 0,47 GB). Ficaram só os vídeos finais, capas, scripts e transcrições. Para reeditar algum vídeo, baixar de novo do Drive.
