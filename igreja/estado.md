@@ -125,3 +125,4 @@
 - Textos (scripts/honra_texto.py): horizontal no alto ("MOMENTO DE / Honra" azul + PR. CLAUDINEI ANTUNES, degradê escuro em cima); vertical na lateral esquerda lendo de baixo p/ cima ("Momento de Honra" serifa + nome), enquadramento puxado para a direita para não cobrir ninguém. Fade-in no começo.
 - Entregas: Momento_de_Honra_texto_horizontal.mp4 e _vertical.mp4 (~34 MB cada).
 - Ela escolheu o texto EM PÉ (vertical) e pediu corte para 60 s (1 story): Momento_de_Honra_60s.mp4 = primeiros 60 s com fade-out de 1 s.
+- Ajuste: a parte mais importante é o FINAL (oração de aniversário termina com 'amém' ~71,6 s) → Momento_de_Honra_60s_final.mp4 = 12,4 s a 72,4 s do original (começa em 'nós declaramos ao Pai sobre essa nova temporada'), entrada suave do preto, fade-out no fim; texto em pé.
