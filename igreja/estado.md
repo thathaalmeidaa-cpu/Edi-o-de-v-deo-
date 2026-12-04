@@ -124,3 +124,4 @@
 - Imagem: redução de ruído (hqdn3d), aproximação 1,1 nos dois homens, ampliação para 1080x1920 com nitidez, cor menos amarelada (mais fria), mais contraste/saturação; som -14 LUFS.
 - Textos (scripts/honra_texto.py): horizontal no alto ("MOMENTO DE / Honra" azul + PR. CLAUDINEI ANTUNES, degradê escuro em cima); vertical na lateral esquerda lendo de baixo p/ cima ("Momento de Honra" serifa + nome), enquadramento puxado para a direita para não cobrir ninguém. Fade-in no começo.
 - Entregas: Momento_de_Honra_texto_horizontal.mp4 e _vertical.mp4 (~34 MB cada).
+- Ela escolheu o texto EM PÉ (vertical) e pediu corte para 60 s (1 story): Momento_de_Honra_60s.mp4 = primeiros 60 s com fade-out de 1 s.
