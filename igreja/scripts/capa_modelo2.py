@@ -78,8 +78,10 @@ espacado(d, X + 6, 20, CIMA, IL(46), BRANCO, 16, centro=False)
 sz = 140
 while max(d.textlength(L1, font=SERIF_I(sz)), d.textlength(L2, font=SERIF_I(sz))) > 760: sz -= 6
 d.text((X, 140), L1, font=SERIF_I(sz), fill=AZUL_LUZ)
-d.text((X, 140 + int(sz * 1.14)), L2, font=SERIF_I(sz), fill=AZUL_LUZ)
-d.line((X + 6, 140 + int(sz * 2.57), X + 96, 140 + int(sz * 2.57)), fill=AZUL_LUZ, width=4)
+linhas = 2 if L2.strip() else 1   # L2 vazio = título de uma linha só
+if linhas == 2: d.text((X, 140 + int(sz * 1.14)), L2, font=SERIF_I(sz), fill=AZUL_LUZ)
+yl = 140 + int(sz * (2.57 if linhas == 2 else 1.43))
+d.line((X + 6, yl, X + 96, yl), fill=AZUL_LUZ, width=4)
 t = sombra(t, r=20, op=0.75); fr.alpha_composite(t, (-60, 900 - 60))
 n = Image.new("RGBA", (W, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(n)
 espacado(d, X + 6, 20, NOME, ISB(42), BRANCO, 9, centro=False)

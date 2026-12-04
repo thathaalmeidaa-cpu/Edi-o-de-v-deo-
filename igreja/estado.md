@@ -126,3 +126,4 @@
 - Entregas: Momento_de_Honra_texto_horizontal.mp4 e _vertical.mp4 (~34 MB cada).
 - Ela escolheu o texto EM PÉ (vertical) e pediu corte para 60 s (1 story): Momento_de_Honra_60s.mp4 = primeiros 60 s com fade-out de 1 s.
 - Ajuste: a parte mais importante é o FINAL (oração de aniversário termina com 'amém' ~71,6 s) → Momento_de_Honra_60s_final.mp4 = 12,4 s a 72,4 s do original (começa em 'nós declaramos ao Pai sobre essa nova temporada'), entrada suave do preto, fade-out no fim; texto em pé.
+- NOVA capa das distrações no MODELO NOVO (opção 2; pedido dela): quadro 52 s do vídeo original (f_52), capa_modelo2.py com L2 vazio (título de 1 linha): "CUIDADO COM AS / distrações" + PR. PEDRO HENRIQUE → Capa_Cuidado_com_as_distracoes_PrPedroHenrique.jpg. (O pastor do 'Vídeo Pedro' é o Pr. Pedro Henrique.)
