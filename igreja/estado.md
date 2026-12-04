@@ -119,3 +119,8 @@
 - Cartões: balança torta ("a justiça perdeu o seu peso") · tribunal com colunas e luz ("um tribunal celestial") · balança que se endireita + Salmos 7:11 "Deus é um juiz justo". Frases: o seu valor · zombado · exaltado · inocentes condenados · culpados absolvidos · não funciona · acima do tribunal humano · perfeito · reto juiz; lista em serifa "ele não se vende / não é corrupto / não falha". Final "DEUS É o justo juiz." Sem trilha.
 - Scripts: cine_pedro2.py (CINE=cine_pedro2.py cine_render.sh), ilustracoes.py (il_balanca, il_tribunal). Entrega Deus_e_o_justo_juiz_PrPedro.mp4 (~38 MB, 2 passadas 5 Mb/s).
 - Capa v8 (Drive "Foto pr Pedro", HEIC): modelo padrão opção 2 via scripts/capa_modelo2.py (FOTO SAIDA CIMA L1 L2 NOME ZOOM CX CY) → "DEUS É / o justo / juiz" + "PR. PEDRO HENRIQUE". Capa_Deus_e_o_justo_juiz_PrPedroHenrique.jpg. Nome: PR. PEDRO HENRIQUE.
+## "Momento honra" (Drive; story; 77,6 s; 576x1024 25 qps, baixa qualidade/amarelado) · Pr. CLAUDINEI ANTUNES (aniversário dele no telão)
+- Pedido: simples, para stories; escrever só "Momento de Honra" + nome do pastor; melhorar imagem; 2 opções de texto: horizontal e em pé (vertical).
+- Imagem: redução de ruído (hqdn3d), aproximação 1,1 nos dois homens, ampliação para 1080x1920 com nitidez, cor menos amarelada (mais fria), mais contraste/saturação; som -14 LUFS.
+- Textos (scripts/honra_texto.py): horizontal no alto ("MOMENTO DE / Honra" azul + PR. CLAUDINEI ANTUNES, degradê escuro em cima); vertical na lateral esquerda lendo de baixo p/ cima ("Momento de Honra" serifa + nome), enquadramento puxado para a direita para não cobrir ninguém. Fade-in no começo.
+- Entregas: Momento_de_Honra_texto_horizontal.mp4 e _vertical.mp4 (~34 MB cada).
