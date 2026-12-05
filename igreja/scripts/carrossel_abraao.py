@@ -40,10 +40,10 @@ salvar(fr, 2, OUT)
 fr = fundo(); brilho(fr, 380); d = ImageDraw.Draw(fr)
 ilus(fr, ILU.il_tendas(), 360, 0.78)
 espacado(d, W / 2, 610, "ABRAÃO OBEDECEU…", IL(44), BRANCO, 14)
-serif(d, 730, "mas não completamente.", 96)
+serif(d, 730, "mas levou Ló com ele.", 96)
 traco(d, 830)
 y = caixa_verso(d, 870, "GÊNESIS 12:4", ["“Partiu Abrão, como lhe ordenara", "o Senhor, e Ló foi com ele.”"], 34)
-paragrafo(d, y + 40, "Às vezes, não é a desobediência aberta que nos impede, mas os “Lós” que insistimos em levar conosco.", 34)
+paragrafo(d, y + 40, "Deus mandou deixar os parentes (Gn 12:1), mas o sobrinho foi junto. Às vezes, o que nos atrasa são os “Lós” que insistimos em levar conosco.", 34)
 salvar(fr, 3, OUT)
 
 # 4 · conflitos e separação
