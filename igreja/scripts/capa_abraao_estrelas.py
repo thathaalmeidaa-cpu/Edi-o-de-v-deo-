@@ -12,7 +12,7 @@ serif(d, 710, "Deus escolheu Abraão", 78, BRANCO)
 serif(d, 810, "e lhe fez uma", 88)
 serif(d, 910, "grande promessa:", 88)
 traco(d, 995)
-for k, ln in enumerate(["“Farei de você um grande povo.”"]):
+for k, ln in enumerate(["“Farei de você uma grande nação.”"]):
     d.text((W / 2, 1070 + k * 70), ln, font=SERIF_I(52), fill=CLARO, anchor="mm")
 espacado(d, W / 2, 1130, "GÊNESIS 12:2", IL(28), AZUL_LUZ, 9)
 fr.convert("RGB").save(_out, quality=95); print("ok")

@@ -141,4 +141,4 @@
 - Capa opção 1 SEM desenho (pedido dela) → carrossel_01_opcao1_sem_desenho.jpg. PREFERÊNCIA: capas de carrossel sem ilustração, só frase-gancho.
 - POST FINAL Abraão (pasta carr_abraao_final): capa = opção 1 sem desenho e SEM 'o que a história de Abraão nos ensina' (só 'GÊNESIS 12–13'); lâminas 2-7 como v2 (lâmina 3 'mas não completamente').
 - Capa estrelas 'Abraão' SEM 'A HISTÓRIA DE' (pedido dela, a partir do print da capa antiga) → carrossel_01_Abraao_estrelas.jpg (scripts/capa_abraao_estrelas.py).
-- Capa estrelas SEM 'Abraão' de título; destaque 'Deus escolheu Abraão (branco) / e lhe fez uma grande promessa: (azul)' + 'Farei de você um grande povo.' Gn 12:2 → carrossel_01_promessa.jpg.
+- Capa estrelas SEM 'Abraão' de título; destaque 'Deus escolheu Abraão (branco) / e lhe fez uma grande promessa: (azul)' + 'Farei de você uma grande nação.' (pedido dela; = ARA/NAA) Gn 12:2 → carrossel_01_promessa.jpg.
