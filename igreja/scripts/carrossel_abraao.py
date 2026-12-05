@@ -26,16 +26,15 @@ def lamina(n, il, cima, titulo, ref, verso, texto, il_esc=0.56):
     paragrafo(d, y + 45, texto, 36, CLARO, 860, 1.5)
     salvar(fr, n, OUT)
 
-# 1 · capa
-fr = fundo(); brilho(fr, 360, 330, 65); d = ImageDraw.Draw(fr)
-lw = logo_branca(110); fr.alpha_composite(lw, ((W - lw.width) // 2, 80))
-ilus(fr, ILU.il_estrelas(), 390, 0.6)
-espacado(d, W / 2, 610, "A HISTÓRIA DE", IL(40), BRANCO, 13)
-serif(d, 720, "Abraão", 150)
-traco(d, 810)
-paragrafo(d, 870, "Deus escolheu Abraão e lhe fez uma grande promessa:", 36, CLARO, 820, 1.5)
-bloco(d, 1030, ["“Farei de você", "um grande povo.”"], 64, AZUL_LUZ, 1.3)
-espacado(d, W / 2, 1185, "GÊNESIS 12:2", IL(28), AZUL_LUZ, 9)
+# 1 · capa (gancho escolhido por ela: opção 1)
+fr = fundo(); brilho(fr, 470, 330, 60); d = ImageDraw.Draw(fr)
+lw = logo_branca(110); fr.alpha_composite(lw, ((W - lw.width) // 2, 90))
+ilus(fr, ILU.il_placa(), 455, 0.52)
+espacado(d, W / 2, 655, "NEM TUDO O QUE VOCÊ AMA", IL(38), BRANCO, 11)
+bloco(d, 785, ["pode ir com você", "para o futuro."], 104, AZUL_LUZ, 1.15)
+traco(d, 1010)
+espacado(d, W / 2, 1050, "O QUE A HISTÓRIA DE ABRAÃO NOS ENSINA", IL(28), CLARO, 7)
+espacado(d, W / 2, 1100, "GÊNESIS 12–13", IL(26), AZUL_LUZ, 9)
 salvar(fr, 1, OUT)
 
 # 2 · a ordem
