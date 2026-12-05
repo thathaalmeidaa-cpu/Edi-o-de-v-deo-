@@ -137,3 +137,4 @@
 - v2 do carrossel Abraão (ela achou textos pouco visíveis e coisas muito grandes): títulos menores (serifa 80; capa 150), ilustrações menores (0,56-0,6), textos de apoio maiores e mais claros (Inter 36, cor 228,231,239), lista em Inter 38, conteúdo centralizado na altura. PADRÃO carrossel: título ~80, apoio 36 claro, ilustração ~0,55.
 - Lâmina 3 voltou para 'Abraão obedeceu… mas não completamente.' + texto original dos 'Lós' (escolha dela), nos tamanhos novos.
 - Capa do carrossel Abraão trocada (gancho opção 1 escolhida): placa ABRÃO/LÓ pequena + 'NEM TUDO O QUE VOCÊ AMA / pode ir com você / para o futuro.' + 'O QUE A HISTÓRIA DE ABRAÃO NOS ENSINA · GÊNESIS 12–13'. PADRÃO: capa de carrossel começa com frase-gancho que fala com a vida da pessoa, não com o tema.
+- Capa alternativa opção 2 SEM desenho (pedido dela): 'VOCÊ QUER A BÊNÇÃO… / mas ainda carrega o que Deus mandou deixar?' + 'ABRAÃO TAMBÉM PASSOU POR ISSO · GÊNESIS 12–13' → carrossel_01_opcao2.jpg.

@@ -37,6 +37,16 @@ espacado(d, W / 2, 1050, "O QUE A HISTÓRIA DE ABRAÃO NOS ENSINA", IL(28), CLAR
 espacado(d, W / 2, 1100, "GÊNESIS 12–13", IL(26), AZUL_LUZ, 9)
 salvar(fr, 1, OUT)
 
+# 1 · capa alternativa (opção 2, sem desenho)
+fr = fundo(); brilho(fr, 690, 380, 55); d = ImageDraw.Draw(fr)
+lw = logo_branca(110); fr.alpha_composite(lw, ((W - lw.width) // 2, 190))
+espacado(d, W / 2, 490, "VOCÊ QUER A BÊNÇÃO…", IL(42), BRANCO, 12)
+bloco(d, 650, ["mas ainda carrega", "o que Deus mandou", "deixar?"], 98, AZUL_LUZ, 1.18)
+traco(d, 985)
+espacado(d, W / 2, 1030, "ABRAÃO TAMBÉM PASSOU POR ISSO", IL(30), CLARO, 8)
+espacado(d, W / 2, 1085, "GÊNESIS 12–13", IL(26), AZUL_LUZ, 9)
+fr.convert("RGB").save(os.path.join(OUT, "carrossel_01_opcao2.jpg"), quality=95)
+
 # 2 · a ordem
 lamina(2, ILU.il_caminho(), "JUNTO COM A PROMESSA,", "veio uma ordem clara", "GÊNESIS 12:1",
        ["“Saia da sua terra, do meio dos seus", "parentes e da casa de seu pai, e vá", "para a terra que eu lhe mostrarei.”"],
