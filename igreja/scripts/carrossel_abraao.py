@@ -78,9 +78,9 @@ lw = logo_branca(170); fr.alpha_composite(lw, ((W - lw.width) // 2, 220))
 espacado(d, W / 2, 500, "O QUE VOCÊ PRECISA", IL(38), BRANCO, 12)
 serif(d, 600, "deixar para trás hoje?", 84)
 traco(d, 680)
-acoes = [("Salve", "para lembrar sempre"), ("Envie", "para quem precisa ouvir"), ("Siga", "@cidadefortechurch_")]
+acoes = [("Envie", "para quem precisa ouvir"), ("Siga", "@cidadefortechurch_")]   # sem o "Salve" (pedido dela)
 for k, (a1, a2) in enumerate(acoes):
-    y = 790 + k * 100
+    y = 820 + k * 110
     d.text((W / 2 - 20, y), a1, font=SERIF_I(56), fill=AZUL_LUZ, anchor="rm")
     d.text((W / 2 + 10, y + 5), a2, font=IR(36), fill=CLARO, anchor="lm")
 espacado(d, W / 2, 1140, "CULTOS · QUI 20H · DOM 19H", IL(28), CLARO, 7)
