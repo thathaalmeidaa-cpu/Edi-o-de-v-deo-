@@ -44,9 +44,9 @@ lamina(2, ILU.il_caminho(), "JUNTO COM A PROMESSA,", "veio uma ordem clara", "G�
        "Para viver o novo de Deus, Abraão precisaria deixar para trás aquilo que o prendia ao passado.")
 
 # 3 · levou Ló
-lamina(3, ILU.il_tendas(), "ABRAÃO OBEDECEU…", "mas levou Ló com ele.", "GÊNESIS 12:4",
+lamina(3, ILU.il_tendas(), "ABRAÃO OBEDECEU…", "mas não completamente.", "GÊNESIS 12:4",   # escolha dela (versão original)
        ["“Partiu Abrão, como lhe ordenara", "o Senhor, e Ló foi com ele.”"],
-       "Deus mandou deixar os parentes (Gn 12:1), mas o sobrinho foi junto. Às vezes, o que nos atrasa são os “Lós” que insistimos em levar conosco.")
+       "Às vezes, não é a desobediência aberta que nos impede, mas os “Lós” que insistimos em levar conosco.")
 
 # 4 · conflitos
 lamina(4, ILU.il_placa(), "A PRESENÇA DE LÓ GEROU", "conflitos e separação.", "GÊNESIS 13:7-8",
