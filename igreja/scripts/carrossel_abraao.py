@@ -26,36 +26,14 @@ def lamina(n, il, cima, titulo, ref, verso, texto, il_esc=0.56):
     paragrafo(d, y + 45, texto, 36, CLARO, 860, 1.5)
     salvar(fr, n, OUT)
 
-# 1 · capa (gancho escolhido por ela: opção 1)
-fr = fundo(); brilho(fr, 470, 330, 60); d = ImageDraw.Draw(fr)
-lw = logo_branca(110); fr.alpha_composite(lw, ((W - lw.width) // 2, 90))
-ilus(fr, ILU.il_placa(), 455, 0.52)
-espacado(d, W / 2, 655, "NEM TUDO O QUE VOCÊ AMA", IL(38), BRANCO, 11)
-bloco(d, 785, ["pode ir com você", "para o futuro."], 104, AZUL_LUZ, 1.15)
-traco(d, 1010)
-espacado(d, W / 2, 1050, "O QUE A HISTÓRIA DE ABRAÃO NOS ENSINA", IL(28), CLARO, 7)
-espacado(d, W / 2, 1100, "GÊNESIS 12–13", IL(26), AZUL_LUZ, 9)
+# 1 · capa: opção 1 sem desenho e SEM a frase "o que a história de Abraão nos ensina" (pedido dela)
+fr = fundo(); brilho(fr, 690, 380, 55); d = ImageDraw.Draw(fr)
+lw = logo_branca(110); fr.alpha_composite(lw, ((W - lw.width) // 2, 250))
+espacado(d, W / 2, 560, "NEM TUDO O QUE VOCÊ AMA", IL(42), BRANCO, 12)
+bloco(d, 720, ["pode ir com você", "para o futuro."], 110, AZUL_LUZ, 1.15)
+traco(d, 945)
+espacado(d, W / 2, 990, "GÊNESIS 12–13", IL(28), AZUL_LUZ, 9)
 salvar(fr, 1, OUT)
-
-# 1 · capa opção 1 sem desenho
-fr = fundo(); brilho(fr, 690, 380, 55); d = ImageDraw.Draw(fr)
-lw = logo_branca(110); fr.alpha_composite(lw, ((W - lw.width) // 2, 230))
-espacado(d, W / 2, 540, "NEM TUDO O QUE VOCÊ AMA", IL(42), BRANCO, 12)
-bloco(d, 700, ["pode ir com você", "para o futuro."], 110, AZUL_LUZ, 1.15)
-traco(d, 925)
-espacado(d, W / 2, 970, "O QUE A HISTÓRIA DE ABRAÃO NOS ENSINA", IL(30), CLARO, 7)
-espacado(d, W / 2, 1025, "GÊNESIS 12–13", IL(26), AZUL_LUZ, 9)
-fr.convert("RGB").save(os.path.join(OUT, "carrossel_01_opcao1_sem_desenho.jpg"), quality=95)
-
-# 1 · capa alternativa (opção 2, sem desenho)
-fr = fundo(); brilho(fr, 690, 380, 55); d = ImageDraw.Draw(fr)
-lw = logo_branca(110); fr.alpha_composite(lw, ((W - lw.width) // 2, 190))
-espacado(d, W / 2, 490, "VOCÊ QUER A BÊNÇÃO…", IL(42), BRANCO, 12)
-bloco(d, 650, ["mas ainda carrega", "o que Deus mandou", "deixar?"], 98, AZUL_LUZ, 1.18)
-traco(d, 985)
-espacado(d, W / 2, 1030, "ABRAÃO TAMBÉM PASSOU POR ISSO", IL(30), CLARO, 8)
-espacado(d, W / 2, 1085, "GÊNESIS 12–13", IL(26), AZUL_LUZ, 9)
-fr.convert("RGB").save(os.path.join(OUT, "carrossel_01_opcao2.jpg"), quality=95)
 
 # 2 · a ordem
 lamina(2, ILU.il_caminho(), "JUNTO COM A PROMESSA,", "veio uma ordem clara", "GÊNESIS 12:1",

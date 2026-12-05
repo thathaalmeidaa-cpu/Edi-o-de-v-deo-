@@ -139,3 +139,4 @@
 - Capa do carrossel Abraão trocada (gancho opção 1 escolhida): placa ABRÃO/LÓ pequena + 'NEM TUDO O QUE VOCÊ AMA / pode ir com você / para o futuro.' + 'O QUE A HISTÓRIA DE ABRAÃO NOS ENSINA · GÊNESIS 12–13'. PADRÃO: capa de carrossel começa com frase-gancho que fala com a vida da pessoa, não com o tema.
 - Capa alternativa opção 2 SEM desenho (pedido dela): 'VOCÊ QUER A BÊNÇÃO… / mas ainda carrega o que Deus mandou deixar?' + 'ABRAÃO TAMBÉM PASSOU POR ISSO · GÊNESIS 12–13' → carrossel_01_opcao2.jpg.
 - Capa opção 1 SEM desenho (pedido dela) → carrossel_01_opcao1_sem_desenho.jpg. PREFERÊNCIA: capas de carrossel sem ilustração, só frase-gancho.
+- POST FINAL Abraão (pasta carr_abraao_final): capa = opção 1 sem desenho e SEM 'o que a história de Abraão nos ensina' (só 'GÊNESIS 12–13'); lâminas 2-7 como v2 (lâmina 3 'mas não completamente').
