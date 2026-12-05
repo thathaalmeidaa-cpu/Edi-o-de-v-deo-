@@ -300,3 +300,64 @@ def il_tribunal(p=1.0):
     d.rectangle((cx - 270 * s, 450 * s, cx + 270 * s, 480 * s), fill=BRANCO, outline=PRETO, width=LW)
     d.rectangle((cx - 300 * s, 485 * s, cx + 300 * s, 512 * s), fill=BRANCO, outline=PRETO, width=LW)
     return finish(im)
+
+def _estrela(d, x, y, r, col, s):
+    pts = []
+    for k in range(8):
+        rr = r if k % 2 == 0 else r * 0.32
+        a = math.pi / 2 + k * math.pi / 4
+        pts.append((x + rr * s * math.cos(a), y - rr * s * math.sin(a)))
+    d.polygon(pts, fill=col)
+
+def il_estrelas(p=1.0):
+    """céu de estrelas (descendência como as estrelas) + horizonte com tenda"""
+    im, d = canvas(); s = S2
+    pos = [(120, 90, 18), (230, 160, 12), (330, 70, 22), (450, 140, 14), (560, 80, 18), (650, 170, 12), (180, 250, 10),
+           (400, 230, 16), (520, 260, 10), (300, 300, 12), (620, 300, 16), (90, 330, 12), (470, 340, 10)]
+    for k, (x, y, r) in enumerate(pos): _estrela(d, x * s, y * s, r, AZUL if k % 3 == 0 else PRETO, s)
+    d.line((40 * s, 500 * s, 720 * s, 500 * s), fill=PRETO, width=LW)
+    cx = 380 * s
+    d.polygon([(cx - 110 * s, 500 * s), (cx, 400 * s), (cx + 110 * s, 500 * s)], fill=BRANCO, outline=PRETO, width=LW)
+    d.line((cx, 400 * s, cx, 500 * s), fill=PRETO, width=6 * s)
+    return finish(im)
+
+def il_caminho(p=1.0):
+    """estrada que segue até o horizonte com o sol nascendo"""
+    im, d = canvas(); s = S2
+    d.pieslice((470 * s, 140 * s, 650 * s, 320 * s), 180, 360, fill=AZUL)
+    rays(d, 560 * s, 230 * s, 115 * s, 165 * s, 7, 15, 165, AZUL, 6 * s)
+    d.line([(40 * s, 240 * s), (250 * s, 215 * s), (470 * s, 232 * s), (720 * s, 210 * s)], fill=PRETO, width=LW, joint="curve")
+    esq = [(390, 236), (360, 280), (300, 340), (230, 420), (150, 510)]
+    dir_ = [(420, 236), (440, 280), (470, 340), (520, 420), (600, 510)]
+    d.line([(x * s, y * s) for x, y in esq], fill=PRETO, width=LW, joint="curve")
+    d.line([(x * s, y * s) for x, y in dir_], fill=PRETO, width=LW, joint="curve")
+    for k in range(5):
+        t = k / 5; y = 250 + t * 250; x = 405 + (375 - 405) * t * 0.3 + 0
+        d.line((x * s, y * s, x * s, (y + 22) * s), fill=CINZA, width=5 * s)
+    return finish(im)
+
+def il_tendas(p=1.0):
+    """duas tendas lado a lado (Abraão e Ló)"""
+    im, d = canvas(); s = S2
+    d.ellipse((520 * s, 80 * s, 600 * s, 160 * s), fill=AZUL)
+    for cx, w, h in ((280, 190, 200), (530, 130, 140)):
+        cx *= s; w *= s; h *= s; base = 470 * s
+        d.polygon([(cx - w, base), (cx, base - h), (cx + w, base)], fill=BRANCO, outline=PRETO, width=LW)
+        d.line((cx, base - h, cx, base), fill=PRETO, width=6 * s)
+        d.polygon([(cx - w * 0.18, base), (cx, base - h * 0.45), (cx + w * 0.18, base)], fill=PRETO)
+    d.line((40 * s, 470 * s, 720 * s, 470 * s), fill=PRETO, width=LW)
+    return finish(im)
+
+def il_placa(p=1.0, esq="ABRÃO", dir_="LÓ"):
+    """placa de bifurcação com dois caminhos"""
+    im, d = canvas(); s = S2; cx = 380 * s
+    d.line([(cx - 20 * s, 500 * s), (200 * s, 340 * s)], fill=PRETO, width=LW)
+    d.line([(cx + 20 * s, 500 * s), (560 * s, 340 * s)], fill=PRETO, width=LW)
+    d.line((40 * s, 500 * s, 720 * s, 500 * s), fill=PRETO, width=LW)
+    d.rectangle((cx - 10 * s, 120 * s, cx + 10 * s, 500 * s), fill=PRETO)
+    f = IN("Black", 34 * s)
+    d.polygon([(cx - 10 * s, 150 * s), (cx - 230 * s, 150 * s), (cx - 270 * s, 190 * s), (cx - 230 * s, 230 * s), (cx - 10 * s, 230 * s)], fill=BRANCO, outline=PRETO, width=7 * s)
+    d.text((cx - 130 * s, 190 * s), esq, font=f, fill=PRETO, anchor="mm")
+    d.polygon([(cx + 10 * s, 250 * s), (cx + 230 * s, 250 * s), (cx + 270 * s, 290 * s), (cx + 230 * s, 330 * s), (cx + 10 * s, 330 * s)], fill=AZUL)
+    d.text((cx + 130 * s, 290 * s), dir_, font=f, fill=BRANCO, anchor="mm")
+    return finish(im)
