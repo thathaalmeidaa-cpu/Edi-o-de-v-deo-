@@ -143,3 +143,5 @@
 - Capa estrelas 'Abraão' SEM 'A HISTÓRIA DE' (pedido dela, a partir do print da capa antiga) → carrossel_01_Abraao_estrelas.jpg (scripts/capa_abraao_estrelas.py).
 - Capa estrelas SEM 'Abraão' de título; destaque 'Deus escolheu Abraão (branco) / e lhe fez uma grande promessa: (azul)' + 'Farei de você uma grande nação.' (pedido dela; = ARA/NAA) Gn 12:2 → carrossel_01_promessa.jpg.
 - Lâmina 7 (CTA) sem o 'Salve': só 'Envie para quem precisa ouvir' + 'Siga @cidadefortechurch_' (pedido dela).
+## Story "Culto 06/12" (louvor; Drive; 4K 61 s, câmera na mão)
+- Louvor_Culto_0612_story.mp4 (60 s cravados p/ 1 story, 39 MB): estabilização (vidstab, suavização 25) + aproximação 1,12, nitidez leve, cor um pouco mais contrastada e fria; entrada/saída suaves; texto no alto "MOMENTO DE / Louvor / CULTO · 06.12" (scripts/story_texto.py, mesmo estilo dos stories) com degradê escuro em cima. Som original (já em -14 LUFS).
