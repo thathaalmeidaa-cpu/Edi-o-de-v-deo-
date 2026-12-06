@@ -145,3 +145,4 @@
 - Lâmina 7 (CTA) sem o 'Salve': só 'Envie para quem precisa ouvir' + 'Siga @cidadefortechurch_' (pedido dela).
 ## Story "Culto 06/12" (louvor; Drive; 4K 61 s, câmera na mão)
 - Louvor_Culto_0612_story.mp4 (60 s cravados p/ 1 story, 39 MB): estabilização (vidstab, suavização 25) + aproximação 1,12, nitidez leve, cor um pouco mais contrastada e fria; entrada/saída suaves; texto no alto "MOMENTO DE / Louvor / CULTO · 06.12" (scripts/story_texto.py, mesmo estilo dos stories) com degradê escuro em cima. Som original (já em -14 LUFS).
+- Ajuste (pedido dela): sem a data e texto EMBAIXO ('MOMENTO DE / Louvor', centro y 1530, degradê escuro embaixo) → Louvor_story.mp4 (60 s, 34 MB). PADRÃO stories: texto embaixo, sem data.
