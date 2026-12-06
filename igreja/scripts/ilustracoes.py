@@ -361,3 +361,31 @@ def il_placa(p=1.0, esq="ABRÃO", dir_="LÓ"):
     d.polygon([(cx + 10 * s, 250 * s), (cx + 230 * s, 250 * s), (cx + 270 * s, 290 * s), (cx + 230 * s, 330 * s), (cx + 10 * s, 330 * s)], fill=AZUL)
     d.text((cx + 130 * s, 290 * s), dir_, font=f, fill=BRANCO, anchor="mm")
     return finish(im)
+
+def il_jardim(p=1.0):
+    """árvore com frutos (Jardim do Éden)"""
+    im, d = canvas(); s = S2; cx = 380 * s
+    d.line((40 * s, 500 * s, 720 * s, 500 * s), fill=PRETO, width=LW)
+    d.polygon([(cx - 26 * s, 500 * s), (cx - 16 * s, 300 * s), (cx + 16 * s, 300 * s), (cx + 26 * s, 500 * s)], fill=BRANCO, outline=PRETO, width=LW)
+    d.line((cx, 360 * s, cx - 70 * s, 290 * s), fill=PRETO, width=LW); d.line((cx, 340 * s, cx + 80 * s, 280 * s), fill=PRETO, width=LW)
+    for x, y, r in ((0, 190, 150), (-120, 250, 105), (120, 245, 110), (-60, 120, 95), (70, 125, 95)):
+        d.ellipse((cx + (x - r) * s, (y - r) * s, cx + (x + r) * s, (y + r) * s), fill=BRANCO, outline=PRETO, width=LW)
+    for x, y in ((-90, 230), (60, 170), (130, 270), (-20, 290), (-130, 150)):
+        d.ellipse((cx + (x - 20) * s, (y - 20) * s, cx + (x + 20) * s, (y + 20) * s), fill=AZUL)
+    for x in (-230, -190, 200, 240):
+        d.line((cx + x * s, 500 * s, cx + (x - 10) * s, 470 * s), fill=PRETO, width=5 * s); d.line((cx + x * s, 500 * s, cx + (x + 12) * s, 472 * s), fill=PRETO, width=5 * s)
+    return finish(im)
+
+def il_pomba(p=1.0):
+    """pomba (Espírito Santo) descendo com luz"""
+    im, d = canvas(); s = S2; cx, cy = 380 * s, 300 * s
+    q = ease(p / 0.8)
+    rays(d, cx, cy, 200 * s + 20 * s * q, 255 * s + 30 * s * q, 11, 10, 170, AZUL, 7 * s)
+    w1 = [(cx - 20 * s, cy), (cx - 120 * s, cy - 120 * s), (cx - 230 * s, cy - 150 * s), (cx - 180 * s, cy - 90 * s), (cx - 230 * s, cy - 70 * s), (cx - 160 * s, cy - 30 * s), (cx - 200 * s, cy + 5 * s), (cx - 60 * s, cy + 20 * s)]
+    w2 = [(cx + 20 * s, cy), (cx + 120 * s, cy - 120 * s), (cx + 230 * s, cy - 150 * s), (cx + 180 * s, cy - 90 * s), (cx + 230 * s, cy - 70 * s), (cx + 160 * s, cy - 30 * s), (cx + 200 * s, cy + 5 * s), (cx + 60 * s, cy + 20 * s)]
+    for w in (w1, w2): d.polygon(w, fill=BRANCO, outline=PRETO, width=LW)
+    d.ellipse((cx - 60 * s, cy - 20 * s, cx + 60 * s, cy + 120 * s), fill=BRANCO, outline=PRETO, width=LW)          # corpo
+    d.ellipse((cx - 38 * s, cy - 80 * s, cx + 38 * s, cy - 4 * s), fill=BRANCO, outline=PRETO, width=LW)            # cabeça
+    d.polygon([(cx - 12 * s, cy - 10 * s), (cx + 12 * s, cy - 10 * s), (cx, cy + 12 * s)], fill=AZUL)                # bico (olhando p/ baixo)
+    d.polygon([(cx - 50 * s, cy + 105 * s), (cx + 50 * s, cy + 105 * s), (cx + 70 * s, cy + 190 * s), (cx, cy + 160 * s), (cx - 70 * s, cy + 190 * s)], fill=BRANCO, outline=PRETO, width=LW)  # cauda
+    return finish(im)
