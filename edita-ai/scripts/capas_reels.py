@@ -52,28 +52,29 @@ def sub(img, txt, y):
 
 def centered(img, im, y): img.alpha_composite(im, ((W - im.width) // 2, int(y)))
 
-# ---------- 1) Lançamento · Cílios de LED ----------
-img = bg(C + "led_24.8.png")
-sombra(img, top_strength=235, top_h=980, bot_from=1500, bot_strength=120)
-pill(img, "NOVIDADE", 300)
-centered(img, text_runs_c(parse("Cílios de"), 110), 410)
-led_word(img, 680)
-sub(img, "Durabilidade de 30 a 40 dias", 900)
-img.convert("RGB").save(C + "capa_lancamento_led.jpg", quality=95)
+if __name__ == "__main__":
+    # ---------- 1) Lançamento · Cílios de LED ----------
+    img = bg(C + "led_24.8.png")
+    sombra(img, top_strength=235, top_h=980, bot_from=1500, bot_strength=120)
+    pill(img, "NOVIDADE", 300)
+    centered(img, text_runs_c(parse("Cílios de"), 110), 410)
+    led_word(img, 680)
+    sub(img, "Durabilidade de 30 a 40 dias", 900)
+    img.convert("RGB").save(C + "capa_lancamento_led.jpg", quality=95)
 
-# ---------- 2) Teste de força ----------
-img = bg(C + "forca_73.5.png", scale=1.25, cx=560, top=440, ret=False)
-sombra(img, top_strength=150, top_h=380, bot_from=880, bot_strength=245)
-pill(img, "TESTE DE FORÇA", 1090)
-centered(img, text_runs_c(parse("Será que"), 104), 1190)
-centered(img, text_runs_c(parse("*aguenta?*"), 128), 1290)
-g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
-f1 = IN("Medium", 40); a = "Cílios de "; b = "LED"
-w = gd.textlength(a, font=f1) + gd.textlength(b, font=IN("Bold", 40)); x = (W - w) / 2
-gd.line([(300, 1475), (W - 300, 1475)], fill=NUDE + (150,), width=2)
-gd.text((x, 1505), a, font=f1, fill=(238, 230, 224)); x += gd.textlength(a, font=f1)
-gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).text((x, 1505), b, font=IN("Bold", 40), fill=ROXO_LUZ, stroke_width=3, stroke_fill=ROXO_LUZ)
-img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(9))); img.alpha_composite(g)
-ImageDraw.Draw(img).text((x, 1505), b, font=IN("Bold", 40), fill=ROXO)
-img.convert("RGB").save(C + "capa_teste_forca.jpg", quality=95)
-print("ok")
+    # ---------- 2) Teste de força ----------
+    img = bg(C + "forca_73.5.png", scale=1.25, cx=560, top=440, ret=False)
+    sombra(img, top_strength=150, top_h=380, bot_from=880, bot_strength=245)
+    pill(img, "TESTE DE FORÇA", 1090)
+    centered(img, text_runs_c(parse("Será que"), 104), 1190)
+    centered(img, text_runs_c(parse("*aguenta?*"), 128), 1290)
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+    f1 = IN("Medium", 40); a = "Cílios de "; b = "LED"
+    w = gd.textlength(a, font=f1) + gd.textlength(b, font=IN("Bold", 40)); x = (W - w) / 2
+    gd.line([(300, 1475), (W - 300, 1475)], fill=NUDE + (150,), width=2)
+    gd.text((x, 1505), a, font=f1, fill=(238, 230, 224)); x += gd.textlength(a, font=f1)
+    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).text((x, 1505), b, font=IN("Bold", 40), fill=ROXO_LUZ, stroke_width=3, stroke_fill=ROXO_LUZ)
+    img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(9))); img.alpha_composite(g)
+    ImageDraw.Draw(img).text((x, 1505), b, font=IN("Bold", 40), fill=ROXO)
+    img.convert("RGB").save(C + "capa_teste_forca.jpg", quality=95)
+    print("ok")
