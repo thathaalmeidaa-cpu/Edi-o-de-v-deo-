@@ -28,9 +28,12 @@ def smooth(p):
     p = max(0.0, min(1.0, p)); return p * p * (3 - 2 * p)
 
 # ---------------- palavras ----------------
-FIX = {"Espírito,@2": "Espírito.", "porque@2": "Porque", "conducido": "conduzido", "arco": "hábito", "da@19": "a",
-       "ouvir@21": None, "Diário": "diabo", "ele@34": None, "quer@34": None, "é@36": "sou", "ele@41": None,
-       "te@53": "desfazer", "fazer@53": "toda e", "de@54": "do", "mal,": "mal.", "constalador": "Consolador"}
+FIX = {"Espírito,@2": "Espírito.", "porque@2": "Porque", "conducido": "conduzido", "diário": "diabo", "Diário": "diabo",
+       "simples,@32": "simples.", "mesmo@32": "Mesmo", "Senhor@33": "Senhor,", "insensante": "incessante",
+       "pelo@40": "pelos", "seu@40": "seus", "filho,": "filhos,", "ele@46": None, "tem@46": None, "que@46": None,
+       "convence,": "convence.", "não@47": "Não", "é@47": "sou", "convencer,": "convencer.", "Ele@52": None,
+       "lembrar@58": "lembrar,", "que@58": None, "antes@58": "durante", "de@58": "a", "é@60": "o",
+       "fazer@64": "desfazer", "Que@67": "E", "consolado.": "Consolador.", "dorme.": "órfãos."}
 _raw = json.load(open(PAL)); WORDS = []; _skip = False
 for k, w in enumerate(_raw):
     if _skip: _skip = False; continue
@@ -42,7 +45,7 @@ def T(p, n=0, fim=False):
     xs = [(a, b) for w, a, b in WORDS if w.lower().strip(",.?!") == p]
     return xs[n][1] if fim else xs[n][0]
 FALA_FIM = WORDS[-1][2]
-BASE_DUR = 61.17
+BASE_DUR = 76.17
 FIM_A = FALA_FIM + 1.2
 DUR = FIM_A + 4.2
 
@@ -68,13 +71,16 @@ SHOTS = [
     ("i", T("trilha") - 0.3, T("trilha") + 2.6, "caminho"),
     ("p", T("trilha") + 2.6, T("se") - 0.1, 1.60, 1.80, 0.31),
     ("p", T("se") - 0.1, T("se", 1) - 0.1, 1.15, 1.30, 0.29),
-    ("p", T("se", 1) - 0.1, T("espírito", 2) - 0.6, 1.75, 1.95, 0.32),
-    ("i", T("espírito", 2) - 0.6, T("convence") + 0.9, "pomba"),
-    ("p", T("convence") + 0.9, T("ele", 2) - 0.1, 1.20, 1.35, 0.29),
-    ("p", T("ele", 2) - 0.1, T("lembrar") + 1.6, 1.65, 1.85, 0.31),
+    ("p", T("se", 1) - 0.1, T("mesmo") - 0.1, 1.75, 1.95, 0.32),
+    ("p", T("mesmo") - 0.1, T("enviou") - 0.3, 1.15, 1.30, 0.29),
+    ("i", T("enviou") - 0.3, T("enviou") + 2.7, "pomba"),
+    ("p", T("enviou") + 2.7, T("mas") - 0.1, 1.70, 1.90, 0.32),
+    ("p", T("mas") - 0.1, T("lembrar") + 1.6, 1.20, 1.35, 0.29),
     ("i", T("lembrar") + 1.6, T("lembrar") + 4.3, "biblia"),
-    ("p", T("lembrar") + 4.3, T("porque", 1) - 0.1, 1.80, 2.00, 0.33),
-    ("p", T("porque", 1) - 0.1, 99, 1.20, 1.40, 0.30),
+    ("p", T("lembrar") + 4.3, T("jesus") - 0.2, 1.80, 2.00, 0.33),
+    ("i", T("jesus") - 0.2, T("mas", 1) - 0.1, "cruz"),
+    ("p", T("mas", 1) - 0.1, T("ele", -1) - 0.1, 1.15, 1.35, 0.29),
+    ("p", T("ele", -1) - 0.1, 99, 1.55, 1.75, 0.31),
 ]
 XF = 0.45   # duração das fusões entre planos
 FOCO = {}   # foto: altura do ponto de interesse (0 = topo, 1 = base)
@@ -106,6 +112,7 @@ _il_cache = {}
 def cartao_ilus(nome, k):
     q = smooth(k / 0.9)
     if nome == "biblia": il = ILU.il_biblia(rot=math.sin(k * 1.5) * 3)
+    elif nome == "cruz": il = ILU.il_cruz(rot=math.sin(k * 1.5) * 3)
     else: il = getattr(ILU, "il_" + nome)(p=k / 1.0)
     il = recolorir(il); sc = 1.15 + 0.06 * q
     il = il.resize((int(il.width * sc), int(il.height * sc)), Image.LANCZOS)
@@ -209,9 +216,17 @@ FRASES = [  # (início, fim, linha de cima, linha de baixo)
     (T("paz") - 0.3, T("segurança") - 0.35, "que te levam para a", "paz"),
     (T("segurança") - 0.3, T("segurança", fim=True) + 0.5, "e para um lugar de", "segurança"),
     (T("hábito") - 0.3, T("santo") + 0.6, "o hábito de ouvir a", "voz do Espírito"),
-    (T("espírito", 2) - 0.4, T("convence") + 0.8, "é o Espírito Santo", "que te convence"),
+    (T("desiste") - 0.4, T("vontade") + 0.3, "o Senhor", "não desiste de nós"),
+    (T("buscando") - 0.2, T("enviou") - 0.4, "buscando pelos", "seus filhos"),
+    (T("enviou") + 0.1, T("enviou") + 2.5, "Ele enviou o", "Espírito Santo"),
+    (T("enviou") + 2.8, T("convence", fim=True) + 0.6, "é o Espírito Santo", "que te convence"),
+    (T("mas") - 0.1, T("convencer", 1, fim=True) + 0.4, "o Espírito Santo tem o", "poder"),
     (T("lembrar") - 0.3, T("lembrar") + 1.5, "Ele te faz", "lembrar"),
     (T("lembrar") + 1.7, T("lembrar") + 4.2, "tudo o que foi", "ministrado"),
+    (T("desfazer") - 0.3, T("mal", fim=True) + 0.5, "Ele tem poder para desfazer", "toda obra do mal"),
+    (T("jesus"), T("mas", 1) - 0.2, "Jesus morreu e", "ressuscitou"),
+    (T("mas", 1), T("deixar") - 0.7, "Ele deixou o", "Consolador"),
+    (T("ele", -1) - 0.2, FIM_A - 0.3, "", "Ele não nos deixou."),
 ]
 VERSOS = []
 LISTA = (-10, -10, [])
@@ -220,10 +235,7 @@ RISCOS = [
     (0.25, T("porque") + 0.9, "OS FILHOS DE DEUS", ["são", "guiados", "pelo", "Espírito."], [], 0, "", 0, "ROMANOS 8:14"),
     (T("ouvir", 1) - 0.1, T("simples", 1, fim=True) + 0.4, "OUVIR A VOZ DE DEUS", ["é", "difícil."], [1], T("simples") - 0.1,
      "é simples.", T("simples") + 0.3, ""),
-    (T("não", 2) - 0.1, T("convencer", 1, fim=True) + 0.4, "QUEM TE CONVENCE?", ["eu."], [0], T("não", 3) - 0.05,
-     "o Espírito Santo.", T("espírito", 3), ""),
-    (T("ele", 3) - 0.1, T("porque", 1) - 0.1, "ELE TEM PODER PARA DESFAZER", ["toda", "obra", "do", "mal."], [1, 2, 3], T("mal") + 0.1, "", 0, ""),
-    (T("deixou") - 0.4, FIM_A - 0.3, "JESUS DEIXOU O", ["Consolador."], [], 0, "Ele não nos deixou.", T("nos"), ""),
+    (T("deixar") - 0.6, T("ele", -1) - 0.25, "EU NÃO VOU DEIXAR VOCÊS", ["órfãos."], [], 0, "", 0, "JOÃO 14:18"),
 ]
 
 def risco_img(t, cima, pal, idx, tr, extra, te, ref):
@@ -314,7 +326,7 @@ def cartao_final(t):
     colar(fr, im2, 1420, smooth((p - 1.1) / 0.8))
     return fr
 
-_g = np.clip((np.arange(H) - 880) / (H - 880), 0, 1) ** 1.2 * 175
+_g = np.clip((np.arange(H) - 720) / 620, 0, 1) ** 0.9 * 215   # mais escuro atrás dos textos (calça clara)
 GRAD = Image.new("RGBA", (W, H), (0, 0, 0, 255)); GRAD.putalpha(Image.fromarray(np.repeat(_g[:, None], W, 1).astype(np.uint8), "L"))
 def texto(t):
     if t >= FIM_A: return cartao_final(t)

@@ -5,11 +5,15 @@ CORTE = dict(limiar=13, pausa=0.30, folga_in=0.12, folga_out=0.10, borda=14, bor
 SEG = [
     ("JA", 4.35, 7.30),      # os filhos de Deus são guiados pelo Espírito (gancho)
     ("JA", 15.70, 29.60),    # o fato de você ser guiado por Ele... paz... lugar de segurança
-    ("JR", 1.15, 10.30),     # se nós não desenvolvermos o hábito de ouvir a voz do Espírito Santo...
+    ("JR", 1.15, 6.20),      # se nós não desenvolvermos o hábito de ouvir a voz do Espírito Santo, nós vamos
+    ("JR", 6.55, 10.30),     # (sem o "ouvir" repetido) entrar em muitas situações...
     ("JR", 12.60, 18.40),    # se a gente não desenvolver o hábito de ouvir a voz de Deus... é simples
     ("JR", 24.25, 25.95),    # ouvir a voz de Deus é simples
-    ("JR", 154.45, 166.00),  # é o Espírito Santo que te convence... não sou eu
+    ("JR", 127.80, 140.45),  # mesmo assim o Senhor não desiste de nós... buscando seus filhos... enviou o Espírito Santo
+    ("JR", 154.45, 166.00),  # é o Espírito Santo que te convence
     ("JR", 166.00, 173.30),  # Ele tem o poder de fazer você lembrar
-    ("JR", 173.85, 183.30),  # desfazer toda obra do mal... deixou esse Consolador... Ele não nos deixou
+    ("JR", 173.85, 177.20),  # desfazer toda obra do mal
+    ("JR", 140.95, 149.30),  # Jesus morreu, ressuscitou, deixou o Consolador... não vou deixar vocês órfãos
+    ("JR", 181.95, 183.35),  # Ele não nos deixou. (final)
 ]
 SAIDA = (1620, 2880)

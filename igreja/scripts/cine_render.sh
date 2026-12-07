@@ -9,7 +9,7 @@ python3 $SC/${CINE:-cine_edicao.py} $B $P $R $M imagem | ffmpeg -v error -y -f r
   -c:v libx264 -crf 14 -preset fast -pix_fmt yuv420p $TMP/img.mp4
 # 2) textos por cima + voz
 python3 $SC/${CINE:-cine_edicao.py} $B $P $R $M texto | ffmpeg -v error -y -i $TMP/img.mp4 -f rawvideo -pix_fmt rgba -s 1080x1920 -r 30 -i - -i $B \
-  -filter_complex "[0:v][1:v]overlay=0:0,format=yuv420p[v];[2:a]loudnorm=I=-14:TP=-1.5:LRA=9,apad,atrim=0:$D,afade=t=out:st=$(python3 -c "print($D-1.2)"):d=1.2[a]" \
+  -filter_complex "[0:v][1:v]overlay=0:0,format=yuv420p[v];[2:a]${AF:-loudnorm=I=-14:TP=-1.5:LRA=9},apad,atrim=0:$D,afade=t=out:st=$(python3 -c "print($D-1.2)"):d=1.2[a]" \
   -map "[v]" -map "[a]" -t $D -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart $OUT
 # 3) versão com trilha de teste (piano/pad suave gerado aqui, bem baixo)
