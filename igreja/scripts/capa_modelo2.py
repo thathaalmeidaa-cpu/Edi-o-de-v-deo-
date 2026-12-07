@@ -76,7 +76,7 @@ X = 90
 t = Image.new("RGBA", (W, 620), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
 espacado(d, X + 6, 20, CIMA, IL(46), BRANCO, 16, centro=False)
 sz = 140
-while max(d.textlength(L1, font=SERIF_I(sz)), d.textlength(L2, font=SERIF_I(sz))) > 760: sz -= 6
+while max(d.textlength(L1, font=SERIF_I(sz)), d.textlength(L2, font=SERIF_I(sz))) > int(os.environ.get("MAXW", 760)): sz -= 6
 d.text((X, 140), L1, font=SERIF_I(sz), fill=AZUL_LUZ)
 linhas = 2 if L2.strip() else 1   # L2 vazio = título de uma linha só
 if linhas == 2: d.text((X, 140 + int(sz * 1.14)), L2, font=SERIF_I(sz), fill=AZUL_LUZ)
