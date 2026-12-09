@@ -12,11 +12,11 @@ for box in ((300, 912, 480, 956), (760, 830, 900, 872)):
 src = src.resize((1080, 1920), Image.LANCZOS)
 im = cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR) if False else None
 import numpy as np
-im = retoque(cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR), forca=0.6)
+im = retoque(cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR), forca=0.3, sigma=18)
 img = Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)).convert("RGBA")
 sombra(img, top_strength=60, top_h=200, bot_from=1020, bot_strength=242)
 pill(img, "FORMANDAS", 1150)
 centered(img, text_runs_c(parse("Curso de"), 92), 1240)
 centered(img, text_runs_c(parse("*Extensão de Cílios*"), 100), 1340)
 
-img.convert("RGB").save(C + "capa_turma_dezembro.jpg", quality=95); print("ok")
+img.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=2)).save(C + "capa_turma_dezembro.jpg", quality=98, subsampling=0); print("ok")

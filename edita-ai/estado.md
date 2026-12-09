@@ -108,3 +108,4 @@
 - v8: cartões brancos com objetos no ANTES: Rímel (1,9-5,0 s, canto sup. esq.) e Cílios postiços (5,1-9,2 s, lado dir.), entram com pop e levam X vermelho 1,2 s depois. scripts/v8_objetos.py. Imagens dos objetos (rímel com marca) enviadas por ela; avisada sobre marca.
 - capas/capa_turma_dezembro.jpg (07/12): FORMANDAS · Curso de Extensão de Cílios · 'Turma de dezembro · Certificado'; nomes das 2 alunas desfocados; texto em y 1150-1555 (abaixo dos certificados). capas_reels.py agora só gera capas sob __main__ (import seguro).
 - capa_turma_dezembro: removida a linha 'Turma de dezembro · Certificado' (só FORMANDAS + Curso de Extensão de Cílios).
+- capa_turma_dezembro: ela notou perda de qualidade → retoque reduzido (0,3/18), nitidez (unsharp 1,4/70) e JPEG 98 sem subamostragem. PADRÃO capas com foto: retoque leve 0,3 + nitidez + qualidade 98.
