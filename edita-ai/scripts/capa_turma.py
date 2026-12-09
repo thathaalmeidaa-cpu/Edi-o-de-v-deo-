@@ -18,5 +18,5 @@ sombra(img, top_strength=60, top_h=200, bot_from=1020, bot_strength=242)
 pill(img, "FORMANDAS", 1150)
 centered(img, text_runs_c(parse("Curso de"), 92), 1240)
 centered(img, text_runs_c(parse("*Extensão de Cílios*"), 100), 1340)
-sub(img, "Turma de dezembro · Certificado", 1555)
+
 img.convert("RGB").save(C + "capa_turma_dezembro.jpg", quality=95); print("ok")
