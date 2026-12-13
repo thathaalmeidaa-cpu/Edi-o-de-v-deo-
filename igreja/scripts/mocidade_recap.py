@@ -51,8 +51,6 @@ CLIPS = [
     ("v", V("IMG_7162.mov"), 172.8, 7.0, "fala", None),
     ("v", V("IMG_7162.mov"), 207.0, 4.0, "fala", None),
     ("v", V("ad4f.mp4"), 8.0, 3.4, "amb", ("", "açaí")),
-    ("v", V("IMG_7164.mov"), 0.0, 3.2, "amb", ("", "cansados e felizes")),
-    ("v", V("IMG_7163.mov"), 0.8, 2.0, "amb", None),
 ]
 FIM = 5.0   # cartão final (versículo do cartão do evento + logo)
 

@@ -171,3 +171,6 @@
 - Usados: torta1 17.0s (contagem "5,4,3… Belém") e 28.0s (limpando o creme), torta3 4.6s (acerto + cara de creme), torta2 15.6s ("só colocar e esfregar"), intercalados com IMG_7135.
 - Evitar: torta3 0–2.5s (palavrão), torta3 ~8.0s e torta1 24–28s (biquíni de perto), torta4 inteiro (filmado por trás), torta2 0–13s (conversa pessoal).
 - Saída 87.4s, 2-pass 3400k → 39.2 MB.
+
+## v12 — Mocidade v5
+- Removida a parte "cansados e felizes" (IMG_7164 + IMG_7163, jovens deitados) a pedido: estranho para o perfil da igreja. Termina no açaí → cartão final. 82.2s, 36.9 MB.
