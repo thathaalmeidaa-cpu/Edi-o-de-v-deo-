@@ -165,3 +165,9 @@
 - Evitei closes de roupa de banho (7143 fora).
 - v2 (pedido dela): rótulos só com o nome do momento (café da manhã, piscina, quiz bíblico, brincadeira, oração, almoço, dinâmica, açaí, cansados e felizes), sem "PRIMEIRO,/DEPOIS,". NÃO foi bingo, foi uma DINÂMICA (7158/7162). Tirado o rótulo "com prêmios".
 - v3: + torta na cara (7135: 4.6 pega a fruta, 7.6 "errou", 0.0 rosto com creme, correria 12.6/17.4/33.0 com o prato) e + dinâmica = brincadeira de roubar presente (7162: 172.8 "Ela roubou meu! Não acredito!", 207 "Acabou!"). ATENÇÃO: 7162 tem palavrão em ~40 s e ~203 s — não usar. Saiu 7122 e foto 7126. 77,7 s, 39,6 MB (2 passadas 3900k).
+
+## v11 — Mocidade Forte Conect v4
+- 5 vídeos novos de torta na cara no Drive (renomeados localmente torta1..5.mp4, 478x850 com áudio).
+- Usados: torta1 17.0s (contagem "5,4,3… Belém") e 28.0s (limpando o creme), torta3 4.6s (acerto + cara de creme), torta2 15.6s ("só colocar e esfregar"), intercalados com IMG_7135.
+- Evitar: torta3 0–2.5s (palavrão), torta3 ~8.0s e torta1 24–28s (biquíni de perto), torta4 inteiro (filmado por trás), torta2 0–13s (conversa pessoal).
+- Saída 87.4s, 2-pass 3400k → 39.2 MB.
