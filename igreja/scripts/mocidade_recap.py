@@ -25,26 +25,26 @@ F = lambda n: os.path.join(M, "fotos", n)
 CLIPS = [
     ("v", V("IMG_7133.mov"), 0.0, 2.6, "amb", "abertura"),
     ("f", F("IMG_7159_c.jpg"), 0, 2.0, ("de", V("IMG_7133.mov"), 2.6), None),
-    ("v", V("IMG_7121.mov"), 1.2, 2.8, "amb", ("PRIMEIRO,", "café da manhã")),
+    ("v", V("IMG_7121.mov"), 1.2, 2.8, "amb", ("", "café da manhã")),
     ("v", V("IMG_7123.mov"), 0.2, 2.0, "amb", None),
     ("v", V("IMG_7122.mov"), 1.0, 2.0, "amb", None),
-    ("v", V("IMG_7124.mov"), 0.3, 2.3, "amb", ("DEPOIS,", "piscina")),
+    ("v", V("IMG_7124.mov"), 0.3, 2.3, "amb", ("", "piscina")),
     ("f", F("IMG_7129_c.jpg"), 0, 1.6, ("de", V("IMG_7124.mov"), 2.6), None),
     ("v", V("IMG_7169.mov"), 0.5, 2.0, "amb", None),
     ("f", F("IMG_7126_c.jpg"), 0, 1.6, ("de", V("IMG_7169.mov"), 2.5), None),
-    ("v", V("IMG_7135.mov"), 7.6, 2.8, "fala", ("TEVE QUIZ", "bíblico")),
+    ("v", V("IMG_7135.mov"), 7.6, 2.8, "fala", ("", "quiz bíblico")),
     ("v", V("IMG_7135.mov"), 16.0, 2.6, "amb", None),
-    ("v", V("IMG_7132.mov"), 0.5, 2.4, "amb", ("E MUITA", "brincadeira")),
-    ("v", V("IMG_7141.mov"), 0.0, 3.3, "fala", ("ANTES DO ALMOÇO,", "oração")),
-    ("f", F("IMG_7154_c.jpg"), 0, 1.6, ("de", V("IMG_7139.mov"), 0.0), ("E CLARO,", "almoço")),
+    ("v", V("IMG_7132.mov"), 0.5, 2.4, "amb", ("", "brincadeira")),
+    ("v", V("IMG_7141.mov"), 0.0, 3.3, "fala", ("", "oração")),
+    ("f", F("IMG_7154_c.jpg"), 0, 1.6, ("de", V("IMG_7139.mov"), 0.0), ("", "almoço")),
     ("v", V("IMG_7139.mov"), 0.6, 2.4, "amb", None),
     ("v", V("IMG_7142.mov"), 0.2, 2.2, "amb", None),
     ("v", V("IMG_7140.mov"), 0.0, 2.2, "fala", None),
-    ("v", V("IMG_7158.mov"), 0.3, 2.4, "amb", ("À TARDE,", "bingo")),
+    ("v", V("IMG_7158.mov"), 0.3, 2.4, "amb", ("", "dinâmica")),
     ("v", V("IMG_7162.mov"), 0.0, 3.4, "fala", None),
-    ("f", F("IMG_7160_c.jpg"), 0, 1.6, ("de", V("IMG_7162.mov"), 3.4), ("COM", "prêmios")),
-    ("v", V("ad4f.mp4"), 8.0, 3.4, "amb", ("PRA FECHAR,", "açaí")),
-    ("v", V("IMG_7164.mov"), 0.0, 3.2, "amb", ("NO FIM DO DIA…", "cansados e felizes")),
+    ("f", F("IMG_7160_c.jpg"), 0, 1.6, ("de", V("IMG_7162.mov"), 3.4), None),
+    ("v", V("ad4f.mp4"), 8.0, 3.4, "amb", ("", "açaí")),
+    ("v", V("IMG_7164.mov"), 0.0, 3.2, "amb", ("", "cansados e felizes")),
     ("v", V("IMG_7163.mov"), 0.8, 2.0, "amb", None),
 ]
 FIM = 5.0   # cartão final (versículo do cartão do evento + logo)
@@ -99,7 +99,7 @@ _cache = {}
 def rotulo(cima, baixo):
     if (cima, baixo) not in _cache:
         im = Image.new("RGBA", (W, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        espacado(d, W / 2, 30, cima, IL(40), BRANCO, 10)
+        if cima: espacado(d, W / 2, 30, cima, IL(40), BRANCO, 10)
         sz = 110
         while d.textlength(baixo, font=SERIF_I(sz)) > 940: sz -= 4
         d.text((W / 2, 165), baixo, font=SERIF_I(sz), fill=AZUL_LUZ, anchor="mm")
