@@ -174,3 +174,6 @@
 
 ## v12 — Mocidade v5
 - Removida a parte "cansados e felizes" (IMG_7164 + IMG_7163, jovens deitados) a pedido: estranho para o perfil da igreja. Termina no açaí → cartão final. 82.2s, 36.9 MB.
+
+## v13 — Mocidade v6
+- Torta na cara sem repetição: um trecho por vídeo, focado no momento da tortada (torta3 5.8, torta1 25.9, torta4 12.4, torta2 15.9). Quiz bíblico = só IMG_7135 4.6 (3s). 68.3s.
