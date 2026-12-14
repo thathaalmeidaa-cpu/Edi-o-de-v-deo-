@@ -31,7 +31,7 @@ for i, f in enumerate(ler([])):
         a = f.astype(np.float32); lum = a.max(2, keepdims=True) / 255
         mn = a.min(2)
         if t < TF:   # entrada escura com fade: limiar relativo ao brilho do próprio texto
-            pk = max(np.percentile(mn[soft > 0.9], 98), 8.0); w = soft * np.clip((mn - 0.45 * pk) / (0.35 * pk), 0, 1)
+            pk = max(np.percentile(mn[soft > 0.9], 98), 8.0); w = soft * np.clip((mn - 0.15 * pk) / (0.2 * pk), 0, 1)
         else: w = soft * np.clip((mn - 165) / 55, 0, 1)
         w = w[..., None]; f = np.clip(a * (1 - w) + lum * AZ * w, 0, 255).astype(np.uint8)
     enc.stdin.write(f.tobytes())
