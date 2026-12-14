@@ -183,3 +183,4 @@
 - Novo script igreja/scripts/capa_titulo_centro.py: "CULTO DE" Inter Light espaçado + "Santa Ceia" Playfair itálico azul + linha + CIDADE FORTE, centralizado dentro da grade.
 - v14b: a Thaís queria o VÍDEO, não só a capa: título branco do CapCut ("Culto de SANTA CEIA" + "em memória de mim.") repintado em AZUL_LUZ com igreja/scripts/recolorir_titulo.py (máscara estática do texto, 0–5.6s, faixa y 650–1300, fade até 0.9s). Resto da edição intacto. Saída 12 Mbps, 37 MB.
 - v14c: só "SANTA CEIA" em azul (faixa y 930–1064); "Culto de" e "em memória de mim." ficam brancos. Entrada com fade: limiar relativo mais baixo (0.15/0.2 do pico) para o azul ficar uniforme.
+- v14d: capa cinematográfica (igreja/scripts/capa_cinema_centro.py): exposição 0.70, teal nas sombras/âmbar nas altas, bloom, desfoque em cima/embaixo (foco y .30), vinheta 1.25. Texto igual ao vídeo: "Culto de" branco, "Santa Ceia" azul, "EM MEMÓRIA DE MIM." branco.
