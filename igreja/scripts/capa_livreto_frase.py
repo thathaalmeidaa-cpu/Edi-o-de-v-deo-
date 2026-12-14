@@ -1,5 +1,5 @@
 """Capa cinematográfica para foto que já tem título (ex.: livreto Mocidade Forte Conect): foco no centro, bordas desfocadas, vinheta forte e frase em 2 linhas embaixo (branco + azul) sobre faixa escura.
-uso: python3 capa_livreto_frase.py FOTO SAIDA ZOOM CX CY"""
+uso: python3 capa_livreto_frase.py FOTO SAIDA ZOOM CX CY  (versão atual: só "Confraternização" em azul)"""
 import sys, os
 _m2 = "/home/user/Edi-o-de-v-deo-/igreja/scripts/capa_modelo2.py"; src = open(_m2).read()
 exec(src[:src.index("FOTO, OUT, CIMA")].replace("__file__", repr(_m2)))
@@ -19,11 +19,11 @@ a = 1 - (1 - a) * (1 - bl * 0.3)
 a += np.random.default_rng(7).normal(0, 0.016, a.shape[:2])[..., None]
 fr = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
 sombreado(fr, topo=0.16, base=0.34, vinheta=1.3)
-yy = np.arange(H, dtype=np.float32)[:, None]; band = np.exp(-((yy - 1660) / 150) ** 2) * np.ones((1, W)) * 0.62
+yy = np.arange(H, dtype=np.float32)[:, None]; band = np.exp(-((yy - 1630) / 150) ** 2) * np.ones((1, W)) * 0.62
 bm = Image.new("RGBA", (W, H), (6, 10, 22, 255)); bm.putalpha(Image.fromarray((band * 255).astype(np.uint8))); fr.alpha_composite(bm)
 t = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
-YB = 1585
-d.text((W / 2, YB), "Não é só sobre estar junto.", font=SERIF_I(62), fill=BRANCO, anchor="ma")
-d.text((W / 2, YB + 82), "É sobre caminhar junto.", font=SERIF_I(74), fill=AZUL_LUZ, anchor="ma")
+sz = 120; f = SERIF_I(sz)
+while d.textlength("Confraternização", font=f) > 900: sz -= 4; f = SERIF_I(sz)
+d.text((W / 2, 1560), "Confraternização", font=f, fill=AZUL_LUZ, anchor="ma")
 fr.alpha_composite(sombra(t, r=20, op=0.85), (-60, -60))
 fr.convert("RGB").save(OUT, quality=94); print("ok")

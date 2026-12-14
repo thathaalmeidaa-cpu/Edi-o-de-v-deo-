@@ -188,3 +188,4 @@
 ## v15 — Capa Mocidade (cinema)
 - capa_cinema_centro.py com IMG_7145 (mesa comprida sob o telhado, vista verde): "Mocidade Forte" branco + "Conect" azul + CONFRATERNIZAÇÃO. Legenda escolhida: opção 3 ("Não é só sobre estar junto. É sobre caminhar junto." + Sl 133:1).
 - v15b: capa com a foto do livreto IMG_7159 (capa_livreto_frase.py): sem repetir o título; frase da legenda embaixo ("Não é só sobre estar junto." branco / "É sobre caminhar junto." azul).
+- v15c: a Thaís pediu sem frase: só "Confraternização" (Playfair itálico azul) embaixo, dentro da grade.
