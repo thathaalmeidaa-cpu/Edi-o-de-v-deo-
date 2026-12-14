@@ -177,3 +177,7 @@
 
 ## v13 — Mocidade v6
 - Torta na cara sem repetição: um trecho por vídeo, focado no momento da tortada (torta3 5.8, torta1 25.9, torta4 12.4, torta2 15.9). Quiz bíblico = só IMG_7135 4.6 (3s). 68.3s.
+
+## v14 — Capa Culto de Santa Ceia
+- Vídeo já editado pela Thaís (Drive "Santa ceia", 24s, CapCut). Capa a partir do quadro 6.1s (mesa com pão/uvas, sem título nem transição), recorte zoom 1.14 cy .53 para tirar a marca CapCut.
+- Novo script igreja/scripts/capa_titulo_centro.py: "CULTO DE" Inter Light espaçado + "Santa Ceia" Playfair itálico azul + linha + CIDADE FORTE, centralizado dentro da grade.
