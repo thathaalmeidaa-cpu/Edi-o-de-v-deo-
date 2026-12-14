@@ -181,3 +181,4 @@
 ## v14 — Capa Culto de Santa Ceia
 - Vídeo já editado pela Thaís (Drive "Santa ceia", 24s, CapCut). Capa a partir do quadro 6.1s (mesa com pão/uvas, sem título nem transição), recorte zoom 1.14 cy .53 para tirar a marca CapCut.
 - Novo script igreja/scripts/capa_titulo_centro.py: "CULTO DE" Inter Light espaçado + "Santa Ceia" Playfair itálico azul + linha + CIDADE FORTE, centralizado dentro da grade.
+- v14b: a Thaís queria o VÍDEO, não só a capa: título branco do CapCut ("Culto de SANTA CEIA" + "em memória de mim.") repintado em AZUL_LUZ com igreja/scripts/recolorir_titulo.py (máscara estática do texto, 0–5.6s, faixa y 650–1300, fade até 0.9s). Resto da edição intacto. Saída 12 Mbps, 37 MB.
