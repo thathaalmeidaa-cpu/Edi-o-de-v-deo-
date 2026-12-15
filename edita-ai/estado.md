@@ -109,3 +109,4 @@
 - capas/capa_turma_dezembro.jpg (07/12): FORMANDAS · Curso de Extensão de Cílios · 'Turma de dezembro · Certificado'; nomes das 2 alunas desfocados; texto em y 1150-1555 (abaixo dos certificados). capas_reels.py agora só gera capas sob __main__ (import seguro).
 - capa_turma_dezembro: removida a linha 'Turma de dezembro · Certificado' (só FORMANDAS + Curso de Extensão de Cílios).
 - capa_turma_dezembro: ela notou perda de qualidade → retoque reduzido (0,3/18), nitidez (unsharp 1,4/70) e JPEG 98 sem subamostragem. PADRÃO capas com foto: retoque leve 0,3 + nitidez + qualidade 98.
+## v9 Fox (pasta Drive 'Vídeo fox', arquivos duplicados): 7228 (10,6 s) e 7230 (27 s) close aplicação c/ pinça e LED; 7232 (14,2 s) plano aberto aplicação + LED + tirando fita; 7234 (3,4 s) tirando fitas/olho fechado pronto; 7238 (6,3 s) resultado final olhos abertos, cliente com sardas; fotos 7235-7237 resultado. Todos sem fala. Roteiro de narração (~35 s) enviado; aguardando áudio dela.
