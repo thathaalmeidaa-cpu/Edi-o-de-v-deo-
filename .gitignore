@@ -45,3 +45,5 @@ edita-ai/v9/brutos/
 edita-ai/v9/*.jpg
 edita-ai/v9/ref/
 edita-ai/v9/transcr_*.json
+edita-ai/v9/base.mp4
+edita-ai/v9/p_*.png
