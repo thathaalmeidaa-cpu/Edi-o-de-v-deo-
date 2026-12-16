@@ -117,3 +117,4 @@
 - Mapeamento Fox CORRIGIDO: 6·7·8 (início→pouco antes do fim da íris) | 9 (meio, em volta do fim da íris) | 10·11·12 (de um pouco depois da íris até o final). Motion re-renderizado.
 ## v10 Brinde de Natal (pasta Drive 'Vídeo brinde Natal'): xícaras de vidro com adesivo 'Hoje é um bom dia'. v10/brinde_natal.mp4 (38,7 s, mudo, fades 0,35 s): 0 'FEITO POR MIM · Brinde de Natal' · 3,05 AS XÍCARAS · 6,7 O ADESIVO · 10,35 APLICAÇÃO (6x) · 18 ACABAMENTO (6x) · 25,65 PRONTA! · 28,5 xícaras prontas · 33,15 'ACHADINHOS SHOPEE · Links dos materiais na bio' + @. Script scripts/v10_brinde.py. Ela narra no app; link afiliado Shopee.
 - v10: ela NÃO quer textos/etiquetas neste vídeo → v10/brinde_natal_sem_texto.mp4 (só imagens + fades). PREFERÊNCIA: vídeos que ela narra = sem textos explicativos, salvo se pedir.
+- v10/brinde_natal_titulo.mp4: só o título 'Brinde de Natal' nos primeiros 3 s (SO_TITULO=1), resto sem texto.

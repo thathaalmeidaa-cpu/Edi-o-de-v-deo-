@@ -58,11 +58,15 @@ scr = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(scr)
 for y in range(0, 720): sd.line([(0, y), (W, y)], fill=(14, 9, 6, int(185 * (1 - y / 720) ** 1.3)))
 fimbg = Image.new("RGBA", (W, H), (0, 0, 0, 0)); fd = ImageDraw.Draw(fimbg)
 for y in range(H): fd.line([(0, y), (W, y)], fill=(20, 12, 8, int(200 * (1 - abs(y - 1000) / 1000) ** 0.8)))
+import os
+SO_TITULO = os.environ.get("SO_TITULO") == "1"
 def frame_at(t):
-    fr = scr.copy()
+    fr = scr.copy() if (not SO_TITULO or t < T0[1]) else Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if SO_TITULO and t >= T0[1]: return fr
     if t < T0[1]:
         p = ease(t / 0.4); a = min(p, (T0[1] - t) / 0.25)
-        place(fr, TOPO[0], W / 2, 230 - TOPO[1], max(0, a), dy=14 * (1 - p)); place(fr, TIT, W / 2, 300, max(0, a), dy=20 * (1 - p))
+        if not SO_TITULO: place(fr, TOPO[0], W / 2, 230 - TOPO[1], max(0, a), dy=14 * (1 - p))
+        place(fr, TIT, W / 2, 300, max(0, a), dy=20 * (1 - p))
     for a0, b0, (im, pad) in PILLS:
         if a0 <= t < b0:
             p = ease((t - a0) / 0.25); al = min(p, 1, (b0 - t) / 0.15); place(fr, im, W / 2, 300 - pad, al, dy=14 * (1 - p), scale=0.9 + 0.1 * p)
