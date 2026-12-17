@@ -126,3 +126,4 @@
 - v11d_ariel (v3): áudio com RNNoise (modelos/cb.rnnn) + EQ/de-esser/gate (v11d_audio.sh → vozn3.wav), termina no 'gostou ou não gostou?' (30.8s).
 - Ariel v4: ela não gostou do áudio v3 (RNNoise/gate) → tratamento leve (afftdn leve + EQ suave + compressor), v11e_audio.sh → vozn4.wav. Evitar RNNoise/gate na voz dela.
 - Ariel FINAL: áudio 'Novos Ariel.m4a' sem tratamento (só corta 2.95s do início + ganho/limiter), v11f_ariel.py → v11/cilios_ariel_final.mp4 (40.4s). Legenda até o fim, @ em y1730.
+- Capa Ariel: scripts/capa_ariel.py → v11/capa_ariel.jpg (foto cliente, gitignored v11/*.jpg). Pill VEM FAZER COMIGO 1170, título 1250.
