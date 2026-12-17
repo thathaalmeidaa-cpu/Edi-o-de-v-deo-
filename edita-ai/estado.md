@@ -125,3 +125,4 @@
 - v11c_ariel (v2): áudio novo Ariel.m4a (v11c_audio.py corta frase repetida + pausas → vozn2.wav, 37.5s), antes no início c/ card Ariel, depois só no final, 7318 desvirado; LED roxo na legenda.
 - v11d_ariel (v3): áudio com RNNoise (modelos/cb.rnnn) + EQ/de-esser/gate (v11d_audio.sh → vozn3.wav), termina no 'gostou ou não gostou?' (30.8s).
 - Ariel v4: ela não gostou do áudio v3 (RNNoise/gate) → tratamento leve (afftdn leve + EQ suave + compressor), v11e_audio.sh → vozn4.wav. Evitar RNNoise/gate na voz dela.
+- Ariel FINAL: áudio 'Novos Ariel.m4a' sem tratamento (só corta 2.95s do início + ganho/limiter), v11f_ariel.py → v11/cilios_ariel_final.mp4 (40.4s). Legenda até o fim, @ em y1730.
