@@ -72,11 +72,18 @@ def cur_caption(t):
 bot = Image.new("RGBA", (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bot)
 for y in range(1300, H): bd.line([(0, y), (W, y)], fill=(14, 9, 6, int(190 * ((y - 1300) / (H - 1300)) ** 1.1)))
 T_ARR = 37.0
+def _card():
+    art = Image.open(V + "ariel.png").convert("RGBA"); art.thumbnail((250, 250), Image.LANCZOS)
+    c = Image.new("RGBA", (280, 280), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    d.rounded_rectangle((0, 0, 279, 279), radius=30, fill=(253, 249, 245, 245), outline=NUDE, width=4)
+    c.alpha_composite(art, ((280 - art.width) // 2, (280 - art.height) // 2)); return shadow(c, r=16, op=0.4)
+CARD = _card()
 def frame_at(t):
     fr = bot.copy()
     if t < 3.2:
-        fr.alpha_composite(A0.scr); p = ease(t / 0.4); a = max(0, min(p, (3.2 - t) / 0.25))
-        place(fr, A0.TOPO[0], W / 2, 210 - A0.TOPO[1], a, dy=14 * (1 - p)); place(fr, A0.TIT, W / 2, 260, a, dy=20 * (1 - p))
+        fr.alpha_composite(A0.scr); fr.alpha_composite(A0.scr); p = ease(t / 0.4); a = max(0, min(p, (3.2 - t) / 0.25))
+        place(fr, CARD[0], W / 2, 50 - CARD[1], a, scale=0.85 + 0.15 * p)
+        place(fr, A0.TOPO[0], W / 2, 355 - A0.TOPO[1], a, dy=14 * (1 - p)); place(fr, A0.TIT, W / 2, 395, a, dy=20 * (1 - p))
     c = cur_caption(t)
     if c is not None and t < T_ARR: place(fr, c, W / 2, 1580)
     if t >= T_ARR:
