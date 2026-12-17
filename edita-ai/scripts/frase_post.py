@@ -33,3 +33,5 @@ B = 118
 post([("Até aqui", B, 0, None), ("o Senhor", B, 0, None), ("nos ajudou.", B, 0, None),
       ("1 Samuel 7:12", 44, 18, PFI(44)),
       ("Não pare!", 80, 70, None), ("Até se orgulhar de você.", 80, 0, None)], "frase_gratidao_dezembro.jpg")
+post([("Até aqui", 130, 0, None), ("o Senhor", 130, 0, None), ("nos ajudou.", 130, 0, None),
+      ("1 Samuel 7:12", 48, 24, PFI(48))], "frase_gratidao_versiculo.jpg")
