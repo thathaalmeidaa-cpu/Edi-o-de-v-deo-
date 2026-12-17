@@ -129,3 +129,4 @@
 - Capa Ariel: scripts/capa_ariel.py → v11/capa_ariel.jpg (foto cliente, gitignored v11/*.jpg). Pill VEM FAZER COMIGO 1170, título 1250.
 - Ariel antes/depois: scripts/ariel_antes_depois.py → v11/ba/ariel_antes_depois.jpg (modelo post2 lifting, DEPOIS em cima). v11/ba/ gitignored.
 - Ariel antes/depois V2: rostos inteiros lado a lado (DEPOIS à esquerda), título embaixo → ariel_antes_depois_rosto.jpg
+- Capa Ariel: tirou pill VEM FAZER COMIGO; só 'Cílios Efeito Ariel' (104) em y1230.

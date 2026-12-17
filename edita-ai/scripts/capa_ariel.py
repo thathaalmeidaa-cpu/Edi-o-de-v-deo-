@@ -9,6 +9,5 @@ src = Image.open(V + "capa_foto.jpg").convert("RGB").resize((1080, 1964), Image.
 im = retoque(cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR), forca=0.3, sigma=18)
 img = Image.fromarray(cv2.cvtColor(im, cv2.COLOR_BGR2RGB)).convert("RGBA")
 sombra(img, top_strength=0, top_h=0, bot_from=1000, bot_strength=242)
-pill(img, "VEM FAZER COMIGO", 1170)
-centered(img, tr("Cílios Efeito *Ariel*", 100), 1250)
+centered(img, tr("Cílios Efeito *Ariel*", 104), 1230)
 img.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1.4, percent=70, threshold=2)).save(V + "capa_ariel.jpg", quality=98, subsampling=0); print("ok")
