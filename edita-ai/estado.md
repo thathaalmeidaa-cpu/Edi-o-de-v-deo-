@@ -132,3 +132,4 @@
 - Capa Ariel: tirou pill VEM FAZER COMIGO; só 'Cílios Efeito Ariel' (104) em y1230.
 - Capa Ariel: 2 linhas — 'Cílios Efeito' (100, y1120) + 'Ariel' itálico caramelo (128, y1225).
 - Post gratidão dezembro (sugestão Muse): scripts/post_gratidao.py → capas/post_gratidao_dezembro.jpg, foto turma (nomes desfocados) + 1 Sm 7:12, feed 4:5.
+- MODELO DE FRASE dela (posts só texto): fundo creme, logo topo direita c/ linha à esquerda, linha embaixo à direita, serifa condensada marrom centralizada. scripts/frase_post.py (post(blocos, nome)); fonte fontes/pf_var.ttf. 1º: capas/frase_gratidao_dezembro.jpg (1 Sm 7:12 + Não pare!).
