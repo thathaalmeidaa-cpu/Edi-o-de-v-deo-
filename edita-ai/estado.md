@@ -131,3 +131,4 @@
 - Ariel antes/depois V2: rostos inteiros lado a lado (DEPOIS à esquerda), título embaixo → ariel_antes_depois_rosto.jpg
 - Capa Ariel: tirou pill VEM FAZER COMIGO; só 'Cílios Efeito Ariel' (104) em y1230.
 - Capa Ariel: 2 linhas — 'Cílios Efeito' (100, y1120) + 'Ariel' itálico caramelo (128, y1225).
+- Post gratidão dezembro (sugestão Muse): scripts/post_gratidao.py → capas/post_gratidao_dezembro.jpg, foto turma (nomes desfocados) + 1 Sm 7:12, feed 4:5.
