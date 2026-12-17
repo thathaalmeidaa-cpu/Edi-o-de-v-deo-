@@ -49,3 +49,24 @@ x = W1 - M - 6
 for ch in reversed("@THAISALMEIDAABEAUTY"): x -= d.textlength(ch, font=f_lab); d.text((x, 1290), ch, font=f_lab, fill=CARAMELO); x -= 6
 p.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2)).save(D + "ariel_antes_depois.jpg", quality=97, subsampling=0)
 print("ok")
+
+# ---------- V2: rostos inteiros lado a lado, DEPOIS primeiro, título embaixo ----------
+v = Image.new("RGBA", (W1, H1), CREME + (255,)); d = ImageDraw.Draw(v)
+logo = Image.open("/home/user/Edi-o-de-v-deo-/edita-ai/feedback/capa_antiga.jpg").crop((690, 15, 1005, 112))
+v.paste(logo, ((W1 - logo.width) // 2, 26))
+pw, ph, gap, top = 495, 900, 30, 150
+for k, (im, lab) in enumerate(((B, "DEPOIS"), (A, "ANTES"))):
+    cw, ch = im.size; y0 = min(int(ch * 0.10), ch - int(cw * 0.88 * ph / pw)); crop = im.crop((int(cw * 0.06), y0, int(cw * 0.94), y0 + int(cw * 0.88 * ph / pw)))
+    ph_img = rounded(crop.resize((pw, ph), Image.LANCZOS), 30)
+    sh = Image.new("RGBA", (pw + 80, ph + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((40, 48, 40 + pw, 48 + ph), radius=30, fill=(80, 50, 30, 60))
+    x0 = (W1 - 2 * pw - gap) // 2 + k * (pw + gap)
+    v.alpha_composite(sh.filter(ImageFilter.GaussianBlur(18)), (x0 - 40, top - 40)); v.alpha_composite(ph_img, (x0, top))
+    pl = pill(lab, MARROM if k == 0 else NUDE, NUDE if k == 0 else MARROM); v.alpha_composite(pl, (x0 + (pw - pl.width) // 2, top + ph - pl.height - 24))
+d = ImageDraw.Draw(v)
+t1, t2 = "Cílios Efeito ", "Ariel"
+w = d.textlength(t1, font=PF(84)) + d.textlength(t2, font=PFI(92)); x = (W1 - w) / 2
+d.text((x, 1170), t1, font=PF(84), fill=MARROM, anchor="ls"); d.text((x + d.textlength(t1, font=PF(84)), 1170), t2, font=PFI(92), fill=CARAMELO, anchor="ls")
+d.line([(380, 1210), (W1 - 380, 1210)], fill=NUDE, width=3)
+d.text((W1 / 2, 1262), "@thaisalmeidaabeauty", font=IN("SemiBold", 30), fill=CARAMELO, anchor="mm")
+v.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2)).save(D + "ariel_antes_depois_rosto.jpg", quality=97, subsampling=0)
+print("v2 ok")
