@@ -1,4 +1,4 @@
-"""Corte curto cinematográfico · Denis Aguiar (série "Não tenha medo do diabo").
+"""Corte curto cinematográfico · Denis Aguilar (série "Não tenha medo do diabo").
 O vídeo do Drive (464x832, 4:36) só tem fala limpa no começo (0–13s) e no fim (262.9–276s); o meio está abafado.
 uso: python3 denis_curto.py ORIGINAL.mp4 PALAVRAS.json SAIDA.mp4"""
 import sys, os, json, subprocess
@@ -72,7 +72,7 @@ def abertura(t):
     if t > 3.2: return None
     al = smooth(t / 0.5) * (1 - smooth((t - 2.6) / 0.6))
     im = Image.new("RGBA", (W, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    espacado(d, W / 2, 200, "DENIS AGUIAR", IL(36), BRANCO, 12)
+    espacado(d, W / 2, 200, "DENIS AGUILAR", IL(36), BRANCO, 12)
     return sombra(im, r=16, op=0.75), al
 def cartao(p):
     fr = Image.new("RGBA", (W, H), (0, 0, 0, int(255 * smooth(p / 0.6))))
