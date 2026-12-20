@@ -14,20 +14,20 @@ def bt(k): return round(FASE + k * BPM_T, 3)            # tempo da batida k
 # (início, fim, zoom_ini, zoom_fim, âncora(t, x, y) ou None = quadro fixo no centro)
 PLANOS = [
     (0.0,     bt(3),  1.55, 1.80, (0.3, 0.57, 0.42)),   # ministra, plano médio
-    (bt(3),   bt(5),  2.55, 2.80, (3.0, 0.59, 0.36)),   # ministra, close (rosto + microfone)
+    (bt(3),   bt(5),  2.20, 2.35, (3.0, 0.59, 0.36)),   # ministra, close (rosto + microfone)
     (bt(5),   bt(8),  1.05, 1.10, None),                # aberto: câmera passa para o teclado
-    (bt(8),   bt(10), 3.90, 4.20, (7.0, 0.44, 0.505)),   # DETALHE mãos no teclado
+    (bt(8),   bt(10), 2.17, 2.35, (7.0, 0.44, 0.505)),   # DETALHE mãos no teclado
     (bt(10),  bt(12), 1.30, 1.42, (8.5, 0.47, 0.44)),   # teclado + vozes
     (bt(12),  bt(15), 1.05, 1.08, None),                # aberto: volta para a ministra e segue para a banda
-    (bt(15),  bt(17), 3.60, 3.90, (13.0, 0.60, 0.50)),  # DETALHE mão no violão
-    (bt(17),  bt(19), 3.40, 3.70, (15.6, 0.45, 0.47)),  # DETALHE baixo
+    (bt(15),  bt(17), 2.17, 2.35, (13.0, 0.60, 0.50)),  # DETALHE mão no violão
+    (bt(17),  bt(19), 2.17, 2.35, (15.6, 0.45, 0.47)),  # DETALHE baixo
     (bt(19),  bt(21), 1.55, 1.70, (15.6, 0.30, 0.44)),  # violão + baixo
     (bt(21),  bt(24), 1.35, 1.45, (19.8, 0.70, 0.46)),  # baixo + bateria
-    (bt(24),  bt(27), 3.70, 4.00, (19.8, 0.23, 0.45)),  # DETALHE violão
+    (bt(24),  bt(27), 2.17, 2.35, (19.8, 0.23, 0.45)),  # DETALHE violão
     (bt(27),  bt(30), 1.85, 2.15, (23.6, 0.43, 0.38)),  # violonista, plano médio fechado
-    (bt(30),  bt(32), 3.30, 3.55, (26.0, 0.80, 0.49)),  # DETALHE baixo
+    (bt(30),  bt(32), 2.20, 2.35, (26.0, 0.80, 0.49)),  # DETALHE baixo
     (bt(32),  bt(33), 1.05, 1.10, None),                # aberto (movimento)
-    (bt(33),  bt(35), 2.80, 3.10, (28.2, 0.62, 0.47)),  # DETALHE bateria
+    (bt(33),  bt(35), 2.17, 2.35, (28.2, 0.62, 0.47)),  # DETALHE bateria
     (bt(35),  bt(36), 1.05, 1.08, None),                # aberto: volta para a ministra
     (bt(36),  34.6,   1.40, 1.85, (32.5, 0.50, 0.45)),  # ministra, aproximação lenta até o fim
 ]
@@ -97,9 +97,9 @@ def camada(t):
 AF = "highpass=f=40,acompressor=threshold=-18dB:ratio=2:attack=20:release=200,loudnorm=I=-14:TP=-1.2:LRA=9"
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", IN,
     "-filter_complex", "[0:v]eq=contrast=1.07:saturation=0.9:gamma=0.97,colorbalance=bs=0.06:gs=0.01:rs=-0.03:rh=0.04:bh=-0.03,"
-    "vignette=angle=PI/5,noise=alls=5:allf=t,format=yuv420p[v];"
+    "vignette=angle=PI/5:mode=backward,format=yuv420p[v];"
     f"[1:a:0]{AF},afade=t=in:d=0.3,afade=t=out:st={DUR - 1.6:.2f}:d=1.6[a]",
-    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-b:v", "8500k", "-maxrate", "11000k", "-bufsize", "20M",
+    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-tune", "film", "-x264-params", "aq-mode=3",
     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
 for i, f in enumerate(ler(SW, SH, "rgb24", 3)):
     t = i / FPS
@@ -112,7 +112,7 @@ for i, f in enumerate(ler(SW, SH, "rgb24", 3)):
     x0 = min(max(cx * SW - cw / 2, 0), SW - cw); y0 = min(max(cy * SH - ch / 2, 0), SH - ch)
     crop = f[int(y0):int(y0 + ch), int(x0):int(x0 + cw)]
     out = cv2.resize(crop, (W, H), interpolation=cv2.INTER_AREA if z < 2 else cv2.INTER_LANCZOS4)
-    if z >= 2: out = cv2.addWeighted(out, 1.35, cv2.GaussianBlur(out, (0, 0), 1.6), -0.35, 0)
+    if z >= 1.9: out = cv2.addWeighted(out, 1.18, cv2.GaussianBlur(out, (0, 0), 1.2), -0.18, 0)
     ov = camada(t)
     if ov is not None:
         im = Image.fromarray(out).convert("RGBA"); im.alpha_composite(ov); out = np.asarray(im.convert("RGB"))

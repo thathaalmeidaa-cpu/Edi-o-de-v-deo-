@@ -198,3 +198,4 @@
 ## v17 — Louvor (edição multicâmera de 1 plano 4K)
 - Drive "Louvor" (34.5s, 2160x3840 em pé, câmera na mão passando por ministra → teclado/vozes → violão/baixo/bateria → ministra).
 - igreja/scripts/louvor_multicam.py: cortes na batida (~72 BPM, fase 0.21s), 17 planos com zoom lento; closes de teclado, violão, baixo e prato/bateria com rastreio por template (cv2) para acompanhar o músico apesar do movimento da câmera; áudio original contínuo; título "CIDADE FORTE / Louvor" no começo; cartão final com logo nos últimos 2.3s.
+- v17b: "perdeu qualidade" → zoom máximo 2.35x (recorte ≥ ~920 px do 4K, quase sem ampliação), sem granulado, nitidez mais leve, master CRF 16 (80 MB) + entrega 2-pass 9000k (39.9 MB). Comparado no close do baixo: botões e cordas visíveis (antes borrado).
