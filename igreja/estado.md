@@ -194,3 +194,7 @@
 - Drive "Denis Aguiar" (464x832, 4:36). Fala limpa só em 0–13s e 262.9–276s; o meio (~13s–262s) está abafado (só graves, espectro corta ~3 kHz), o Whisper não entende nada → inaproveitável.
 - igreja/scripts/denis_curto.py: 3 trechos (0–7.05 autoridade no nome de Jesus / Jo 14:12; 10.5–12.95 veio cumprir um propósito; 262.95–276.1 tome a sua cruz… crucificar a vontade da carne), planos 1.35/1.6/1.45 com faixa da série no topo, crossfade 0.25, cor de cinema, legenda discreta com palavra atual azul, "DENIS AGUIAR" no começo, cartão final Lucas 9:23 + logo. 26.8s, 27 MB.
 - Nome correto: DENIS AGUILAR (não "Aguiar").
+
+## v17 — Louvor (edição multicâmera de 1 plano 4K)
+- Drive "Louvor" (34.5s, 2160x3840 em pé, câmera na mão passando por ministra → teclado/vozes → violão/baixo/bateria → ministra).
+- igreja/scripts/louvor_multicam.py: cortes na batida (~72 BPM, fase 0.21s), 17 planos com zoom lento; closes de teclado, violão, baixo e prato/bateria com rastreio por template (cv2) para acompanhar o músico apesar do movimento da câmera; áudio original contínuo; título "CIDADE FORTE / Louvor" no começo; cartão final com logo nos últimos 2.3s.
