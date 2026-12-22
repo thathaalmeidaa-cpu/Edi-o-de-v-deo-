@@ -32,7 +32,7 @@ PLANOS = [   # v3: sem nenhuma imagem repetida (material novo de 22/12)
     (59.60, ("f", "IMG_5377", 1.00, 1.06, 0)),      # uma igreja
     (60.60, ("f", "IMG_5402", 1.06, 1.00, 0)),      # uma família
     (61.60, ("f", "nova_ministracao", 1.00, 1.06, 0)),  # um propósito
-    (64.80, ("v", "IMG_5321.MOV", 0.0)),            # você também pode fazer parte
+    (64.80, ("v", "IMG_5321.MOV", 0.45)),           # você também pode fazer parte (pega o olhar dela p/ ele + os dois chamando)
 ]
 SHOTS = []; ini = 0.0
 for fim, pl in PLANOS:
