@@ -5,30 +5,33 @@ _a = sys.argv[1:]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quem_somos as Q
 # (fim do plano no tempo da narração, plano)   plano: ("v", arquivo, início) | ("f", foto, zoom_de, zoom_até, desloc_x)
-PLANOS = [
+PLANOS = [   # v3: sem nenhuma imagem repetida (material novo de 22/12)
     (3.40,  ("v", "IMG_5316.MOV", 0.4)),            # fachada · seja bem-vindo
     (6.25,  ("v", "IMG_5330.mov", 0.2)),            # porta · mais do que um lugar
     (8.50,  ("f", "IMG_5404", 1.00, 1.08, 0)),      # família
     (10.65, ("f", "IMG_5400", 1.08, 1.00, 0)),
-    (13.40, ("f", "foto_1a98", 1.00, 1.08, 0)),     # Palavra
-    (16.20, ("f", "foto_ad9d", 1.08, 1.00, 0)),
-    (18.95, ("f", "foto_37c4", 1.00, 1.08, 0)),
-    (21.80, ("f", "IMG_5324", 1.00, 1.08, 0)),      # amor
-    (24.80, ("f", "IMG_5382", 1.08, 1.00, 0)),
+    (13.65, ("v", "IMG_6826.MOV", 4.6)),            # Palavra: Bíblia erguida no púlpito
+    (16.25, ("f", "foto_1a98", 1.00, 1.08, 0)),
+    (18.95, ("f", "foto_ad9d", 1.08, 1.00, 0)),
+    (21.85, ("f", "IMG_5324", 1.00, 1.08, 0)),      # amor
+    (24.75, ("f", "IMG_5382", 1.08, 1.00, 0)),
     (27.70, ("f", "IMG_5405", 1.00, 1.08, 0)),
-    (30.60, ("v", "IMG_5339.MOV", 0.0)),            # Espírito Santo
-    (33.00, ("f", "IMG_5374", 1.08, 1.00, 0)),
-    (35.20, ("f", "nova_ministracao", 1.00, 1.08, 0)),
-    (37.40, ("f", "IMG_5377", 1.08, 1.00, 0)),
-    (40.30, ("f", "nova_homem_orando", 1.00, 1.08, 0)),  # testemunho
-    (43.60, ("f", "nova_grupo_orando", 1.08, 1.00, 0)),
-    (47.90, ("f", "IMG_5402", 1.00, 1.10, 0)),
-    (50.00, ("v", "IMG_5330.mov", 2.9)),            # servimos
-    (51.55, ("f", "IMG_5400", 1.00, 1.10, 30)),     # comunhão
-    (53.20, ("f", "IMG_5377", 1.00, 1.10, -30)),    # adoramos
-    (56.25, ("f", "IMG_5404", 1.10, 1.00, 0)),      # caminhamos juntos
-    (58.50, ("v", "IMG_5316.MOV", 2.6)),            # somos a Cidade Forte Church
-    (61.60, ("f", "IMG_5324", 1.10, 1.00, 0)),      # uma igreja, uma família, um propósito
+    (29.90, ("v", "IMG_6807.MOV", 0.0)),            # Espírito Santo: mãos levantadas
+    (32.80, ("v", "IMG_5339.MOV", 0.0)),
+    (35.10, ("v", "IMG_7687.MOV", 7.0)),            # ministração no louvor
+    (37.40, ("f", "IMG_5374", 1.08, 1.00, 0)),
+    (40.00, ("f", "nova_homem_orando", 1.00, 1.08, 0)),  # testemunho
+    (42.50, ("f", "n_IMG_7679", 1.08, 1.00, 0)),
+    (45.50, ("v", "IMG_7708.MOV", 4.4)),            # crianças orando de joelhos
+    (47.90, ("f", "n_IMG_7712", 1.00, 1.08, 0)),
+    (50.00, ("v", "IMG_7656.MOV", 0.0)),            # servimos (louvor, teclado)
+    (51.55, ("f", "nova_grupo_orando", 1.00, 1.10, 0)),  # comunhão
+    (53.20, ("f", "n_foto_cdc4", 1.10, 1.00, 0)),   # adoramos
+    (56.25, ("v", "IMG_7655.MOV", 5.0, 0.42)),      # caminhamos juntos (igreja cheia, horizontal recortado)
+    (58.50, ("v", "IMG_7687.MOV", 26.6)),           # somos a Cidade Forte (banda)
+    (59.60, ("f", "IMG_5377", 1.00, 1.06, 0)),      # uma igreja
+    (60.60, ("f", "IMG_5402", 1.06, 1.00, 0)),      # uma família
+    (61.60, ("f", "nova_ministracao", 1.00, 1.06, 0)),  # um propósito
     (64.80, ("v", "IMG_5321.MOV", 0.0)),            # você também pode fazer parte
 ]
 SHOTS = []; ini = 0.0
@@ -36,6 +39,21 @@ for fim, pl in PLANOS:
     d = round(fim - ini, 3)
     SHOTS.append(("v", pl[1], pl[2], d) if pl[0] == "v" else ("f", pl[1], d, pl[2], pl[3], pl[4])); ini = fim
 Q.SHOTS = SHOTS
+CX = {pl[1] + str(pl[2]): pl[3] for _, pl in PLANOS if pl[0] == "v" and len(pl) > 3}
+import subprocess
+from PIL import Image as _I
+def video_frames(shot):   # preenche 9:16 cortando (vídeos horizontais também), CX = posição do corte
+    _, arq, ini, d = shot; n = int(round(d * Q.FPS)); cx = CX.get(arq + str(ini), 0.5)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(ini), "-t", f"{d + 0.2:.2f}", "-i", os.path.join(Q.PASTA, "raw", arq),
+        "-vf", f"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920:(iw-1080)*{cx}:(ih-1920)/2,fps=30,eq=contrast=1.05:saturation=0.97",
+        "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    last = None
+    for i in range(n):
+        b = p.stdout.read(1080 * 1920 * 3)
+        if len(b) == 1080 * 1920 * 3: last = _I.frombytes("RGB", (1080, 1920), b)
+        yield last
+    p.kill()
+Q.video_frames = video_frames
 Q.TEMPOS = []; acc = 0
 for s in SHOTS:
     d = s[3] if s[0] == "v" else s[2]; Q.TEMPOS.append((acc, acc + d)); acc += d
