@@ -1,7 +1,8 @@
 """Post do Culto Visão (feed 4:5): foto horizontal do departamento no meio, fundo escuro, "CULTO VISÃO" + nome do
 departamento (Playfair itálico azul) em cima, frase + logo + CIDADE FORTE CHURCH embaixo.
 A FOTO FICA COMO ORIGINAL: sem filtro, sem granulado, sem nitidez extra e na resolução nativa (arte com a largura da foto).
-uso: python3 culto_visao.py FOTO SAIDA "Departamento" """
+uso: python3 culto_visao.py FOTO SAIDA "Departamento" [Y0]
+  foto mais alta que 16:9 (ex. 4:3): recorta só na altura para 16:9, a partir de Y0 (fração da altura; padrão 0.2). Sem redimensionar."""
 import sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
@@ -10,6 +11,9 @@ _g = {}; exec(_src[:_src.index("FOTO, OUT, CIMA")].replace("__file__", repr(_m2)
 IL, SERIF_I, BRANCO, AZUL = _g["IL"], _g["SERIF_I"], _g["BRANCO"], _g["AZUL_LUZ"]
 FOTO, OUT, NOME = sys.argv[1:4]
 foto = ImageOps.exif_transpose(Image.open(FOTO)).convert("RGB")
+if foto.height > foto.width * 0.5625 + 2:
+    hh = round(foto.width * 0.5625); y0 = min(round(foto.height * float(sys.argv[4] if len(sys.argv) > 4 else 0.2)), foto.height - hh)
+    foto = foto.crop((0, y0, foto.width, y0 + hh))
 W = foto.width; H = round(W * 1.25); k = W / 1080          # medidas pensadas em 1080 e escaladas por k
 K = lambda v: int(round(v * k))
 
