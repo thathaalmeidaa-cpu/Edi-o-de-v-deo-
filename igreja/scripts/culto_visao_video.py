@@ -13,26 +13,29 @@ IM = lambda s: ImageFont.truetype(_g["INTER"] + "Inter-Medium.otf", s)
 UP, FT, PAL = sys.argv[1:4]; PREV = sys.argv[5] if len(sys.argv) > 5 and sys.argv[4] == "prev" else None
 W, H, FPS = 1080, 1920, 30
 F = lambda n: os.path.join(UP, n)
-V0 = 6.2; A0 = 13.85          # a fala (áudio do 7756 a partir de A0) entra em V0 na linha do tempo
-VOZ = [(13.85, 43.85, V0), (0.55, 13.6, 36.3)]   # (início, fim no 7756, onde entra) -- 2º trecho cobre os departamentos
+V0 = 5.0; A0 = 13.85          # a fala (áudio do 7756 a partir de A0) entra em V0 na linha do tempo
+VOZ = [(13.85, 43.85, V0), (0.55, 13.6, 35.1)]   # (início, fim no 7756, onde entra) -- 2º trecho cobre os departamentos
 
 # (duração, tipo, parâmetros, texto)   v: (arquivo, início, velocidade, zoom, cx, cy)   f: foto 9:16   l: foto horizontal   arte / fim
 SEG = [
     (2.6, "arte", ("bd2e1336-image.jpg",), "inicio"),                            # abre com a arte 2027 (sem "Momento de Honra")
-    (1.8, "v", ("3bb774cf-IMG_7363.mp4", 0.6, 1.0, 1.0, .5, .5), None),          # brindes: canecas
-    (1.8, "v", ("3bb774cf-IMG_7363.mp4", 3.4, 1.0, 1.0, .5, .5), None),          # brindes: caixas
+    (1.2, "v", ("3bb774cf-IMG_7363.mp4", 0.8, 1.0, 1.0, .5, .5), None),          # brindes: canecas
+    (1.2, "v", ("3bb774cf-IMG_7363.mp4", 3.6, 1.0, 1.0, .5, .5), None),          # brindes: caixas
     (3.4, "v", ("5eea41b4-IMG_7756.mp4", 13.85, 1.0, 1.3, .52, .42), None),     # Deus sabe de tudo que a gente passou
     (3.0, "v", ("3bb774cf-IMG_7363.mp4", 17.5, 1.0, 1.0, .5, .5), None),        # Jesus foi fiel
-    (2.4, "v", ("3bb774cf-IMG_7363.mp4", 8.7, 1.0, 1.0, .5, .5), None),         # me lembro do dia
+    (2.4, "v", ("3bb774cf-IMG_7363.mp4", 51.2, 1.0, 1.0, .5, .5), None),        # me lembro do dia: diaconato orando
     (3.6, "f", ("befcc6e3-image.jpg",), None),                                  # chegamos e não tinha nada
-    (3.6, "v", ("3bb774cf-IMG_7363.mp4", 51.6, 1.0, 1.0, .5, .5), None),        # tínhamos uma palavra
+    (3.6, "v", ("3bb774cf-IMG_7363.mp4", 56.1, 1.0, 1.0, .5, .5), None),        # tínhamos uma palavra: pastor na palavra
     (3.1, "f", ("4765ec1a-image.jpg",), None),                                  # terra prometida
     (3.6, "v", ("1e82c775-IMG_7726.mov", 0.0, 0.5, 1.0, .5, .5), None),         # vamos crescer (câmera lenta)
     (2.7, "v", ("db9cc15b-IMG_7738.mp4", 0.0, 1.0, 1.0, .5, .5), None),         # palavra de Deus. Amém
     (4.6, "v", ("5eea41b4-IMG_7756.mp4", 39.25, 1.0, 1.3, .52, .42), None),     # aplausos + abraço
-] + [(1.5, "l", (os.path.join(FT, a),), n) for a, n in [
+    (2.2, "v", ("3bb774cf-IMG_7363.mp4", 95.2, 1.0, 1.0, .5, .5), None),        # Que o amor pelas pessoas cresça: irmãs orando abraçadas
+    (1.9, "v", ("3bb774cf-IMG_7363.mp4", 98.4, 1.0, 1.0, .5, .5), None),        # decisões: igreja adorando
+] + [(0.9, "l", (os.path.join(FT, a),), n) for a, n in [
     ("lideres.jpg", "Líderes e Ministros"), ("diaconato.jpg", "Diaconato"), ("musica.jpg", "Música"), ("midia.jpg", "Mídia"),
     ("celulas.jpg", "Células"), ("kids.jpg", "Kids"), ("cafe.jpg", "Cidade Café")]] + [
+    (2.0, "v", ("3bb774cf-IMG_7363.mp4", 89.6, 1.0, 1.0, .5, .5), None),        # continue fazendo tudo com amor: banda se abraçando
     (5.0, "arte", ("bd2e1336-image.jpg",), None),
     (3.0, "fim", None, None),
 ]
@@ -176,28 +179,43 @@ def base_frames():
         elif tipo == "arte": yield from ((k, f) for f in frames_horizontal(F(par[0]), n, y_foto=880 if txt == "inicio" else 640))
         else: yield from ((k, None) for _ in range(n))
 
+TR = 0.2   # (0.12 nos flashes dos departamentos)
+# transição "zoom blur": o plano que sai acelera para dentro e desfoca, o que entra chega desfocando e assentando
+def zoom_blur(im, e, sentido):
+    e = float(e)
+    if e <= 0.01: return im
+    z = 1 + 0.14 * e if sentido > 0 else 1 + 0.10 * e
+    cw, ch = W / z, H / z
+    im = im.resize((W, H), Image.BILINEAR, box=((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2))
+    pq = im.resize((W // 3, H // 3), Image.BILINEAR).filter(ImageFilter.GaussianBlur(7 * e)).resize((W, H), Image.BILINEAR)
+    im = Image.blend(im, pq, min(1, e * 1.6))
+    if e > 0.5: im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), 0.10 * (e - 0.5) * 2)
+    return im
 def compor(t, k, base, anterior):
     d, tipo, par, txt = SEG[k]; p = t - INI[k]
     if tipo == "fim": fr = fim_card(p)
     else:
+        tr = 0.12 if tipo == "l" else TR
+        if k > 0 and p < tr: base = zoom_blur(base, 1 - sm(p / tr), -1)
+        if k + 1 < len(SEG) and SEG[k + 1][1] != "fim" and p > d - tr: base = zoom_blur(base, sm((p - (d - tr)) / tr), 1)
         fr = base.convert("RGBA")
         if tipo in ("v", "f"): fr.alpha_composite(GRAD_LEG)
     if txt == "titulo":
         a = sm(p / 0.5) * (1 - sm((p - (d - 0.35)) / 0.35)); colar(fr, TIT, (W - TIT.width) // 2, 760 + 30 * (1 - sm(p / 0.6)), a)
     elif tipo == "l":
-        a = sm(p / 0.35) * (1 - sm((p - (d - 0.2)) / 0.2)); im = txt_dep(txt); colar(fr, im, (W - im.width) // 2, 300 + 20 * (1 - sm(p / 0.5)), a)
+        a = sm(p / 0.15) * (1 - sm((p - (d - 0.1)) / 0.1)); im = txt_dep(txt); colar(fr, im, (W - im.width) // 2, 300 + 20 * (1 - sm(p / 0.5)), a)
     elif txt == "inicio":
         colar(fr, ABER, (W - ABER.width) // 2, 330 + 25 * (1 - sm(p / 0.6)), sm(p / 0.5))
     elif tipo == "arte":
-        q = p - 2.75; colar(fr, VERS_IM, (W - VERS_IM.width) // 2, 1080 + 20 * (1 - sm(q / 0.6)), sm(q / 0.6))   # versículo entra quando a fala termina
+        q = p - 1.4; colar(fr, VERS_IM, (W - VERS_IM.width) // 2, 1080 + 20 * (1 - sm(q / 0.6)), sm(q / 0.6))   # versículo entra quando a fala termina
     if tipo != "fim": colar(fr, ASSIN, 0, 1745, 1)   # CIDADE FORTE CHURCH em todas as imagens
     leg = legenda(t)
     if leg is not None and tipo in ("v", "f"): colar(fr, leg, (W - leg.width) // 2, 1480, 1)
     elif leg is not None and tipo == "l": colar(fr, leg, (W - leg.width) // 2, 1330, 1)
     elif leg is not None and tipo == "arte" and txt != "inicio": colar(fr, leg, (W - leg.width) // 2, 1180, 1)
     # transição suave: mistura com o último quadro do plano anterior
-    if anterior is not None and p < 0.25 and k > 0:
-        fr = Image.blend(anterior.convert("RGBA"), fr, sm(p / 0.25))
+    if anterior is not None and p < 0.35 and tipo == "fim":
+        fr = Image.blend(anterior.convert("RGBA"), fr, sm(p / 0.35))
     return fr
 
 if __name__ == "__main__":
