@@ -205,4 +205,5 @@
 - A partir de agora usar SEMPRE "Cidade Forte Church" (e "CIDADE FORTE CHURCH" em caixa alta) em todas as postagens, capas, cartões finais e legendas — não só "Cidade Forte".
 ## Culto Visão (pedido 31/12)
 - Culto que honra os departamentos (Diaconato, Mídia, Cidade de Café, Música...). Ela vai mandar fotos: colocar o nome do departamento em cada foto com fundo na identidade visual (escuro cinematográfico, Playfair itálico azul + Inter Light espaçado, CIDADE FORTE CHURCH).
+- AJUSTE: ela achou que a foto perdeu qualidade → agora a FOTO FICA ORIGINAL (sem cor_cinema/granulado/nitidez, resolução nativa; arte com a largura da foto, ex. 2576x3220). Só o fundo é tratado. PADRÃO para fotos de pessoas em posts.
 - Feito (scripts/culto_visao.py FOTO SAIDA "Departamento"): post feed 1080x1350, fundo = foto desfocada bem escura puxada p/ azul, foto horizontal no meio com bordas esfumadas, "CULTO VISÃO" Inter Light espaçado + traço azul, nome em Playfair itálico AZUL_LUZ grande, frase "Obrigado por servir com excelência.", logo branca + CIDADE FORTE CHURCH. Enviados: Cidade Café, Música, Células. Ela vai mandar os outros departamentos.
