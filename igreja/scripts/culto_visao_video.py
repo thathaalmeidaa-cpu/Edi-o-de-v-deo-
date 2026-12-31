@@ -32,11 +32,13 @@ SEG = [
     (4.6, "v", ("5eea41b4-IMG_7756.mp4", 39.25, 1.0, 1.3, .52, .42), None),     # aplausos + abraço
     (2.2, "v", ("3bb774cf-IMG_7363.mp4", 95.2, 1.0, 1.0, .5, .5), None),        # Que o amor pelas pessoas cresça: irmãs orando abraçadas
     (1.9, "v", ("3bb774cf-IMG_7363.mp4", 98.4, 1.0, 1.0, .5, .5), None),        # decisões: igreja adorando
-] + [(0.9, "l", (os.path.join(FT, a),), n) for a, n in [
+    (1.7, "v", ("3bb774cf-IMG_7363.mp4", 48.5, 1.0, 1.0, .5, .5), None),        # recepção na entrada
+    (1.5, "v", ("3bb774cf-IMG_7363.mp4", 14.0, 1.0, 1.0, .5, .5), None),        # arco de balões
+] + [(1.2, "l", (os.path.join(FT, a),), n) for a, n in [
     ("lideres.jpg", "Líderes e Ministros"), ("diaconato.jpg", "Diaconato"), ("musica.jpg", "Música"), ("midia.jpg", "Mídia"),
     ("celulas.jpg", "Células"), ("kids.jpg", "Kids"), ("cafe.jpg", "Cidade Café")]] + [
-    (2.0, "v", ("3bb774cf-IMG_7363.mp4", 89.6, 1.0, 1.0, .5, .5), None),        # continue fazendo tudo com amor: banda se abraçando
-    (5.0, "arte", ("bd2e1336-image.jpg",), None),
+    (1.8, "v", ("3bb774cf-IMG_7363.mp4", 62.2, 1.0, 1.0, .5, .5), None),        # fila dos líderes com as caixas diante do telão
+    (4.6, "arte", ("bd2e1336-image.jpg",), None),
     (3.0, "fim", None, None),
 ]
 INI = np.cumsum([0] + [s[0] for s in SEG]); DUR = float(INI[-1])
@@ -207,7 +209,7 @@ def compor(t, k, base, anterior):
     elif txt == "inicio":
         colar(fr, ABER, (W - ABER.width) // 2, 330 + 25 * (1 - sm(p / 0.6)), sm(p / 0.5))
     elif tipo == "arte":
-        q = p - 1.4; colar(fr, VERS_IM, (W - VERS_IM.width) // 2, 1080 + 20 * (1 - sm(q / 0.6)), sm(q / 0.6))   # versículo entra quando a fala termina
+        q = p - 0.5; colar(fr, VERS_IM, (W - VERS_IM.width) // 2, 1080 + 20 * (1 - sm(q / 0.6)), sm(q / 0.6))   # versículo entra quando a fala termina
     if tipo != "fim": colar(fr, ASSIN, 0, 1745, 1)   # CIDADE FORTE CHURCH em todas as imagens
     leg = legenda(t)
     if leg is not None and tipo in ("v", "f"): colar(fr, leg, (W - leg.width) // 2, 1480, 1)
