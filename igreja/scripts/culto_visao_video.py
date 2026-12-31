@@ -13,12 +13,14 @@ IM = lambda s: ImageFont.truetype(_g["INTER"] + "Inter-Medium.otf", s)
 UP, FT, PAL = sys.argv[1:4]; PREV = sys.argv[5] if len(sys.argv) > 5 and sys.argv[4] == "prev" else None
 W, H, FPS = 1080, 1920, 30
 F = lambda n: os.path.join(UP, n)
-V0 = 2.6; A0 = 13.85          # a fala (áudio do 7756 a partir de A0) entra em V0 na linha do tempo
-VOZ = [(13.85, 43.85, V0), (0.55, 13.6, 33.0)]   # (início, fim no 7756, onde entra) -- 2º trecho cobre os departamentos
+V0 = 6.2; A0 = 13.85          # a fala (áudio do 7756 a partir de A0) entra em V0 na linha do tempo
+VOZ = [(13.85, 43.85, V0), (0.55, 13.6, 36.3)]   # (início, fim no 7756, onde entra) -- 2º trecho cobre os departamentos
 
 # (duração, tipo, parâmetros, texto)   v: (arquivo, início, velocidade, zoom, cx, cy)   f: foto 9:16   l: foto horizontal   arte / fim
 SEG = [
     (2.6, "arte", ("bd2e1336-image.jpg",), "inicio"),                            # abre com a arte 2027 (sem "Momento de Honra")
+    (1.8, "v", ("3bb774cf-IMG_7363.mp4", 0.6, 1.0, 1.0, .5, .5), None),          # brindes: canecas
+    (1.8, "v", ("3bb774cf-IMG_7363.mp4", 3.4, 1.0, 1.0, .5, .5), None),          # brindes: caixas
     (3.4, "v", ("5eea41b4-IMG_7756.mp4", 13.85, 1.0, 1.3, .52, .42), None),     # Deus sabe de tudo que a gente passou
     (3.0, "v", ("3bb774cf-IMG_7363.mp4", 17.5, 1.0, 1.0, .5, .5), None),        # Jesus foi fiel
     (2.4, "v", ("3bb774cf-IMG_7363.mp4", 8.7, 1.0, 1.0, .5, .5), None),         # me lembro do dia
@@ -28,10 +30,10 @@ SEG = [
     (3.6, "v", ("1e82c775-IMG_7726.mov", 0.0, 0.5, 1.0, .5, .5), None),         # vamos crescer (câmera lenta)
     (2.7, "v", ("db9cc15b-IMG_7738.mp4", 0.0, 1.0, 1.0, .5, .5), None),         # palavra de Deus. Amém
     (4.6, "v", ("5eea41b4-IMG_7756.mp4", 39.25, 1.0, 1.3, .52, .42), None),     # aplausos + abraço
-] + [(2.0, "l", (os.path.join(FT, a),), n) for a, n in [
+] + [(1.5, "l", (os.path.join(FT, a),), n) for a, n in [
     ("lideres.jpg", "Líderes e Ministros"), ("diaconato.jpg", "Diaconato"), ("musica.jpg", "Música"), ("midia.jpg", "Mídia"),
     ("celulas.jpg", "Células"), ("kids.jpg", "Kids"), ("cafe.jpg", "Cidade Café")]] + [
-    (4.2, "arte", ("bd2e1336-image.jpg",), None),
+    (5.0, "arte", ("bd2e1336-image.jpg",), None),
     (3.0, "fim", None, None),
 ]
 INI = np.cumsum([0] + [s[0] for s in SEG]); DUR = float(INI[-1])
@@ -181,17 +183,18 @@ def compor(t, k, base, anterior):
         fr = base.convert("RGBA")
         if tipo in ("v", "f"): fr.alpha_composite(GRAD_LEG)
     if txt == "titulo":
-        a = sm(p / 0.5) * (1 - sm((p - (d - 0.35)) / 0.35)); colar(fr, TIT, 0, 760 + 30 * (1 - sm(p / 0.6)), a)
+        a = sm(p / 0.5) * (1 - sm((p - (d - 0.35)) / 0.35)); colar(fr, TIT, (W - TIT.width) // 2, 760 + 30 * (1 - sm(p / 0.6)), a)
     elif tipo == "l":
-        a = sm(p / 0.35) * (1 - sm((p - (d - 0.2)) / 0.2)); colar(fr, txt_dep(txt), 0, 300 + 20 * (1 - sm(p / 0.5)), a)
+        a = sm(p / 0.35) * (1 - sm((p - (d - 0.2)) / 0.2)); im = txt_dep(txt); colar(fr, im, (W - im.width) // 2, 300 + 20 * (1 - sm(p / 0.5)), a)
     elif txt == "inicio":
         colar(fr, ABER, (W - ABER.width) // 2, 330 + 25 * (1 - sm(p / 0.6)), sm(p / 0.5))
     elif tipo == "arte":
-        colar(fr, VERS_IM, 0, 1080 + 20 * (1 - sm((p - 0.6) / 0.6)), sm((p - 0.6) / 0.6))
+        q = p - 2.75; colar(fr, VERS_IM, (W - VERS_IM.width) // 2, 1080 + 20 * (1 - sm(q / 0.6)), sm(q / 0.6))   # versículo entra quando a fala termina
     if tipo != "fim": colar(fr, ASSIN, 0, 1745, 1)   # CIDADE FORTE CHURCH em todas as imagens
     leg = legenda(t)
     if leg is not None and tipo in ("v", "f"): colar(fr, leg, (W - leg.width) // 2, 1480, 1)
     elif leg is not None and tipo == "l": colar(fr, leg, (W - leg.width) // 2, 1330, 1)
+    elif leg is not None and tipo == "arte" and txt != "inicio": colar(fr, leg, (W - leg.width) // 2, 1180, 1)
     # transição suave: mistura com o último quadro do plano anterior
     if anterior is not None and p < 0.25 and k > 0:
         fr = Image.blend(anterior.convert("RGBA"), fr, sm(p / 0.25))
