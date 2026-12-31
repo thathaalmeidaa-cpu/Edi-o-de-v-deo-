@@ -1,7 +1,7 @@
 """Post do Culto Visão (feed 4:5): foto horizontal do departamento no meio, fundo escuro, "CULTO VISÃO" + nome do
 departamento (Playfair itálico azul) em cima, frase + logo + CIDADE FORTE CHURCH embaixo.
 A FOTO FICA COMO ORIGINAL: sem filtro, sem granulado, sem nitidez extra e na resolução nativa (arte com a largura da foto).
-uso: python3 culto_visao.py FOTO SAIDA "Departamento" [Y0]
+uso: python3 culto_visao.py FOTO SAIDA "Departamento" [Y0] [LINHA_CIMA] [FRASE]   (capa: "Culto Visão" 0.235 "MOMENTO DE HONRA" "2027 · o ano da frutificação")
   foto mais alta que 16:9 (ex. 4:3): recorta só na altura para 16:9, a partir de Y0 (fração da altura; padrão 0.2). Sem redimensionar."""
 import sys, os
 import numpy as np
@@ -32,7 +32,7 @@ ph.putalpha(Image.fromarray((m * 255).astype(np.uint8)))
 Y0 = K(410); fr.alpha_composite(ph, (0, Y0))
 
 d = ImageDraw.Draw(fr)
-_g["espacado"](d, W / 2, K(110), "CULTO VISÃO", IL(K(40)), BRANCO, K(16))
+_g["espacado"](d, W / 2, K(110), (sys.argv[5] if len(sys.argv) > 5 else "CULTO VISÃO"), IL(K(40)), BRANCO, K(16))
 d.line((W / 2 - K(40), K(185), W / 2 + K(40), K(185)), fill=AZUL, width=K(3))
 sz = K(150)
 while d.textlength(NOME, font=SERIF_I(sz)) > K(900): sz -= 4
@@ -40,7 +40,7 @@ t = Image.new("RGBA", (W, K(260)), (0, 0, 0, 0)); td = ImageDraw.Draw(t)
 td.text((W / 2, K(120)), NOME, font=SERIF_I(sz), fill=AZUL, anchor="mm")
 r = K(16); fr.alpha_composite(_g["sombra"](t, r=r, op=0.7), (-3 * r, K(175) - 3 * r))
 yb = Y0 + ph.height + K(50)
-d.text((W / 2, yb), "Obrigado por servir com excelência.", font=SERIF_I(K(46)), fill=(225, 228, 236), anchor="mm")
+d.text((W / 2, yb), (sys.argv[6] if len(sys.argv) > 6 else "Obrigado por servir com excelência."), font=SERIF_I(K(46)), fill=(225, 228, 236), anchor="mm")
 lg = _g["logo_branca"](K(120)); fr.alpha_composite(lg, ((W - lg.width) // 2, H - K(220)))
 _g["espacado"](d, W / 2, H - K(80), "CIDADE FORTE CHURCH", IL(K(28)), (205, 208, 218), K(9))
 fr.convert("RGB").save(OUT, quality=97, subsampling=0)
