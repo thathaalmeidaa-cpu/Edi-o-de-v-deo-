@@ -13,7 +13,8 @@ try:
 except ImportError: pass
 FOTO, OUT = sys.argv[1:3]; YF = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 TOPO = len(sys.argv) > 4 and sys.argv[4] == "topo"      # título no alto (foto com pessoas embaixo)
-DY = -940 if TOPO else 0
+BAIXO = len(sys.argv) > 4 and sys.argv[4] == "baixo"   # título mais embaixo, sobre o piso
+DY = -940 if TOPO else (60 if BAIXO else 0)
 W, H = 1080, 1920; OURO = (242, 196, 110)
 TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "textura_ouro.png")
 
@@ -44,7 +45,8 @@ ys = np.arange(H, dtype=np.float32)[:, None]
 if TOPO:
     veu = np.clip((900 - ys) / 620, 0, 1) ** 1.3 * 0.82; topo = np.clip((ys - 1640) / 280, 0, 1) * 0.6
 else:
-    veu = np.clip((ys - 1000) / 420, 0, 1) ** 1.4 * 0.88; topo = np.clip((140 - ys) / 140, 0, 1) * 0.35
+    v0 = 1120 if BAIXO else 1000
+    veu = np.clip((ys - v0) / 420, 0, 1) ** 1.4 * 0.88; topo = np.clip((140 - ys) / 140, 0, 1) * 0.35
 al = np.maximum(veu, topo)
 v = Image.new("RGBA", (W, H), (6, 8, 16, 255)); v.putalpha(Image.fromarray((al * 255 * np.ones((1, W))).astype(np.uint8))); cv.alpha_composite(v)
 
@@ -57,6 +59,6 @@ cv.alpha_composite(culto, (-36, 1235 + DY - 36))
 cv.alpha_composite(brilho(virada, AZUL, 26, .6), (0, 1290 + DY)); cv.alpha_composite(sombra(virada, 14, .6), (-42, 1290 + DY - 42))
 ax = (W - ano.width) // 2; ay = 1530 + DY - 66; cv.alpha_composite(brilho(ano, OURO, 28, .55), (ax, ay)); cv.alpha_composite(sombra(ano, 12, .7), (ax - 36, ay - 36))
 ass = camada(lambda d: (d.line((W / 2 - 40, 8, W / 2 + 40, 8), fill=AZUL, width=3), espacado(d, W / 2, 30, "CIDADE FORTE CHURCH", IL(30), BRANCO, 10)), 90)
-cv.alpha_composite(sombra(ass, 8, .8), (-24, 1725 - 24))
+cv.alpha_composite(sombra(ass, 8, .8), (-24, 1725 + (40 if BAIXO else 0) - 24))
 cv.convert("RGB").save(OUT, quality=95)
 print("ok", OUT, "foto", foto.size)

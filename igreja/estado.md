@@ -254,4 +254,4 @@
   novos). Faixas posicionadas por rostos (OpenCV Haar, opencv-python-headless<5) + ajuste manual. 83 s, 38 MB.
   Ela aceitou a faixa 8393 como está (y0 220).
 - Capa do vídeo: capa_virada.py com IMG_8409 (ela não gostou da IMG_3326). Título dentro do recorte 3:4 do grid.
-- Capa final pedida com a foto da igreja cheia (upload IMG_8340): capa_virada.py FOTO SAIDA 0 topo (título no teto).
+- Capa final pedida com a foto da igreja cheia (upload IMG_8340): capa_virada.py FOTO SAIDA 0 baixo (ela pediu o título embaixo, sobre o piso).
