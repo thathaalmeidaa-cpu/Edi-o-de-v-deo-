@@ -11,7 +11,7 @@ _g = {}; exec(_src[:_src.index("FOTO, OUT, CIMA")].replace("__file__", repr(_m2)
 IL, ISB, SERIF_I, BRANCO, AZUL, sombra, espacado = _g["IL"], _g["ISB"], _g["SERIF_I"], _g["BRANCO"], _g["AZUL_LUZ"], _g["sombra"], _g["espacado"]
 VID, OUT, CAPA = sys.argv[1:4]; PREV = sys.argv[5] if len(sys.argv) > 5 and sys.argv[4] == "prev" else None
 W, H, FPS = 1080, 1920, 30
-VF = f"fps={FPS},crop=690:1226:15:54,scale={W}:{H}:flags=lanczos"
+VF = f"fps={FPS},crop=690:1226:15:54,hqdn3d=1.2:1.2:4:4,scale={W}:{H}:flags=lanczos,unsharp=5:5:0.7:5:5:0"   # limpa blocos da compressão e devolve nitidez
 DV = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", VID], capture_output=True, text=True).stdout)
 ABER, T_LIMPO, D_FIM = 3.4, 48.5, 3.0          # abertura sobre o quadro de 48,5 s (igreja cheia, sem texto)
 INI_FIM = DV - 1.2; DUR = INI_FIM + D_FIM
@@ -81,8 +81,16 @@ def frames():
         yield t, fr
     p.kill()
 
+def quadro_ia(t):   # capa: super-resolução Real-ESRGAN (realesr-general-x4v3), misturada 70/30 com o original p/ não ficar "plástico"
+    import torch, spandrel
+    m = spandrel.ModelLoader().load_from_file(os.path.expanduser("~/.models/realesr-general-x4v3.pth")).model.eval()
+    b = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", VID, "-frames:v", "1", "-vf", "crop=690:1226:15:54", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    im = np.frombuffer(b, np.uint8).reshape(1226, 690, 3).copy()
+    with torch.no_grad(): y = m(torch.from_numpy(im).permute(2, 0, 1)[None].float() / 255)
+    sr = Image.fromarray((y[0].permute(1, 2, 0).clamp(0, 1).numpy() * 255).astype(np.uint8)).resize((W, H), Image.LANCZOS)
+    return Image.blend(Image.fromarray(im).resize((W, H), Image.LANCZOS), sr, 0.7)
 def capa():
-    b = quadro(T_LIMPO).convert("RGBA"); b.alpha_composite(veu(0.62, 0.22, 0.93))
+    b = quadro_ia(T_LIMPO).convert("RGBA"); b.alpha_composite(veu(0.62, 0.22, 0.93))
     colar(b, TIT, (W - TIT.width) // 2, 40, 1)
     colar(b, LOGO_P, (W - LOGO_P.width) // 2, H - 300, 1)
     d = ImageDraw.Draw(b); espacado(d, W / 2, H - 110, "31 DE DEZEMBRO · 2026", IL(30), (225, 228, 236), 10)
@@ -101,7 +109,7 @@ if __name__ == "__main__":
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VID, "-vn", "-af",
                     f"loudnorm=I=-14:TP=-1.5:LRA=9,afade=t=out:st={DV-1.6:.2f}:d=1.6,apad=whole_dur={DUR:.2f}", "-ar", "48000", f"{T}/a.wav"], check=True)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                            "-i", f"{T}/a.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p",
+                            "-i", f"{T}/a.wav", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-t", f"{DUR:.2f}", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     for t, fr in frames(): enc.stdin.write(fr.convert("RGB").tobytes())
     enc.stdin.close(); enc.wait(); print("dur", DUR)

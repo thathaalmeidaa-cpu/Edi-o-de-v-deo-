@@ -228,3 +228,4 @@
 
 ## Culto da Virada 2027 (01/01)
 - Vídeo dela já editado no CapCut (720x1280, 49 s, música "tempo de festa"). virada.py: tira a marca CapCut (crop 690:1226:15:54 -> 1080x1920), abertura "Culto da Virada · 2027" sobre quadro limpo de 48,5 s (cobre o "Momentos do Culto" gravado), CIDADE FORTE CHURCH, cartão final, loudnorm -14, crf 23 (efeitos de luz pesam). Capa 9:16 do quadro de 48,5 s com "31 de dezembro · 2026".
+- Virada v2 (reclamou da qualidade): origem 720p muito comprimida. Vídeo: hqdn3d leve + unsharp, UMA compressão crf 19 (60 MB). Capa: Real-ESRGAN realesr-general-x4v3 (~/.models, via spandrel + torch do PyPI; download.pytorch.org é bloqueado) misturado 70/30 com o original. ~5,7 s/quadro na CPU -> inviável no vídeo inteiro. Solução real: ela reexportar do CapCut em 1080p e mandar pelo Drive.
