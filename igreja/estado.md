@@ -245,3 +245,8 @@
   BT = meia batida 0,44125 (68 bpm); trechos 7,39-40,925 | 12,685-58,20 | 29,96+ (fade). Feliz 2027 em 69,72 s = "Eu cantarei".
   2027 com textura dourada (textura_ouro.png). Sem legendas óbvias: só ADORAÇÃO e ORAÇÃO (ela não quer "CHEGADA"/"FAMÍLIAS").
   Chegada acelerada 2x. 83 s, 40 MB.
+- v4 (entregue, "mais impactante/compartilhável"): kit de transições em transicao() — zoom, spin, slide (borrão de movimento),
+  glitch, flash (sobre-exposição), leak (luz dourada), burn (queimado de filme), iris. Pulso de zoom em cada batida (partes animadas).
+  Intro com cortes rápidos por batida atrás do título. Versículos palavra por palavra: Sl 16:11 (adoração), Js 24:15 (famílias).
+  Tela dividida em 3 (8396/8398/8386). Faixas de cinema na oração+famílias. Onda de choque + tremor no Feliz 2027.
+  CTA no cartão final: "Envie para quem entrou 2027 com você." 83 s, crf 24 = 38,6 MB.
