@@ -28,10 +28,10 @@ S = lambda b: b * BT
 ROT = [
     (6,  "intro", "IMG_8308.mov", 2.0, {}),
     # CHEGADA
-    (3,  "v", "IMG_3254.MOV", 7.0, dict(fx="punch", cap="CHEGADA")),
-    (3,  "v", "IMG_3257.MOV", 5.6, dict(fx="whip")),
-    (3,  "v", "IMG_3242.MOV", 2.5, dict(fx="punch")),
-    (3,  "v", "IMG_3251.MOV", 1.5, dict(fx="rgb")),
+    (2,  "v", "IMG_3254.MOV", 7.0, dict(vel=2.0, fx="punch", cap="CHEGADA")),   # acelerado 2x
+    (2,  "v", "IMG_3257.MOV", 4.8, dict(vel=2.0, fx="whip")),
+    (2,  "v", "IMG_3242.MOV", 1.5, dict(vel=2.0, fx="punch")),
+    (2,  "v", "IMG_3251.MOV", 1.0, dict(vel=2.0, fx="rgb")),
     # ADORAÇÃO
     (2,  "v", "IMG_3265.MOV", 0.5, dict(z=1.1, fx="punch", cap="ADORAÇÃO")),
     (3,  "v", "IMG_8308.mov", 7.5, dict(z=1.45, cx=.62, cy=.40, fx="whip")),
@@ -183,7 +183,7 @@ class Leitor:
         vel = par.get("vel", 1.0); z = par.get("z", 1.0); cx, cy = par.get("cx", .5), par.get("cy", .5)
         vf = f"scale={int(W*z)}:{int(H*z)}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{cx}:(ih-{H})*{cy}"
         if vel < 1: vf += f",setpts=PTS/{vel},minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
-        else: vf = f"fps={FPS}," + vf
+        else: vf = (f"setpts=PTS/{vel}," if vel > 1 else "") + f"fps={FPS}," + vf
         self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(ini), "-i", os.path.join(SRC, arq), "-t", f"{self.n / FPS * vel + 0.4:.2f}",
                                    "-vf", vf, "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     def quadro(self):
@@ -245,7 +245,7 @@ def frames():
             fr.alpha_composite(GRAD)
             cap = par.get("cap")
             if cap:
-                CAPS.setdefault(cap, _cap(cap)); a = sm(p / 0.4) * (1 - sm((p - 1.9) / 0.4)); colar(fr, CAPS[cap], (W - CAPS[cap].width) // 2, 230 + 20 * (1 - eo(p / 0.5)), a)
+                CAPS.setdefault(cap, _cap(cap)); a = sm(p / 0.3) * (1 - sm((p - min(1.9, dd - 0.45)) / 0.35)); colar(fr, CAPS[cap], (W - CAPS[cap].width) // 2, 230 + 20 * (1 - eo(p / 0.5)), a)
             leg = legenda(t)
             if leg is not None: colar(fr, leg, (W - leg.width) // 2, 1440)
             colar(fr, ASSIN, 0, 1760)
