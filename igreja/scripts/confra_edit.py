@@ -42,13 +42,21 @@ REACAO = [v(4, "IMG_8555.mov", 12.9, voz=(12.9, 14.9), tr="whip"), v(3, "IMG_857
 DANCA = [v(5, "IMG_8567.mov", 0.5, tr="flash"), v(4, "IMG_8589.mov", 1.0, tr="whip"), v(4, "IMG_8565.mov", 35.0, tr="whip")]
 FINAL = [v(5, "IMG_8565.mov", 57.0, tr="whip")]
 FIM = [(12, "fim", None, 0, {})]
-def snap(leg, b=3): return [(b, "snap", None, 0, dict(leg=leg))]
+def snap(leg, ref=None, b=5): return [(b, "snap", None, 0, dict(leg=leg, ref=ref))]
 if MODO == "B":
     ROT = (ABRE + TIT + CHEGADA + DECO + COMIDA + SALAO + LEILAO + REACAO + [v(3, "IMG_8560.mov", 3.2, tr="whip")] + DANCA + FINAL
            + [v(4, "IMG_8566.mov", 29.0, tr="punch")] + FIM)
-else:
-    ROT = (ABRE + snap("alegria!") + TIT + CHEGADA + snap("família") + DECO + snap("memórias") + COMIDA + snap("comunhão")
-           + SALAO + snap("juntos") + LEILAO + snap("vendido!") + REACAO + snap("risadas") + DANCA + FINAL + snap("gratidão")
+else:                                     # ordem da noite: balões/título -> chegada -> entrada -> comida -> salão -> brincadeiras
+    TIT_A = [(8, "titulo", "IMG_8426.MOV", 0.0, dict(tr="none"))]
+    ENTRADA = [v(2, "IMG_8420.MOV", 0.0, tr="punch"), v(1, "IMG_8421.MOV", 0.2, tr="punch"), v(1, "IMG_8422.MOV", 0.0, tr="punch"),
+               v(1, "IMG_8423.MOV", 0.5, tr="punch"), v(3, "IMG_8447.MOV", 0.5, vel=1.5, tr="flash")]
+    COMIDA_A = COMIDA[:2] + COMIDA[3:]
+    ROT = (TIT_A + CHEGADA + snap("Feliz 2027!") + ENTRADA + snap("Eis que faço coisa nova", "Isaías 43:19")
+           + COMIDA_A + snap("Coroas o ano da tua bondade", "Salmos 65:11")
+           + SALAO + snap("O SENHOR te abençoe e te guarde", "Números 6:24")
+           + ABRE + snap("Regozijemo-nos e alegremo-nos nele", "Salmos 118:24")
+           + LEILAO + snap("Faço votos por tua prosperidade", "3 João 1:2")
+           + REACAO[:4] + DANCA[:2] + FINAL + snap("As coisas antigas já passaram; eis que se fizeram novas", "2 Coríntios 5:17")
            + [(8, "mural", None, 0, {})] + FIM)
 S = lambda b: b * B
 INI = np.cumsum([0] + [S(r[0]) for r in ROT]); DUR = float(INI[-1])
@@ -111,12 +119,24 @@ def fim_card(bg, tl):
     return fr
 
 # ---------------- polaroid ----------------
-PW, PH_, BORDA, BASE = 640, 800, 40, 170
-def polaroid(quadro, leg):
+PW, PH_, BORDA, BASE = 640, 720, 40, 300
+def _quebra(txt, f, larg):
+    linhas, l = [], ""
+    for w in txt.split():
+        if f.getlength((l + " " + w).strip()) <= larg: l = (l + " " + w).strip()
+        else: linhas.append(l); l = w
+    return linhas + [l]
+def polaroid(quadro, leg, ref=None):
     q = quadro.convert("RGB"); h = int(W * PH_ / PW); y0 = int((H - h) * 0.42)
     foto = q.crop((0, y0, W, y0 + h)).resize((PW, PH_), Image.LANCZOS)
     card = Image.new("RGBA", (PW + 2 * BORDA, PH_ + BORDA + BASE), (250, 248, 243, 255)); card.paste(foto, (BORDA, BORDA))
-    d = ImageDraw.Draw(card); d.text((card.width / 2, PH_ + BORDA + BASE / 2 + 4), leg, font=MAO(92), fill=(45, 45, 60), anchor="mm")
+    d = ImageDraw.Draw(card); cx = card.width / 2; top = PH_ + BORDA
+    for tam in ((104,) if ref is None else (80, 72, 64, 56)):
+        f = MAO(tam); ls = _quebra(leg, f, PW - 30)
+        if len(ls) <= 2: break
+    fr_ = MAO(46); lh = tam * 1.0; hb = len(ls) * lh + (58 if ref else 0); y = top + (BASE - hb) / 2 + lh / 2 - 6
+    for l in ls: d.text((cx, y), l, font=f, fill=(40, 40, 58), anchor="mm"); y += lh
+    if ref: d.text((cx, y + 6), ref, font=fr_, fill=(70, 105, 190), anchor="mm")
     m = 60; sh = Image.new("RGBA", (card.width + 2 * m, card.height + 2 * m), (0, 0, 0, 0))
     a = Image.new("L", sh.size, 0); a.paste(200, (m + 8, m + 14, m + 8 + card.width, m + 14 + card.height)); a = a.filter(ImageFilter.GaussianBlur(22))
     sh.putalpha(a); sh.alpha_composite(card, (m, m)); return sh
@@ -173,14 +193,14 @@ def frames():
                 yield t, ultimo
             src.fechar(); ultimo_limpo_k = ultimo_limpo
         elif tipo == "snap":
-            base = ultimo_limpo_k; card = polaroid(base, o["leg"]); CARDS.append(card)
+            base = ultimo_limpo_k; card = polaroid(base, o["leg"], o.get("ref")); CARDS.append(card)
             bg = escurece(base.filter(ImageFilter.GaussianBlur(28)), 0.5)
             ang = float(rng.choice([-1, 1]) * rng.uniform(4, 8)); ncard += 1
             for i in range(nfr):
                 tl = i / FPS; t = t0 + tl; dur = nfr / FPS
                 pin = eo((tl - 0.06) / 0.38)
                 fr = Image.blend(base, bg, min(1.0, pin * 1.2)).convert("RGBA")
-                esc0 = W / PW * 1.0; esc = esc0 + (0.95 - esc0) * pin
+                esc0 = W / PW * 1.0; esc = esc0 + (0.98 - esc0) * pin
                 cx, cy = W / 2, H * 0.47 + 10 * math.sin(tl * 2)
                 sai = ei((tl - (dur - 0.22)) / 0.22)
                 cy -= 1500 * sai; a = ang * pin + 12 * sai
