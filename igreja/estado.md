@@ -234,3 +234,10 @@
 - 2 vídeos no Drive "Pr Pedro Henrique" (4K vertical, 2:15 e 4:24). pregacao.py: tira pausas >0,75 s, cada trecho vira um plano enquadrado no pastor (rastreio da camisa branca, track.json), alterna 2x (pixel nativo) / 2,6x, 1,6x na abertura (título acima da cabeça), 1,0x quando a câmera já estava fechada, 1,5x quando ele anda. Título-gancho 4 s, legenda palavra a palavra, CIDADE FORTE CHURCH, cartão final, só a voz (limpeza + loudnorm -14).
 - 3 vídeos: 1) p1 0–135 "Um novo ano pede um novo posicionamento" (2:07); 2) p2 2,3–142 "Ano novo não significa uma vida nova" (2:15, 2 Co 5:17); 3) p2 142–264 "Leve Jesus para 2027" (1:47, Rm 6:4).
 - p2: transcrever SEM vad (o VAD pulou a leitura de Romanos 6:4). Correções: Thalles, "2ª aos Coríntios 5:17", "no centro da sua história" (whisper: "cem/Céu"), "pra perto de novo" (incerto; whisper ouviu "pra pé").
+
+## Culto da Virada 2027 — edição "top" (virada_edit.py)
+- Material: pasta do Drive "Culto da virada " (IMG_83xx 4K + IMG_32xx/33xx 1080p + fotos HEIC).
+- 82 s, sem som (ela coloca a música depois). Roteiro: abertura animada "Culto da Virada 2027" → CHEGADA → ADORAÇÃO
+  (cortes no ritmo, zoom-punch, whip, RGB split) → ORAÇÃO → FAMÍLIAS (destaque, câmera lenta interpolada + fusões + light leak)
+  → contagem 3-2-1 → "Feliz 2027" com brilhos dourados → João 15:8 → cartão final. CIDADE FORTE CHURCH em todos os quadros.
+- Render crf 21 → recomprimido crf 23 = 39 MB. O script ainda tem sintetiza() (whoosh/impacto) caso queira efeitos sonoros.
