@@ -63,7 +63,7 @@ ROT = [   # durações em meias batidas (par = corte na batida). tr = transiçã
                                                    [("IMG_8398.MOV", 0.0, 280), ("IMG_3327.HEIC", 0, 250)],
                                                    [("IMG_8386.MOV", 0.4, 320), ("IMG_3322.HEIC", 0, 300)]])),
     (4,  "v", "IMG_8381.MOV", 1.0, dict(vel=.6, tr="burn")),
-    (10, "tri", None, 0, dict(tr="slide", paineis=[[("IMG_8393.MOV", 0.2, 90), ("IMG_3290.HEIC", 0, 0)],
+    (10, "tri", None, 0, dict(tr="slide", paineis=[[("IMG_8393.MOV", 0.2, 220), ("IMG_3290.HEIC", 0, 0)],
                                                    [("IMG_8395.MOV", 0.3, 500), ("IMG_3291.HEIC", 0, 0)],
                                                    [("IMG_3319.MOV", 2.0, 750), ("IMG_3330.HEIC", 0, 290)]])),
     (8,  "f", "IMG_3298.HEIC", 0, dict(tr="spin")),

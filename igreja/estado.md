@@ -250,3 +250,6 @@
   Intro com cortes rápidos por batida atrás do título. Versículos palavra por palavra: Sl 16:11 (adoração), Js 24:15 (famílias).
   Tela dividida em 3 (8396/8398/8386). Faixas de cinema na oração+famílias. Onda de choque + tremor no Feliz 2027.
   CTA no cartão final: "Envie para quem entrou 2027 com você." 83 s, crf 24 = 38,6 MB.
+- FINAL entregue (v6): 5 telas divididas (chegada, oração, 3 nas famílias), cada faixa troca de família no meio (~30 momentos
+  novos). Faixas posicionadas por rostos (OpenCV Haar, opencv-python-headless<5) + ajuste manual. 83 s, 38 MB.
+  Ela aceitou a faixa 8393 como está (y0 220).
