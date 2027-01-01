@@ -19,7 +19,7 @@ def MAO(s):
     return f
 MODO, SRC, MUS, OUT = sys.argv[1:5]; PREV = sys.argv[6] if len(sys.argv) > 6 and sys.argv[5] == "prev" else None
 W, H, FPS = 1080, 1920, 30
-B = 0.5                                   # 1 batida (120 bpm)
+BPM = 128; B = 60 / BPM                   # 1 batida (128 bpm)
 
 # ---------------- roteiro (durações em batidas) ----------------
 # v: vídeo {vel, z, cx, cy, tr: punch/whip/flash/shake/none, voz: (ini, fim) na fonte -> fala original}
@@ -36,7 +36,7 @@ COMIDA = [v(1, "IMG_8544.mov", 0.0, tr="punch"), v(1, "IMG_8544.mov", 2.0, tr="p
           v(1, "IMG_8545.mov", 1.6, tr="punch"), v(1, "IMG_8544.mov", 6.0, tr="punch"), v(1, "IMG_8552.mov", 4.5, tr="punch"),
           v(3, "IMG_8551.mov", 0.5, tr="whip")]
 SALAO = [v(3, "IMG_8554.mov", 0.0, tr="whip"), v(3, "IMG_8566.mov", 10.5, tr="whip")]
-LEILAO = [v(6, "IMG_8588.mov", 6.0, voz=(6.0, 11.3), tr="flash"), v(5, "IMG_8582.mov", 1.0, tr="punch")]
+LEILAO = [v(6, "IMG_8588.mov", 6.0, voz=(6.15, 10.7), tr="flash"), v(5, "IMG_8582.mov", 1.0, tr="punch")]
 REACAO = [v(4, "IMG_8555.mov", 12.9, voz=(12.9, 14.9), tr="whip"), v(3, "IMG_8576.mov", 14.2, tr="whip"),
           v(3, "IMG_8564.mov", 24.0, tr="whip"), v(3, "IMG_8579.mov", 14.0, tr="whip"), v(3, "IMG_8577.mov", 13.0, tr="whip")]
 DANCA = [v(5, "IMG_8567.mov", 0.5, tr="flash"), v(4, "IMG_8589.mov", 1.0, tr="whip"), v(4, "IMG_8565.mov", 35.0, tr="whip")]
@@ -48,9 +48,21 @@ if MODO == "B":
            + [v(4, "IMG_8566.mov", 29.0, tr="punch")] + FIM)
 else:                                     # ordem da noite: balões/título -> chegada -> entrada -> comida -> salão -> brincadeiras
     TIT_A = [(8, "titulo", "IMG_8426.MOV", 0.0, dict(tr="none"))]
-    ENTRADA = [v(2, "IMG_8420.MOV", 0.0, tr="punch"), v(1, "IMG_8421.MOV", 0.2, tr="punch"), v(1, "IMG_8422.MOV", 0.0, tr="punch"),
-               v(1, "IMG_8423.MOV", 0.5, tr="punch"), v(3, "IMG_8447.MOV", 0.5, vel=1.5, tr="flash")]
-    COMIDA_A = COMIDA[:2] + COMIDA[3:]
+    CHEGADA = [v(2, "IMG_8417.MOV", 0.5, vel=1.5, tr="slide"), v(2, "IMG_8424.MOV", 1.8, vel=1.5, tr="slide"),
+               v(2, "IMG_8428.MOV", 1.0, vel=1.5, tr="slide"), v(2, "IMG_8418.MOV", 2.5, vel=1.5, tr="slide")]
+    ENTRADA = [v(2, "IMG_8420.MOV", 0.0, tr="zoom"), v(1, "IMG_8421.MOV", 0.2, tr="punch"), v(1, "IMG_8422.MOV", 0.0, tr="punch"),
+               v(1, "IMG_8423.MOV", 0.5, tr="punch"), v(3, "IMG_8447.MOV", 0.5, vel=1.5, tr="spin")]
+    COMIDA = [v(2, "IMG_8544.mov", 0.0, tr="zoom"), v(1, "IMG_8544.mov", 2.0, tr="punch"),
+              v(1, "IMG_8545.mov", 1.6, tr="punch"), v(1, "IMG_8544.mov", 6.0, tr="punch"), v(1, "IMG_8552.mov", 4.5, tr="punch"),
+              v(3, "IMG_8551.mov", 0.5, tr="slide")]
+    SALAO = [v(3, "IMG_8554.mov", 0.0, tr="zoom"), v(3, "IMG_8566.mov", 10.5, tr="leak")]
+    ABRE = [v(5, "IMG_8560.mov", 0.6, voz=(0.6, 2.95), tr="zoom"), v(3, "IMG_8569.mov", 4.3, voz=(4.3, 5.85), tr="punch")]
+    LEILAO = [v(6, "IMG_8588.mov", 6.0, voz=(6.15, 10.7), tr="zoom"), v(5, "IMG_8582.mov", 1.0, tr="spin")]
+    REACAO = [v(4, "IMG_8555.mov", 12.9, voz=(12.9, 14.9), tr="zoom"), v(3, "IMG_8576.mov", 14.2, tr="slide"),
+              v(3, "IMG_8564.mov", 24.0, tr="spin"), v(3, "IMG_8579.mov", 14.0, tr="slide")]
+    DANCA = [v(5, "IMG_8567.mov", 0.5, tr="leak"), v(4, "IMG_8589.mov", 1.0, tr="spin")]
+    FINAL = [v(5, "IMG_8565.mov", 57.0, tr="zoom")]
+    COMIDA_A = COMIDA
     ROT = (TIT_A + CHEGADA + snap("Feliz 2027!") + ENTRADA + snap("Eis que faço coisa nova", "Isaías 43:19")
            + COMIDA_A + snap("Coroas o ano da tua bondade", "Salmos 65:11")
            + SALAO + snap("O SENHOR te abençoe e te guarde", "Números 6:24")
@@ -147,6 +159,42 @@ CARDS = []
 rng = np.random.default_rng(11)
 MURAL_POS = [(300, 430, -7), (790, 470, 6), (250, 880, 5), (820, 930, -5), (330, 1350, -4), (800, 1390, 7), (540, 700, 2), (540, 1150, -3)]
 
+
+# ---------------- transições (A = plano anterior continuando, B = novo plano) ----------------
+TD = dict(zoom=0.34, slide=0.30, spin=0.40, leak=0.60)
+def zoom_blur(im, z, forca):
+    if forca < 0.02: return zoom(im, z)
+    acc = None; n = 5
+    for j in range(n):
+        q = np.asarray(zoom(im, z * (1 + forca * 0.18 * j / (n - 1)))).astype(np.float32); acc = q if acc is None else acc + q
+    return Image.fromarray((acc / n).astype(np.uint8))
+def borrao_v(im, forca):
+    if forca < 1: return im
+    a = np.asarray(im).astype(np.float32); k = int(forca); st = max(1, k // 6); rr = range(-k, k + 1, st); acc = np.zeros_like(a)
+    for s_ in rr: acc += np.roll(a, s_, axis=0)
+    return Image.fromarray((acc / len(rr)).astype(np.uint8))
+def girar(im, ang, z):
+    return zoom(im, z).rotate(ang, Image.BICUBIC, expand=False)
+_xx = np.linspace(0, 1, W)[None, :, None]; _yy = np.linspace(0, 1, H)[:, None, None]
+def vazamento(forca, fase):
+    cx = 0.2 + 0.6 * fase; g = np.exp(-(((_xx - cx) / 0.35) ** 2 + ((_yy - 0.35) / 0.5) ** 2)) * forca
+    return np.concatenate([g * 255, g * 170, g * 90], 2)
+def transicao(A, Bq, e, tipo):
+    if tipo == "zoom":
+        if e < 0.5: p = ei(e / 0.5); return zoom_blur(A, 1 + 0.9 * p, p)
+        p = 1 - eo((e - 0.5) / 0.5); return zoom_blur(Bq, 1 + 0.9 * p, p)
+    if tipo == "slide":
+        p = sm(e); off = H * p; bl = 90 * math.sin(math.pi * e)
+        fr = Image.new("RGB", (W, H)); fr.paste(A, (0, int(-off))); fr.paste(Bq, (0, int(H - off))); return borrao_v(fr, bl)
+    if tipo == "spin":
+        if e < 0.5: p = ei(e / 0.5); im = girar(A, 25 * p, 1.02 + 0.8 * p)
+        else: p = 1 - eo((e - 0.5) / 0.5); im = girar(Bq, -25 * p, 1.02 + 0.8 * p)
+        return zoom_blur(im, 1.0, 0.8 * math.sin(math.pi * e))
+    if tipo == "leak":
+        p = sm(e); a = np.asarray(A).astype(np.float32) * (1 - p) + np.asarray(Bq).astype(np.float32) * p
+        l = vazamento(1.1 * math.sin(math.pi * e), e); a = 255 - (255 - a) * (255 - l) / 255; return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    return Bq
+
 # ---------------- leitura ----------------
 class Fonte:
     def __init__(self, arq, ini, nfr, vel=1.0, z=1.0, cx=.5, cy=.5):
@@ -165,34 +213,34 @@ def quadro_de(arq, t):
 
 # ---------------- quadros ----------------
 def frames():
-    ultimo = None; ncard = 0
+    ultimo = None; ncard = 0; ant = None
     fundo_mural = escurece(quadro_de("IMG_8569.mov", 0.2).crop((200, 0, 880, 1209)).resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(4)), 0.7)
     for k, (b, tipo, arq, ini, o) in enumerate(ROT):
         nfr = int(round(INI[k + 1] * FPS)) - int(round(INI[k] * FPS)); t0 = INI[k]
         prox = ROT[k + 1] if k + 1 < len(ROT) else None
         sai_whip = prox is not None and prox[4].get("tr") == "whip"
         if tipo in ("v", "titulo"):
-            src = Fonte(arq, ini, nfr, o.get("vel", 1.0), o.get("z", 1.0), o.get("cx", .5), o.get("cy", .5)); tr = o.get("tr", "none")
+            src = Fonte(arq, ini, nfr + 24, o.get("vel", 1.0), o.get("z", 1.0), o.get("cx", .5), o.get("cy", .5)); tr = o.get("tr", "none")
+            nT = int(round(TD.get(tr, 0) * FPS)); estatico = ultimo
             for i in range(nfr):
                 tl = i / FPS; t = t0 + tl; fr = src.quadro() or ultimo
                 z = 1 + 0.028 * math.exp(-((t % B) / 0.08)); dx = dy = 0
                 if tr == "punch": z *= 1 + 0.16 * (1 - eo(tl / 0.22))
-                if tr == "shake" or (tr == "flash" and tipo == "v"):
-                    a = 26 * max(0, 1 - tl / 0.35); dx, dy = rng.uniform(-a, a), rng.uniform(-a, a); z *= 1 + a / 500
-                if tr == "whip" and tl < 0.17:
-                    p = eo(tl / 0.17); dx = W * 0.35 * (1 - p)
+                if tr == "flash" and tipo == "v":
+                    a_ = 26 * max(0, 1 - tl / 0.35); dx, dy = rng.uniform(-a_, a_), rng.uniform(-a_, a_); z *= 1 + a_ / 500
                 im = zoom(fr, z, dx, dy)
-                if tr == "whip" and tl < 0.17: im = borrao_h(im, 60 * (1 - eo(tl / 0.17)))
-                rest = (nfr - i) / FPS
-                if sai_whip and rest <= 0.12:
-                    p = 1 - rest / 0.12; im = borrao_h(zoom(im, 1.0, -W * 0.3 * p * p, 0), 60 * p)
+                if i < nT:
+                    A = (ant.quadro() if ant is not None else None) or estatico
+                    if A is not None: im = transicao(A, im, (i + 0.5) / nT, tr)
                 if tr == "flash": im = expo(im, 0.85 * max(0, 1 - tl / 0.3))
                 ultimo_limpo = fr
                 if tipo == "titulo": im = titulo(im, tl)
                 ultimo = im.convert("RGB")
                 yield t, ultimo
-            src.fechar(); ultimo_limpo_k = ultimo_limpo
+            if ant is not None: ant.fechar()
+            ant = src; ultimo_limpo_k = ultimo_limpo
         elif tipo == "snap":
+            if ant is not None: ant.fechar(); ant = None
             base = ultimo_limpo_k; card = polaroid(base, o["leg"], o.get("ref")); CARDS.append(card)
             bg = escurece(base.filter(ImageFilter.GaussianBlur(28)), 0.5)
             ang = float(rng.choice([-1, 1]) * rng.uniform(4, 8)); ncard += 1
@@ -260,7 +308,7 @@ def audio(T):
         return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 4) + rg.normal(0, 1, mm) * np.exp(-tt * 45) * 0.2).astype(np.float32) * 0.8
     for k, (b, tipo, arq, ini, o) in enumerate(ROT):
         tr = o.get("tr")
-        if tr == "whip": add(INI[k] - 0.14, whoosh(), 0.8)
+        if tr in ("whip", "slide", "spin", "zoom"): add(INI[k] - 0.08, whoosh(0.34), 0.7)
         if tipo == "titulo": add(INI[k], impacto(), 0.9)
         if tipo == "snap": add(INI[k], clique(), 1.0)
         if tipo == "mural":
