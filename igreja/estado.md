@@ -225,3 +225,6 @@
 - v2 do Gratidão: 1º depoimento (7777) começa em 1,60 s, sem o "posso falar?" (o whisper tinha grudado essa pergunta no "Eu"; tempos do "Eu sou" corrigidos no script). A frase inteira continua, até "vida eterna plena nele".
 - Story "Já vamos começar" (ja_vamos_comecar.py): foto original sem filtro, véu escuro só embaixo, frase em Playfair, arte 2027 extraída do flyer, CIDADE FORTE CHURCH.
 - Fundo azul em foto (fundo_azul.py): rembg birefnet-general (mantém as cadeiras em que a pessoa se apoia; o portrait corta), só o maior bloco do recorte, caixas extras apagam restos de gente do fundo. Fundo marinho + luz azul do alto + sombra no chão. Pessoa sem filtro. Ex.: homem orando ajoelhado (apagar 1490,1150,1648,1303 1648,1150,1688,1262 1688,1150,1716,1212).
+
+## Culto da Virada 2027 (01/01)
+- Vídeo dela já editado no CapCut (720x1280, 49 s, música "tempo de festa"). virada.py: tira a marca CapCut (crop 690:1226:15:54 -> 1080x1920), abertura "Culto da Virada · 2027" sobre quadro limpo de 48,5 s (cobre o "Momentos do Culto" gravado), CIDADE FORTE CHURCH, cartão final, loudnorm -14, crf 23 (efeitos de luz pesam). Capa 9:16 do quadro de 48,5 s com "31 de dezembro · 2026".
