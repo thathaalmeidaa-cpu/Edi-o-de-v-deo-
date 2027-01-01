@@ -30,8 +30,9 @@ ROT = [   # durações em meias batidas (par = corte na batida). tr = transiçã
     # chegada (acelerada 2x)
     (2,  "v", "IMG_3254.MOV", 7.0, dict(vel=2.0, tr="zoom", pulse=1)),
     (2,  "v", "IMG_3257.MOV", 4.8, dict(vel=2.0, tr="slide", pulse=1)),
-    (2,  "v", "IMG_3242.MOV", 1.5, dict(vel=2.0, tr="glitch", pulse=1)),
-    (2,  "v", "IMG_3251.MOV", 1.0, dict(vel=2.0, tr="slide", pulse=1)),
+    (6,  "tri", None, 0, dict(tr="glitch", vel=1.3, paineis=[[("IMG_3239.MOV", 3.5, 570), ("IMG_3253.MOV", 3.0, 650)],
+                                                          [("IMG_3252.MOV", 1.5, 480), ("IMG_3255.MOV", 7.6, 300)],
+                                                          [("IMG_3256.MOV", 4.0, 570), ("IMG_3241.MOV", 4.0, 470)]])),
     # adoração
     (4,  "v", "IMG_3265.MOV", 0.5, dict(z=1.1, tr="flash", cap="ADORAÇÃO", pulse=1)),
     (4,  "v", "IMG_8308.mov", 7.5, dict(z=1.45, cx=.62, cy=.40, tr="spin", pulse=1)),
@@ -40,25 +41,31 @@ ROT = [   # durações em meias batidas (par = corte na batida). tr = transiçã
     (4,  "v", "IMG_8311.mov", 3.6, dict(z=1.25, cy=.45, tr="slide", pulse=1)),
     (4,  "v", "IMG_3273.MOV", 3.0, dict(tr="spin", pulse=1)),
     (4,  "v", "IMG_3279.MOV", 6.6, dict(tr="flash", pulse=1)),
-    (4,  "v", "IMG_3301.MOV", 0.3, dict(tr="zoom", pulse=1)),
+    (2,  "v", "IMG_3301.MOV", 0.3, dict(tr="zoom", pulse=1)),
     # oração (cinema: faixas pretas)
     (6,  "f", "IMG_3246.HEIC", 0, dict(tr="iris", cap="ORAÇÃO")),
     (6,  "v", "IMG_8343.MOV", 0.3, dict(vel=.6, tr="leak")),
-    (4,  "f", "IMG_3277.HEIC", 0, dict(tr="burn")),
+    (10, "tri", None, 0, dict(tr="burn", paineis=[[("IMG_3294.HEIC", 0, 210), ("IMG_3314.HEIC", 0, 430)],
+                                                  [("IMG_8406.heic", 0, 460), ("IMG_3283.HEIC", 0, 350)],
+                                                  [("IMG_8408.heic", 0, 470), ("IMG_8390.jpg", 0, 280)]])),
     (6,  "v", "IMG_8378.MOV", 0.4, dict(vel=.6, tr="leak")),
-    (6,  "v", "IMG_3316.MOV", 2.0, dict(vel=.6, tr="burn")),
     # famílias
     (6,  "v", "IMG_8375.MOV", 0.2, dict(vel=.6, tr="flash")),
     (6,  "v", "IMG_3315.MOV", 0.2, dict(vel=.6, tr="leak")),
     (6,  "v", "IMG_8405.MOV", 0.3, dict(vel=.6, tr="leak", verso="js24")),
     (6,  "v", "IMG_8383.MOV", 0.1, dict(vel=.6, tr="burn")),
     (4,  "f", "IMG_3323.HEIC", 0, dict(tr="leak")),
-    (6,  "v", "IMG_8399.MOV", 0.2, dict(vel=.6, tr="iris")),
-    (6,  "v", "IMG_8394.MOV", 0.0, dict(vel=.6, tr="leak")),
-    (6,  "v", "IMG_8401.MOV", 0.1, dict(vel=.6, tr="burn")),
+    (10, "tri", None, 0, dict(tr="iris", paineis=[[("IMG_8399.MOV", 0.2, 370), ("IMG_3288.HEIC", 0, 0)],
+                                                  [("IMG_8394.MOV", 0.0, 400), ("IMG_3324.HEIC", 0, 140)],
+                                                  [("IMG_8401.MOV", 0.1, 390), ("IMG_3289.HEIC", 0, 30)]])),
     (6,  "v", "IMG_8411.MOV", 0.3, dict(vel=.6, tr="leak")),
-    (10, "tri", None, 0, dict(tr="flash", paineis=[("IMG_8396.MOV", 0.0), ("IMG_8398.MOV", 0.0), ("IMG_8386.MOV", 0.4)])),
-    (6,  "v", "IMG_3319.MOV", 2.0, dict(vel=.6, tr="leak")),
+    (10, "tri", None, 0, dict(tr="flash", paineis=[[("IMG_8396.MOV", 0.0, 230), ("IMG_3325.HEIC", 0, 230)],
+                                                   [("IMG_8398.MOV", 0.0, 340), ("IMG_3327.HEIC", 0, 250)],
+                                                   [("IMG_8386.MOV", 0.4, 430), ("IMG_3322.HEIC", 0, 300)]])),
+    (4,  "v", "IMG_8381.MOV", 1.0, dict(vel=.6, tr="burn")),
+    (10, "tri", None, 0, dict(tr="slide", paineis=[[("IMG_8393.MOV", 0.2, 330), ("IMG_3290.HEIC", 0, 0)],
+                                                   [("IMG_8395.MOV", 0.3, 500), ("IMG_3291.HEIC", 0, 0)],
+                                                   [("IMG_3319.MOV", 2.0, 750), ("IMG_3330.HEIC", 0, 290)]])),
     (8,  "f", "IMG_3298.HEIC", 0, dict(tr="spin")),
     (6,  "conta", "IMG_8414.MOV", 0.0, dict(tr="zoom")),   # 3-2-1, um número por batida
     (14, "feliz", "IMG_8414.MOV", 0.0, {}),                # entra em "Eu cantarei da bondade de Deus"
@@ -211,7 +218,7 @@ class Leitor:
         if tipo == "intro":
             self.seq = par["clipes"]; self.por = int(round(S(2) * FPS)); self.cur = None; return
         if tipo == "tri":
-            self.src = [Fonte(a, i0, self.n, vel=.6, banda=(PH, .42)) for a, i0 in par["paineis"]]; return
+            self.paineis = [[list(it) + [None] for it in pn] for pn in par["paineis"]]; self.vel = par.get("vel", .6); return
         if arq is None: return
         if tipo == "f" or arq.lower().endswith((".heic", ".jpg")):
             im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, arq))).convert("RGB")
@@ -231,20 +238,40 @@ class Leitor:
                 self.cur = (j, Fonte(self.seq[j][0], self.seq[j][1], self.por + 4, z=1.1))
             return self.cur[1].quadro()
         if self.tipo == "tri":
-            fr = Image.new("RGB", (W, H), (6, 8, 14)); t = i / FPS
-            for j, f in enumerate(self.src):
-                im = f.quadro()
-                if im is None: continue
-                q = eo((t - 0.18 * j) / 0.45)
-                if q <= 0: continue
-                lado = -1 if j % 2 == 0 else 1; x = int(lado * W * (1 - q))
-                if q < 1: im = im.filter(ImageFilter.BoxBlur(int(10 * (1 - q))))
+            fr = Image.new("RGB", (W, H), (6, 8, 14)); t = i / FPS; meio = (self.n - 30) / FPS / 2
+            for j, pn in enumerate(self.paineis):
+                ts = meio + 0.12 * j                      # troca de família, escalonada entre as faixas
+                idx = 0 if t < ts else 1; q = eo((t - 0.16 * j) / 0.45) if idx == 0 else eo((t - ts) / 0.4)
+                im = self._painel(pn[idx], t if idx == 0 else t - ts)
+                if im is None or q <= 0: continue
+                lado = (-1 if j % 2 == 0 else 1) * (1 if idx == 0 else -1); x = int(lado * W * (1 - q))
+                if q < 1: im = im.filter(ImageFilter.BoxBlur(int(12 * (1 - q))))
+                if idx == 1 and q < 1:                    # a família anterior sai pelo outro lado
+                    old = self._painel(pn[0], t)
+                    if old is not None: fr.paste(old, (x - lado * W, j * (PH + GAP)))
                 fr.paste(im, (x, j * (PH + GAP)))
             return fr
         if not self.src: return None
         return self.src[0].quadro()
+    def _painel(self, it, t):
+        arq, ini, y0, obj = it
+        if obj is None:
+            if arq.lower().endswith((".heic", ".jpg")):
+                im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, arq))).convert("RGB")
+                im = im.resize((int(W * 1.06), int(im.height * W * 1.06 / im.width)), Image.LANCZOS); obj = ("foto", im)
+            else:
+                obj = ("vid", Fonte(arq, ini, self.n, vel=self.vel, banda=(PH, y0 / (H - PH))))
+            it[3] = obj
+        if obj[0] == "vid": return obj[1].quadro()
+        im = obj[1]; z = 1.06 - 0.05 * min(1, t / 3.0)            # foto: aproxima devagar
+        cw = min(im.width, W * 1.06 / z); ch = min(im.height, cw * PH / W); cw = ch * W / PH
+        yc = (y0 + PH / 2) * 1.06; y = min(max(0, yc - ch / 2), im.height - ch); x = (im.width - cw) / 2
+        return im.resize((W, PH), Image.BICUBIC, box=(x, y, x + cw, y + ch))
     def fechar(self):
         for f in self.src: f.fechar()
+        for pn in getattr(self, "paineis", []):
+            for it in pn:
+                if it[3] and it[3][0] == "vid": it[3][1].fechar()
         if self.tipo == "intro" and self.cur: self.cur[1].fechar()
 
 # ---------------- transições ----------------
@@ -312,7 +339,7 @@ def transicao(A, B, e, tipo):
 # ---------------- versículos animados (palavra por palavra) ----------------
 VERSOS = {
     "sl16": (["Na tua presença", "há plenitude", "de alegria."], {"plenitude", "alegria."}, "SALMOS 16:11", S(16)),
-    "js24": (["Eu e a minha casa", "serviremos", "ao SENHOR."], {"casa", "SENHOR."}, "JOSUÉ 24:15", S(18)),
+    "js24": (["Eu e a minha casa", "serviremos", "ao SENHOR."], {"casa", "SENHOR."}, "JOSUÉ 24:15", S(16)),
 }
 def _verso_pal(linhas, dest):
     f = SERIF_I(104); d0 = ImageDraw.Draw(Image.new("L", (1, 1))); pal = []
