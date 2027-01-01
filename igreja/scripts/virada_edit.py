@@ -28,7 +28,7 @@ S = lambda b: b * BT
 ROT = [
     (6,  "intro", "IMG_8308.mov", 2.0, {}),
     # CHEGADA
-    (2,  "v", "IMG_3254.MOV", 7.0, dict(vel=2.0, fx="punch", cap="CHEGADA")),   # acelerado 2x
+    (2,  "v", "IMG_3254.MOV", 7.0, dict(vel=2.0, fx="punch")),   # acelerado 2x
     (2,  "v", "IMG_3257.MOV", 4.8, dict(vel=2.0, fx="whip")),
     (2,  "v", "IMG_3242.MOV", 1.5, dict(vel=2.0, fx="punch")),
     (2,  "v", "IMG_3251.MOV", 1.0, dict(vel=2.0, fx="rgb")),
@@ -48,7 +48,7 @@ ROT = [
     (4,  "v", "IMG_8378.MOV", 0.4, dict(vel=.6, fx="dissolve")),
     (4,  "v", "IMG_3316.MOV", 2.0, dict(vel=.6, fx="dissolve")),
     # FAMÍLIAS (o coração do vídeo)
-    (5,  "v", "IMG_8375.MOV", 0.2, dict(vel=.6, fx="dissolve", cap="FAMÍLIAS")),
+    (5,  "v", "IMG_8375.MOV", 0.2, dict(vel=.6, fx="dissolve")),
     (4,  "v", "IMG_3315.MOV", 0.2, dict(vel=.6, fx="dissolve")),
     (4,  "v", "IMG_8405.MOV", 0.3, dict(vel=.6, fx="dissolve")),
     (4,  "v", "IMG_8383.MOV", 0.1, dict(vel=.6, fx="dissolve")),
@@ -293,7 +293,6 @@ def frames():
             sh = 14 * (1 - eo(q / 0.3)); dx, dy = rng.uniform(-sh, sh), rng.uniform(-sh, sh)
             gl = brilho(t, im, AZUL, 40, 1.0); x0 = (W - im.width) // 2 + dx; y0 = 560 - (im.height - NUM[n].height) // 2 + dy
             colar(fr, gl, x0, y0, 1 - 0.3 * q); colar(fr, im, x0, y0, 1 - 0.25 * max(0, q - 0.7) / 0.3)
-            espacado(ImageDraw.Draw(fr), W / 2, 1450, "CONTAGEM REGRESSIVA", IL(32), (220, 225, 235), 14)
             if q < 0.07: fr = Image.blend(fr, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.35 * (1 - q / 0.07))
             colar(fr, ASSIN, 0, 1760)
         elif tipo == "feliz":
