@@ -222,3 +222,5 @@
 ## Vídeo "Por que você é grato?" (31/12)
 - gratidao_video.py (tudo em um: áudio + frames + ffmpeg). 5 depoimentos (IMG_7777 vida/salvação, 7781 família/casamento, 7785 provisões, 7779 pela vida do Pedro/colhendo frutos, 7772 crescimento da igreja), cortados nas pausas (sem a pergunta de quem filmava em 7779/7772). Abertura "Por que você é grato?", 1 Ts 5:18 ARA, cartão final. Legenda palavra a palavra, zoom blur entre depoimentos, aproximação lenta em cada plano, instrumental baixinho (0,10) sem a vinheta TikTok. 62 s.
 - Transcrição em scratchpad grat/pal.json (faster-whisper medium).
+- v2 do Gratidão: 1º depoimento (7777) começa em 1,60 s, sem o "posso falar?" (o whisper tinha grudado essa pergunta no "Eu"; tempos do "Eu sou" corrigidos no script). A frase inteira continua, até "vida eterna plena nele".
+- Story "Já vamos começar" (ja_vamos_comecar.py): foto original sem filtro, véu escuro só embaixo, frase em Playfair, arte 2027 extraída do flyer, CIDADE FORTE CHURCH.

@@ -13,10 +13,12 @@ IM = lambda s: ImageFont.truetype(_g["INTER"] + "Inter-Medium.otf", s)
 UP, PALF, MUS, OUT = sys.argv[1:5]; PREV = sys.argv[6] if len(sys.argv) > 6 and sys.argv[5] == "prev" else None
 W, H, FPS = 1080, 1920, 30
 PAL = json.load(open(PALF))
+# o whisper juntou o "posso falar?" ao "Eu": tempos reais do "Eu sou" medidos na energia do áudio
+for arq, i, t in [("4a34eb48-IMG_7777", 0, 1.70), ("4a34eb48-IMG_7777", 1, 1.84)]: PAL[arq][i][0] = t
 
 # depoimentos: (arquivo, início, fim) -- cortes nas pausas, sem a pergunta de quem filmava
 CLIPES = [
-    ("4a34eb48-IMG_7777", 0.55, 8.95),    # o Senhor me encontrou, hoje eu tenho vida
+    ("4a34eb48-IMG_7777", 1.60, 8.95),    # o Senhor me encontrou, hoje eu tenho vida (sem o "posso falar?" do início)
     ("6e54a53b-IMG_7781", 0.45, 8.35),    # Deus transformou a minha família, o meu casamento
     ("6188c6fd-IMG_7785", 0.60, 12.20),   # por tudo que Deus fez... não conseguiria descrever
     ("bc5ce5a9-IMG_7779", 1.55, 14.00),   # pela vida do Pedro... estamos colhendo frutos
