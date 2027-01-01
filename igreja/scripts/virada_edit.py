@@ -130,10 +130,22 @@ def _assin():
 ASSIN = _assin()
 T_CULTO = camada_txt(lambda d: espacado(d, W / 2, 50, "CULTO DA", IL(58), BRANCO, 26), 140)
 T_VIRADA = camada_txt(lambda d: d.text((W / 2, 150), "Virada", font=SERIF_I(250), fill=AZUL, anchor="mm"), 320)
-T_2027 = camada_txt(lambda d: espacado(d, W / 2, 80, "2027", ISB(150), BRANCO, 30), 200)
+TEXTURA_OURO = os.environ.get("OURO_TEX", os.path.join(os.path.dirname(os.path.abspath(__file__)), "textura_ouro.png"))
+def ouro_txt(txt, font, sp):
+    """texto recortado do tamanho certo (sem cortar) e preenchido com a textura dourada"""
+    c = Image.new("L", (W, 600), 0); espacado(ImageDraw.Draw(c), W / 2, 150, txt, font, 255, sp)
+    x0, y0, x1, y1 = c.getbbox(); m = 14; c = c.crop((x0 - m, y0 - m, x1 + m, y1 + m))
+    tex = Image.open(TEXTURA_OURO).convert("RGB") if os.path.exists(TEXTURA_OURO) else Image.new("RGB", (10, 10), OURO)
+    s = max(c.width / tex.width, c.height / tex.height) * 1.05; tex = tex.resize((int(tex.width * s) + 1, int(tex.height * s) + 1), Image.LANCZOS)
+    tex = tex.crop((0, 0, c.width, c.height))
+    a = np.asarray(tex).astype(np.float32); a = (a - 128) * 1.25 + 128 - 6          # um pouco mais de contraste = reflexo metálico
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); im.putalpha(c)
+    borda = c.filter(ImageFilter.MaxFilter(3)); fio = Image.new("RGBA", c.size, (120, 80, 30, 255)); fio.putalpha(borda)
+    fio.alpha_composite(im); return fio
+T_2027 = ouro_txt("2027", ISB(190), 30)
 NUM = {n: camada_txt(lambda d, n=n: d.text((W / 2, 400), str(n), font=SERIF_I(720), fill=BRANCO, anchor="mm"), 800) for n in (3, 2, 1)}
 T_FELIZ = camada_txt(lambda d: d.text((W / 2, 140), "Feliz", font=SERIF_I(190), fill=BRANCO, anchor="mm"), 260)
-T_F2027 = camada_txt(lambda d: espacado(d, W / 2, 95, "2027", ISB(190), OURO, 26), 230)
+T_F2027 = ouro_txt("2027", ISB(210), 26)
 T_FRASE = sombra(camada_txt(lambda d: (d.text((W / 2, 90), "Que 2027 seja", font=SERIF_I(92), fill=BRANCO, anchor="mm"),
                                           d.text((W / 2, 205), "o ano da frutificação.", font=SERIF_I(92), fill=AZUL, anchor="mm"),
                                           espacado(d, W / 2, 320, "JOÃO 15:8", IL(32), BRANCO, 10)), 380), r=16, op=.85)
@@ -266,9 +278,10 @@ def frames():
             q2 = sm((p - 1.0) / 0.5)
             if q2 > 0:
                 n = T_2027.copy(); al = np.asarray(n.split()[3]).astype(np.float32)
-                xs = np.arange(W)[None, :]; faixa = np.exp(-((xs - (-200 + (p - 1.2) * 1400)) / 90) ** 2)
-                cor = np.asarray(n).astype(np.float32); cor[..., :3] = np.clip(cor[..., :3] * (1 - faixa[..., None]) + np.array(OURO) * faixa[..., None] * 1.0 + 255 * faixa[..., None] * .3, 0, 255)
-                n = Image.fromarray(cor.astype(np.uint8), "RGBA"); colar(fr, sombra(n, 12, .7), -36, 1050 - 36, q2)
+                xs = np.arange(n.width)[None, :]; faixa = np.exp(-((xs - (-200 + (p - 1.2) * 1100)) / 70) ** 2)   # brilho passando
+                cor = np.asarray(n).astype(np.float32); cor[..., :3] = np.clip(cor[..., :3] + 120 * faixa[..., None], 0, 255)
+                n = Image.fromarray(cor.astype(np.uint8), "RGBA"); ns = sombra(n, 12, .7)
+                colar(fr, brilho(t, n, OURO, 26, .55 * q2), (W - n.width) // 2, 1040, q2); colar(fr, ns, (W - ns.width) // 2, 1040 - 36, q2)
             colar(fr, LOGO_P, (W - LOGO_P.width) // 2, 1560, sm((p - 1.6) / 0.6))
             if p > dd - 0.25: fr = zoom_blur(fr.convert("RGB"), sm((p - (dd - 0.25)) / 0.25), 1).convert("RGBA")
             if p < 0.1: fr = Image.blend(Image.new("RGBA", (W, H), (0, 0, 0, 255)), fr, p / 0.1)
@@ -292,9 +305,10 @@ def frames():
             colar(fr, fz, (W - fz.width) // 2, 330 - (fz.height - T_FELIZ.height) // 2, q)
             q2 = eo((p - 0.25) / 0.6)
             if q2 > 0:
-                f2 = T_F2027.resize((int(W * (1.3 - .3 * q2)), int(T_F2027.height * (1.3 - .3 * q2))), Image.BICUBIC)
-                colar(fr, brilho(t, f2, OURO, 30, 1.0 * (0.7 + 0.3 * math.sin(p * 4))), (W - f2.width) // 2, 560 - (f2.height - T_F2027.height) // 2, q2)
-                colar(fr, f2, (W - f2.width) // 2, 560 - (f2.height - T_F2027.height) // 2, q2)
+                sc = 1.3 - .3 * q2; f2 = T_F2027.resize((int(T_F2027.width * sc), int(T_F2027.height * sc)), Image.BICUBIC)
+                x2, y2 = (W - f2.width) // 2, 600 - (f2.height - T_F2027.height) // 2
+                colar(fr, brilho(t, f2, OURO, 30, 0.8 * (0.7 + 0.3 * math.sin(p * 4))), x2, y2, q2)
+                colar(fr, sombra(f2, 12, .6), x2 - 36, y2 - 36, q2)
             colar(fr, ASSIN, 0, 1760)
             if p < 0.25: fr = Image.blend(fr, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 0.9 * (1 - p / 0.25))
         elif tipo == "frase":
