@@ -256,3 +256,10 @@
 - Capa do vídeo: capa_virada.py com IMG_8409 (ela não gostou da IMG_3326). Título dentro do recorte 3:4 do grid.
 - Capa final pedida com a foto da igreja cheia (upload IMG_8340): capa_virada.py FOTO SAIDA 0 baixo (ela pediu o título embaixo, sobre o piso).
 - Capa final: foto da família (upload FullSizeRender) com fundo desfocado (rembg birefnet-portrait + desfoque normalizado R=22; rapaz de boné atrás apagado da máscara à mão). Modo baixo.
+
+## Confraternização Ano Novo 2027 (Drive: "Confraternização Ano Novo", 2 levas de vídeos)
+- Nome escolhido: "Família Cidade Forte" + subtítulo "Como é bom estarmos juntos"; fim com Salmos 133:1 (ARA) + "Marque quem estava com você".
+- scripts/confra_edit.py A|B PASTA TRILHA SAIDA — A = polaroid (clique congela -> polaroid com palavra à mão em Caveat; mural no fim),
+  B = recap (cortes a 120 bpm, punch/whip/flash). Falas originais: "Abre! Abre!" (8560), "Aeee" (8569), leilão "350, dou-lhe uma... vendido" (8588), "abriu abriu" (8555).
+- scripts/trilha_festa.py: trilha provisória sintetizada 120 bpm (trocar quando ela mandar a música).
+- fontes_extra/Caveat.ttf (Google Fonts, OFL).
