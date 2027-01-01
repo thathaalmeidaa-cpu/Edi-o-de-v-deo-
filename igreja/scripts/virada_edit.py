@@ -2,7 +2,7 @@
 Roteiro: abertura animada "Culto da Virada 2027" -> ADORAÇÃO (cortes no ritmo, zoom-punch, zoom-blur, RGB split)
 -> ORAÇÃO (câmera lenta com interpolação, fusões, fala do pastor) -> "estamos a poucos minutos" -> contagem 3-2-1
 -> FELIZ 2027 (telão, brilhos dourados, flash + impacto) -> frase final -> cartão.
-Sem som (faixa muda): a música é colocada depois por cima. sintetiza() fica disponível para efeitos, se quiser.
+Som: "Bondade de Deus" (enviada por ela), cortes na batida, Feliz 2027 em "Eu cantarei da bondade de Deus".
 uso: python3 virada_edit.py PASTA_CLIPES PAL.json INSTRUMENTAL SAIDA.mp4 [prev t1,t2]"""
 import sys, os, json, subprocess, tempfile, math
 import numpy as np
@@ -14,7 +14,7 @@ IM = lambda s: ImageFont.truetype(_g["INTER"] + "Inter-Medium.otf", s)
 SRC, PALF, MUS, OUT = sys.argv[1:5]; PREV = sys.argv[6] if len(sys.argv) > 6 and sys.argv[5] == "prev" else None
 PAL = json.load(open(PALF))
 W, H, FPS = 1080, 1920, 30
-BT = 0.5747                      # batida do instrumental (104,4 bpm)
+BT = 0.44125                     # meia batida de "Bondade de Deus" (68 bpm -> 0,8825 s); número par = corte na batida
 OURO = (242, 196, 110)
 try:
     import pillow_heif; pillow_heif.register_heif_opener()
@@ -25,48 +25,46 @@ except ImportError: pass
 #   v: vídeo  {z: zoom, cx, cy, vel (<1 = câmera lenta), fx: punch/whip/rgb/dissolve, voz: (ini,fim) usa o áudio, cap: capítulo}
 #   f: foto   tipos especiais: intro, conta, feliz, frase, fim
 S = lambda b: b * BT
-ROT = [
-    (6,  "intro", "IMG_8308.mov", 2.0, {}),
-    # CHEGADA
-    (2,  "v", "IMG_3254.MOV", 7.0, dict(vel=2.0, fx="punch")),   # acelerado 2x
+ROT = [   # durações em meias batidas
+    (8,  "intro", "IMG_8308.mov", 2.0, {}),
+    # chegada (acelerada 2x)
+    (2,  "v", "IMG_3254.MOV", 7.0, dict(vel=2.0, fx="punch")),
     (2,  "v", "IMG_3257.MOV", 4.8, dict(vel=2.0, fx="whip")),
     (2,  "v", "IMG_3242.MOV", 1.5, dict(vel=2.0, fx="punch")),
     (2,  "v", "IMG_3251.MOV", 1.0, dict(vel=2.0, fx="rgb")),
-    # ADORAÇÃO
-    (2,  "v", "IMG_3265.MOV", 0.5, dict(z=1.1, fx="punch", cap="ADORAÇÃO")),
-    (3,  "v", "IMG_8308.mov", 7.5, dict(z=1.45, cx=.62, cy=.40, fx="whip")),
-    (3,  "v", "IMG_3279.MOV", 4.0, dict(fx="rgb")),
-    (3,  "v", "IMG_3281.MOV", 1.0, dict(z=1.15, fx="punch")),
-    (2,  "v", "IMG_8311.mov", 3.6, dict(z=1.25, cy=.45, fx="whip")),
-    (3,  "v", "IMG_3273.MOV", 3.0, dict(fx="punch")),
-    (3,  "v", "IMG_3279.MOV", 6.6, dict(fx="rgb")),
-    (3,  "v", "IMG_3301.MOV", 0.3, dict(fx="punch")),
-    # ORAÇÃO
-    (4,  "f", "IMG_3246.HEIC", 0, dict(fx="dissolve", cap="ORAÇÃO")),
-    (4,  "v", "IMG_8343.MOV", 0.3, dict(vel=.6, fx="dissolve")),
-    (3,  "f", "IMG_3277.HEIC", 0, dict(fx="dissolve")),
-    (4,  "v", "IMG_8378.MOV", 0.4, dict(vel=.6, fx="dissolve")),
-    (4,  "v", "IMG_3316.MOV", 2.0, dict(vel=.6, fx="dissolve")),
-    # FAMÍLIAS (o coração do vídeo)
-    (5,  "v", "IMG_8375.MOV", 0.2, dict(vel=.6, fx="dissolve")),
-    (4,  "v", "IMG_3315.MOV", 0.2, dict(vel=.6, fx="dissolve")),
-    (4,  "v", "IMG_8405.MOV", 0.3, dict(vel=.6, fx="dissolve")),
-    (4,  "v", "IMG_8383.MOV", 0.1, dict(vel=.6, fx="dissolve")),
-    (3,  "f", "IMG_3323.HEIC", 0, dict(fx="dissolve")),
-    (4,  "v", "IMG_8399.MOV", 0.2, dict(vel=.6, fx="dissolve")),
-    (4,  "v", "IMG_8394.MOV", 0.0, dict(vel=.6, fx="dissolve")),
-    (3,  "f", "IMG_3288.HEIC", 0, dict(fx="dissolve")),
-    (4,  "v", "IMG_8401.MOV", 0.1, dict(vel=.6, fx="dissolve")),
-    (4,  "v", "IMG_8411.MOV", 0.3, dict(vel=.6, fx="dissolve")),
-    (3,  "f", "IMG_3326.HEIC", 0, dict(fx="dissolve")),
-    (4,  "v", "IMG_3319.MOV", 2.0, dict(vel=.6, fx="dissolve")),
-    (4,  "v", "IMG_8381.MOV", 1.0, dict(vel=.6, fx="dissolve")),
-    (3,  "f", "IMG_8390.jpg", 0, dict(fx="dissolve")),
-    (3,  "f", "IMG_3298.HEIC", 0, dict(fx="whip")),
-    (6,  "conta", "IMG_8414.MOV", 0.0, {}),
-    (11, "feliz", "IMG_8414.MOV", 0.0, {}),
-    (5,  "frase", "IMG_8315.heic", 0, {}),
-    (6,  "fim", None, 0, {}),
+    # adoração
+    (4,  "v", "IMG_3265.MOV", 0.5, dict(z=1.1, fx="punch", cap="ADORAÇÃO")),
+    (4,  "v", "IMG_8308.mov", 7.5, dict(z=1.45, cx=.62, cy=.40, fx="whip")),
+    (4,  "v", "IMG_3279.MOV", 4.0, dict(fx="rgb")),
+    (4,  "v", "IMG_3281.MOV", 1.0, dict(z=1.15, fx="punch")),
+    (4,  "v", "IMG_8311.mov", 3.6, dict(z=1.25, cy=.45, fx="whip")),
+    (4,  "v", "IMG_3273.MOV", 3.0, dict(fx="punch")),
+    (4,  "v", "IMG_3279.MOV", 6.6, dict(fx="rgb")),
+    (4,  "v", "IMG_3301.MOV", 0.3, dict(fx="punch")),
+    # oração
+    (6,  "f", "IMG_3246.HEIC", 0, dict(fx="dissolve", cap="ORAÇÃO")),
+    (6,  "v", "IMG_8343.MOV", 0.3, dict(vel=.6, fx="dissolve")),
+    (4,  "f", "IMG_3277.HEIC", 0, dict(fx="dissolve")),
+    (6,  "v", "IMG_8378.MOV", 0.4, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_3316.MOV", 2.0, dict(vel=.6, fx="dissolve")),
+    # famílias
+    (6,  "v", "IMG_8375.MOV", 0.2, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_3315.MOV", 0.2, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_8405.MOV", 0.3, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_8383.MOV", 0.1, dict(vel=.6, fx="dissolve")),
+    (4,  "f", "IMG_3323.HEIC", 0, dict(fx="dissolve")),
+    (6,  "v", "IMG_8399.MOV", 0.2, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_8394.MOV", 0.0, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_8401.MOV", 0.1, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_8411.MOV", 0.3, dict(vel=.6, fx="dissolve")),
+    (4,  "f", "IMG_3326.HEIC", 0, dict(fx="dissolve")),
+    (6,  "v", "IMG_3319.MOV", 2.0, dict(vel=.6, fx="dissolve")),
+    (6,  "v", "IMG_8381.MOV", 1.0, dict(vel=.6, fx="dissolve")),
+    (8,  "f", "IMG_3298.HEIC", 0, dict(fx="whip")),
+    (6,  "conta", "IMG_8414.MOV", 0.0, {}),          # 3-2-1, um número por batida
+    (14, "feliz", "IMG_8414.MOV", 0.0, {}),          # entra em "Eu cantarei da bondade de Deus"
+    (8,  "frase", "IMG_8315.heic", 0, {}),           # "Tu és fiel, Jesus"
+    (8,  "fim", None, 0, {}),
 ]
 INI = np.cumsum([0] + [S(r[0]) for r in ROT]); DUR = float(INI[-1])
 def seg_de(nome): return [k for k, r in enumerate(ROT) if r[1] == nome][0]
@@ -348,8 +346,28 @@ def sintetiza(T):
     for j in range(3): add(INI[kc] + j * S(2), impacto(0.7))
     kf = seg_de("feliz"); add(INI[kf], impacto(1.2))
     return sfx
-def audio(T):   # sem som: a música será colocada depois, por cima
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=stereo", "-t", f"{DUR:.2f}", f"{T}/audio.wav"], check=True)
+# mapa da música "Bondade de Deus" (vídeo TikTok; vinheta depois de 59,3 s — nunca usar)
+#   grade: batida 0,8825 s com fase 0,33; ciclo do refrão 28,24 s (32 batidas)
+#   trechos (origem -> vídeo): 7,39-40,925 | volta um ciclo: 12,685-58,20 | 29,96 em diante com fade no cartão
+MUS_TRECHOS = [(7.39, 40.925), (12.685, 58.20), (29.96, 36.0)]
+def audio(T):
+    import wave
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUS, "-vn", "-ar", str(SR), "-ac", "2",
+                    "-af", "highpass=f=30,loudnorm=I=-14:TP=-1.5:LRA=11", "-f", "s16le", f"{T}/m.raw"], check=True)
+    m = np.fromfile(f"{T}/m.raw", np.int16).reshape(-1, 2).astype(np.float32)
+    n = int(DUR * SR); out = np.zeros((n, 2), np.float32); pos = 0; xf = int(0.08 * SR)
+    for a, b in MUS_TRECHOS:
+        seg = m[int(a * SR) - xf // 2: int(b * SR) + xf // 2].copy(); L = min(len(seg), n - pos + xf // 2)
+        seg = seg[:L]; r = np.linspace(0, 1, xf)[:, None]
+        if pos > 0: seg[:xf] *= r
+        seg[-xf:] *= r[::-1]
+        i0 = max(0, pos - xf // 2); out[i0:i0 + len(seg)] += seg[: n - i0]
+        pos = i0 + len(seg) - xf // 2
+        if pos >= n: break
+    f0 = int((DUR - 3.2) * SR); out[f0:] *= np.linspace(1, 0, n - f0)[:, None] ** 1.5
+    out[: int(0.25 * SR)] *= np.linspace(0, 1, int(0.25 * SR))[:, None]
+    w = wave.open(f"{T}/audio.wav", "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes(np.clip(out, -32767, 32767).astype(np.int16).tobytes()); w.close()
 
 if __name__ == "__main__":
     print(f"duração {DUR:.1f}s, {len(ROT)} blocos")

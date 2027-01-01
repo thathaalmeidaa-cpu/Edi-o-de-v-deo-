@@ -241,3 +241,7 @@
   (cortes no ritmo, zoom-punch, whip, RGB split) → ORAÇÃO → FAMÍLIAS (destaque, câmera lenta interpolada + fusões + light leak)
   → contagem 3-2-1 → "Feliz 2027" com brilhos dourados → João 15:8 → cartão final. CIDADE FORTE CHURCH em todos os quadros.
 - Render crf 21 → recomprimido crf 23 = 39 MB. O script ainda tem sintetiza() (whoosh/impacto) caso queira efeitos sonoros.
+- v3 (entregue): música "Bondade de Deus" enviada por ela (upload 228201d5-...mp4, vinheta TikTok após 59,3 s).
+  BT = meia batida 0,44125 (68 bpm); trechos 7,39-40,925 | 12,685-58,20 | 29,96+ (fade). Feliz 2027 em 69,72 s = "Eu cantarei".
+  2027 com textura dourada (textura_ouro.png). Sem legendas óbvias: só ADORAÇÃO e ORAÇÃO (ela não quer "CHEGADA"/"FAMÍLIAS").
+  Chegada acelerada 2x. 83 s, 40 MB.
