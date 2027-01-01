@@ -255,3 +255,4 @@
   Ela aceitou a faixa 8393 como está (y0 220).
 - Capa do vídeo: capa_virada.py com IMG_8409 (ela não gostou da IMG_3326). Título dentro do recorte 3:4 do grid.
 - Capa final pedida com a foto da igreja cheia (upload IMG_8340): capa_virada.py FOTO SAIDA 0 baixo (ela pediu o título embaixo, sobre o piso).
+- Capa final: foto da família (upload FullSizeRender) com fundo desfocado (rembg birefnet-portrait + desfoque normalizado R=22; rapaz de boné atrás apagado da máscara à mão). Modo baixo.
