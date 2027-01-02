@@ -1,4 +1,4 @@
-"""Capa da Confra 2027 (3ª versão): só o título "Família · CIDADE FORTE" + 3 QUADROS DOS VÍDEOS (png 4K) em polaroids ("Feliz" na esquerda + "2027!" na direita, à mão) sobre o mural de folhas.
+"""Capa da Confra 2027 (3ª versão): só o título "Família · CIDADE FORTE" + 3 QUADROS DOS VÍDEOS (png 4K) em polaroids ("Feliz 2027!" à mão nas duas da frente) sobre o mural de folhas.
 Fotos sem filtro (só recorte); só o fundo é desfocado/escurecido. Tudo dentro da área 3:4 do grid (y 240-1680).
 Quadros: ffmpeg -ss T -i IMG_x.mov -frames:v 1 q.png
 uso: python3 capa_confra3.py PASTA_VIDEOS SAIDA.jpg FOTO_ESQ:x0,y0,w FOTO_MEIO:x0,y0,w FOTO_DIR:x0,y0,w   (recorte na foto, em px)"""
@@ -14,7 +14,7 @@ def card(arq, rec, leg=""):
     h = int(w * PHF / PW); y0 = max(0, min(im.height - h, y0)); x0 = max(0, min(im.width - w, x0))
     foto = im.crop((x0, y0, x0 + w, y0 + h)).resize((PW, PHF), Image.LANCZOS)
     c = Image.new("RGBA", (PW + 2 * BO, PHF + BO + BA), (250, 248, 243, 255)); c.paste(foto, (BO, BO))
-    if leg: ImageDraw.Draw(c).text((c.width / 2, BO + PHF + BA / 2 - 4), leg, font=g["MAO"](150), fill=(38, 42, 58, 255), anchor="mm")
+    if leg: ImageDraw.Draw(c).text((c.width / 2, BO + PHF + BA / 2 - 4), leg, font=g["MAO"](122), fill=(38, 42, 58, 255), anchor="mm")
     m = 60; sh = Image.new("RGBA", (c.width + 2 * m, c.height + 2 * m), (0, 0, 0, 0))
     a = Image.new("L", sh.size, 0); a.paste(200, (m + 8, m + 14, m + 8 + c.width, m + 14 + c.height)); a = a.filter(ImageFilter.GaussianBlur(22))
     sh.putalpha(a); sh.alpha_composite(c, (m, m)); return sh
@@ -24,8 +24,8 @@ fundo = Image.fromarray((np.asarray(fundo).astype(float) * (1 - 0.55 * np.clip((
 fr = fundo.convert("RGBA"); por = g["por_card"]
 (fe, ye), (fm, ym), (fd, yd) = FOTOS
 por(fr, card(fm, ym), 540, 550, 0.62, -2)                 # família atrás, no alto
-por(fr, card(fe, ye, "Feliz"), 246, 855, 0.56, 6)                  # as outras duas na frente, mais abaixo
-por(fr, card(fd, yd, "2027!"), 834, 855, 0.56, -6)
+por(fr, card(fe, ye, "Feliz 2027!"), 246, 855, 0.56, 6)                  # as outras duas na frente, mais abaixo
+por(fr, card(fd, yd, "Feliz 2027!"), 834, 855, 0.56, -6)
 g["colar"](fr, g["T_FAM"], -46, 1090)
 g["colar"](fr, g["T_CF"], -37, 1360)
 ImageDraw.Draw(fr).line((W / 2 - 140, 1512, W / 2 + 140, 1512), fill=g["AZUL"] + (255,), width=3)

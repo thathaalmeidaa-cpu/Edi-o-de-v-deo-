@@ -265,7 +265,7 @@
 - v4: música dela "Deus forte" (TikTok; vinheta a partir de 45,0 s — nunca usar). 124 bpm, batida 0,4839 s, tempo forte em 0,494. Montagem: 0,494-44,98 + volta 16 compassos para 14,04. Rodar com BPM=124.
 - Capa: scripts/capa_confra.py PASTA SAIDA.jpg (3 polaroids 8579/8555/8577 no mural, título embaixo dentro do grid). Legenda entregue (Sl 133:1).
 - Capa 2 (ela ficou em dúvida): scripts/capa_confra2.py — só "Família · CIDADE FORTE" + assinatura; fotos dela (IMG_8526 meninas, IMG_8429 família, IMG_8514 senhora; 1450x2576) em polaroids sem escrita; família atrás no alto, as outras duas na frente. Recorte x0,y0,w em px da foto ORIGINAL.
-- Capa 3 (ela gostou): scripts/capa_confra3.py — sem fotos novas, quadros 4K dos vídeos: 8579 @26,1 s (0,729,2160) esq | 8577 @20,2 s (216,459,1940) atrás no alto | 8555 @22,9 s (535,869,1475) dir. Polaroids maiores, título centralizado. Ela pediu "Feliz 2027!" nas polaroids: "Feliz" na esquerda + "2027!" na direita (Caveat).
+- Capa 3 (ela gostou): scripts/capa_confra3.py — sem fotos novas, quadros 4K dos vídeos: 8579 @26,1 s (0,729,2160) esq | 8577 @20,2 s (216,459,1940) atrás no alto | 8555 @22,9 s (535,869,1475) dir. Polaroids maiores, título centralizado. Ela pediu "Feliz 2027!" nas polaroids: a frase inteira repetida nas duas da frente (Caveat).
   B = recap (cortes a 120 bpm, punch/whip/flash). Falas originais: "Abre! Abre!" (8560), "Aeee" (8569), leilão "350, dou-lhe uma... vendido" (8588), "abriu abriu" (8555).
 - scripts/trilha_festa.py: trilha provisória sintetizada 120 bpm (trocar quando ela mandar a música).
 - fontes_extra/Caveat.ttf (Google Fonts, OFL).
