@@ -19,7 +19,7 @@ def MAO(s):
     return f
 MODO, SRC, MUS, OUT = sys.argv[1:5]; PREV = sys.argv[6] if len(sys.argv) > 6 and sys.argv[5] == "prev" else None
 W, H, FPS = 1080, 1920, 30
-BPM = 128; B = 60 / BPM                   # 1 batida (128 bpm)
+BPM = float(os.environ.get("BPM", 128)); B = 60 / BPM   # 1 batida (padrão 128 bpm da trilha provisória)
 
 # ---------------- roteiro (durações em batidas) ----------------
 # v: vídeo {vel, z, cx, cy, tr: punch/whip/flash/shake/none, voz: (ini, fim) na fonte -> fala original}
