@@ -271,3 +271,4 @@
 - Capas dos 3 cortes (Culto da Virada) no modelo 2 (capa_modelo2.py; novo: env CIMA_SZ p/ linha de cima menor, MAXW 560):
   1) p1 8 s "UM NOVO ANO PEDE UM / novo / posicionamento" (1.5 0.29 0.42); 2) p2 213,5 s "ANO NOVO NÃO SIGNIFICA / uma vida / nova" (MAXW 500 CIMA_SZ 30; 1.35 0.37 0.40);
   3) p2 215 s "LEVE / Jesus / para 2027" (CIMA_SZ 36; 1.55 0.385 0.39). Nome PR. PEDRO HENRIQUE.
+- v2 dos 3 cortes: tirado "CULTO DA VIRADA" da linha acima do título (agora só "PR. PEDRO HENRIQUE"). Mesmos comandos, saída em scratchpad pedro/v2/.

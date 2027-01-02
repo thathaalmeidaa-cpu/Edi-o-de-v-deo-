@@ -107,7 +107,7 @@ GRAD = grad(0.001, 0.36, 0.7); GRAD_T = grad(0.34, 0.001, 0.75)
 def txt_tit():
     l1, l2 = (TIT.split("|") + [""])[:2]
     t = Image.new("RGBA", (W, 460), (0, 0, 0, 0)); d = ImageDraw.Draw(t)
-    espacado(d, W / 2, 40, "CULTO DA VIRADA · PR. PEDRO HENRIQUE", IL(28), BRANCO, 8)
+    espacado(d, W / 2, 40, "PR. PEDRO HENRIQUE", IL(28), BRANCO, 8)
     d.line((W / 2 - 40, 95, W / 2 + 40, 95), fill=AZUL, width=3)
     sz = 104
     while max(d.textlength(l1, font=SERIF_I(sz)), d.textlength(l2, font=SERIF_I(sz))) > 960: sz -= 4
